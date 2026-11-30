@@ -175,7 +175,7 @@ Open **Messages** and turn on **Allow writes**. **Produce message** has a **Topi
 
 ### Browse messages
 
-Under **Messages** → **Browse messages**, pick a topic. Clicking a topic's name in **Topics** opens the same view below the list. Its header shows the topic, its partition count and **RF**, plus **Total messages** in the topic, **Retention** (ours: **Cluster default**) and **Fetched**, the number of messages loaded. Ours showed `1` and `1`. The arrow goes back to the list. It has three tabs:
+Under **Messages** → **Browse messages**, pick a topic. Clicking a topic's name in **Topics** opens the same view below the list. Its header shows the topic, its partition count and **RF**, plus **Total messages** in the topic, **Retention** (ours: **Cluster default**) and **Fetched**, the number of messages loaded. Ours showed `1` and `1`. **Cluster default** keeps a partition's messages for 7 days and at most 1 GiB. All partitions share the broker's 10 GiB disk, so many busy partitions can still fill it; set `retention.bytes` or `retention.ms` on a topic to keep less. The arrow goes back to the list. It has three tabs:
 
 - **Messages**: pick **All partitions** or one partition. Choose **From beginning** or **Latest**. Set how many to fetch: **100**, **500** (the default), **1,000**, **5,000** or **10,000**. **Search key or value…** filters the rows you've fetched. **Refresh** fetches again. **JSON** and **CSV** download the fetched messages, for example `orders-messages.csv`. A bar chart shows when the fetched messages arrived. The table lists each message's **Timestamp**, **Partition**, **Offset**, **Key** and **Value**. The play button streams new messages. While it runs, the view switches to **Latest** and the button pauses the stream.
 - **Partitions**: each partition's **Log end offset** (the offset the next message gets), **Leader**, **Replicas** and **ISR**. Our message went to partition `0`, so its log end offset was `1` and the other two were `0`.
@@ -215,6 +215,8 @@ Click an entry to open its form. **Postgres CDC (Debezium)** has three parts:
 - **Options**: **Topic prefix** (required, placeholder `pg`) and **Replication slot** (default `kubero_debezium`), "must be unique per connector".
 
 At the bottom are **Test connection**, **Cancel** and **Create connector**. **Create connector** stays off until you enter a name: "Enter a connector name." **Cancel** goes back. We didn't create a connector.
+
+Creating a CDC source turns on what it reads on the source database: logical decoding on PostgreSQL, binary logging on MariaDB. Either one restarts that database once.
 
 ## Access
 

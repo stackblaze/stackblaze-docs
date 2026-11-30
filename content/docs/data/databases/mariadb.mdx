@@ -42,7 +42,7 @@ Connecting added these variables to the app:
 | Variable | |
 |---|---|
 | `MYSQL_HOST`, `MYSQL_PORT` | the in-cluster address and port (`3306`) |
-| `MYSQL_USER`, `MYSQL_DATABASE` | the user (`root`) and database (`app`) |
+| `MYSQL_USER`, `MYSQL_DATABASE` | the user (`app`, see [below](#root)) and database (`app`) |
 | `MYSQL_PASSWORD` | read from the database's secret ("Provided by add-on") |
 
 <Screenshot id="mariadb/7-variables" alt="The app's variables with MYSQL_HOST to MYSQL_DATABASE" />
@@ -80,14 +80,48 @@ On our database:
 
 ```text
 > SHOW VARIABLES WHERE Variable_name IN ('character_set_server','collation_server','binlog_format','log_bin');
-binlog_format         ROW
-character_set_server  latin1
-collation_server      latin1_swedish_ci
-log_bin               ON
+binlog_format         MIXED
+character_set_server  utf8mb4
+collation_server      utf8mb4_uca1400_ai_ci
+log_bin               OFF
 ```
 
-- The server's default character set is `latin1`. For full Unicode (including emoji), create your databases and tables with `CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`, or set it in your app's connection.
-- Binary logging is on, in `ROW` format with full row images. A change-data-capture connector, such as the [Kafka](/addons/kafka) MySQL / MariaDB connector, works without extra setup.
+- The server's default character set is `utf8mb4`, full Unicode including emoji. Databases created before 29 November 2026 may still use `latin1`: check with the query above, and create tables with `CHARACTER SET utf8mb4` if so.
+- Binary logging is off. Adding the [Kafka](/addons/kafka) MySQL / MariaDB CDC connector for this database turns it on, in `ROW` format with full row images, and restarts MariaDB once. Binary logs are kept for 3 days and use at most half of the disk.
+
+## The app's user and root [#root]
+
+Apps connect as `app`, a user with full rights on the database `app` but not on the server. Databases created before 29 November 2026 connect as `root`. For server-wide work, such as creating users, granting privileges or changing global variables, use `root`:
+
+<Steps>
+
+<Step>
+
+### Ask the agent to set its password
+
+Ask the [StackBlaze agent](/ai/ask-agent), for example: *Set the root password of the MariaDB database mariadb-x7k2 to …* Use 1 to 128 letters, digits and `.` `_` `~` `-`.
+
+</Step>
+
+<Step>
+
+### Confirm
+
+The agent asks before it changes a password. The password is changed inside the database first; if the database refuses it, nothing changes. Then the app connected to the database restarts. It keeps connecting as `app`. MariaDB itself also restarts once, about a minute after the change, and is back within a minute.
+
+</Step>
+
+<Step>
+
+### Connect as `root`
+
+Use the same host and port as the app, with the user `root` and the new password.
+
+</Step>
+
+</Steps>
+
+Keep `root` out of the app itself. For a tool that needs it, add its own variables with the `root` credentials on that app's **Variables** tab.
 
 ## Connection pooling
 
