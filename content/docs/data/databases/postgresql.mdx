@@ -29,7 +29,7 @@ A PostgreSQL card appears under **Databases** marked **Ready to deploy**. Nothin
 
 ### Review and deploy
 
-Click the card. The catalog defaults are PostgreSQL 17, one instance, a 1 GiB volume, the user `postgres` and the database `app`. The panel says the database "deploys with the catalog defaults", and that size, high availability and connections are tuned in this panel once it is running. Click **Deploy**.
+Click the card. The catalog defaults are PostgreSQL 17, one instance, a 1 GiB volume and the database `app`. The panel says the database "deploys with the catalog defaults", and that size, high availability and connections are tuned in this panel once it is running. Click **Deploy**.
 
 <Screenshot id="postgresql/3-review" alt="Ready to deploy, creates it on Dev right away, with Remove from canvas and Deploy" />
 
@@ -79,7 +79,7 @@ Open the app and go to **Variables**. Connecting added:
 |---|---|
 | `PGHOST`, `PGPORT` | the database's in-cluster address (the primary) |
 | `PGHOST_RO`, `PGPORT_RO` | the read-only address of the replicas, which only has instances behind it once [high availability](#high-availability) is on |
-| `PGUSER`, `PGDATABASE` | the user and database name |
+| `PGUSER`, `PGDATABASE` | the user (`app`, the role that owns the database, see [below](#superuser)) and database name |
 | `PGPASSWORD` | read from the database's secret ("Provided by add-on") |
 
 <Screenshot id="postgresql/8-variables" alt="The app's variables, with PGHOST to PGDATABASE and PGPASSWORD provided by add-on" />
@@ -105,6 +105,42 @@ app
 ```
 
 To disconnect, turn the switch off and deploy the change; the `PG*` variables are removed from the app.
+
+## The app's role and the superuser [#superuser]
+
+Apps connect as `app`, the role that owns the database `app`. It can create and change tables, schemas and trusted extensions such as `pg_trgm`, but it is not a superuser, so row-level security policies apply to it and it can't change other roles. Databases created before 29 November 2026, and databases that come with a template, connect as `postgres`, the superuser.
+
+**Settings** → **Extensions** turns on any extension, including the ones that need a superuser (see [Extensions](#extensions)). For other admin work, such as creating roles or changing ownership, use the superuser `postgres`:
+
+<Steps>
+
+<Step>
+
+### Ask the agent to set its password
+
+Ask the [StackBlaze agent](/ai/ask-agent), for example: *Set the superuser password of the PostgreSQL database postgresql-u0kr to …* Use 1 to 128 letters, digits and `.` `_` `~` `-`.
+
+</Step>
+
+<Step>
+
+### Confirm
+
+The agent asks before it changes a password. The password is changed inside the database first; if the database refuses it, nothing changes. Then the app connected to the database restarts. It keeps connecting as `app`.
+
+</Step>
+
+<Step>
+
+### Connect as `postgres`
+
+Use the same host, port and database as the app, with the user `postgres` and the new password.
+
+</Step>
+
+</Steps>
+
+Keep the superuser out of the app itself: it skips row-level security and can drop any table. For a tool that needs it, such as a migration that creates roles, add its own variable with the superuser's connection string on that app's **Variables** tab.
 
 ## The database card
 
@@ -163,7 +199,7 @@ Turn on the **Public access** switch. You get an **Address** and a **Connection 
 Copy the **Connection string** and use it from an allowed address, for example:
 
 ```sh
-psql "postgresql://postgres:<password>@<address>/app?sslmode=require"
+psql "postgresql://app:<password>@<address>/app?sslmode=require"
 ```
 
 When we did this, the address refused connections for a short while after the switch turned on, then accepted them.
