@@ -108,7 +108,7 @@ Pushes that arrive close together are built once, from the newest commit. A new 
 
 ## Builds at the same time
 
-An organization runs a set number of builds at once, across all its projects. On pay as you go the number follows the account level: 2 on level 1, 3 on level 2, 5 on level 3, 8 on level 4 and 10 on level 5 (see [Account levels and limits](/billing/account-levels)). A build that would go over it is not queued. It's refused, and nothing is built:
+An organization runs a set number of builds at once, across all its projects. On Free it is 1. On pay as you go the number follows the account level: 2 on level 1, 3 on level 2, 5 on level 3, 8 on level 4 and 10 on level 5 (see [Account levels and limits](/billing/account-levels)). A build that would go over it is not queued. It's refused, and nothing is built:
 
 - A push that hits the limit is listed on the service's **Deployment** tab as **Skipped: build limit**, and the bell gets "Build skipped for *service*: …". The running version keeps serving.
 - A build you start yourself (from the dashboard, the CLI or the API) fails with a message that says how many builds your organization runs at a time. The API answers `402` with the code `CONCURRENT_BUILD_LIMIT`.

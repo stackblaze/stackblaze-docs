@@ -134,7 +134,7 @@ The same codes apply to every command. See [Scripting and CI](/cli/scripting) fo
 
 ## Build limits
 
-How many builds can run at the same time in your organization depends on its account. On pay as you go it follows the account level: 2 on level 1, 3 on level 2, 5 on level 3, 8 on level 4 and 10 on level 5 (see [Account levels and limits](/billing/account-levels)).
+How many builds can run at the same time in your organization depends on its account. On Free it is 1, and a build that runs longer than 10 minutes stops. On pay as you go it follows the account level: 2 on level 1, 3 on level 2, 5 on level 3, 8 on level 4 and 10 on level 5 (see [Account levels and limits](/billing/account-levels)).
 
 A build over the limit isn't queued: it's refused with HTTP 402, so the CLI exits with `3`. A new build for an app that is already building doesn't count against the limit: it replaces that app's running build.
 
