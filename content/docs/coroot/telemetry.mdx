@@ -13,7 +13,7 @@ Without any change to your code, Coroot watches every service from the outside:
 
 ## What Tracing adds
 
-[Tracing](/observe/tracing-and-log-retention#tracing), in a service's **Settings**, sends OpenTelemetry traces from inside your code to Coroot's [Traces](/coroot/logs-and-traces#traces) page. Tracing is included in the Business plan. Turning it on and choosing the language is described on [Tracing and log retention](/observe/tracing-and-log-retention#tracing).
+[Tracing](/observe/tracing-and-log-retention#tracing), in a service's **Settings**, sends OpenTelemetry traces from inside your code to Coroot's [Traces](/coroot/logs-and-traces#traces) page. Tracing is included on pay as you go. Turning it on and choosing the language is described on [Tracing and log retention](/observe/tracing-and-log-retention#tracing).
 
 - With **Node.js**, **Python**, **Java** or **.NET**, the service is instrumented automatically on its next deploy: incoming and outgoing HTTP requests become spans, and the trace is passed on to the services it calls. We saw this with Node.js and Python below.
 - With **Other: my own OpenTelemetry SDK**, nothing is added to your code. The service gets `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_PROTOCOL` (`http/protobuf`) and `OTEL_SERVICE_NAME`, which every OpenTelemetry SDK reads.

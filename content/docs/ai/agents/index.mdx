@@ -207,7 +207,7 @@ Next: [chat with it and change it](/ai/agents/run).
 
 ## Limits
 
-- AI agents are on in production. The platform can turn agents on per plan. Where they're off, creating one is refused, but existing agents keep running and can still be changed and deleted.
+- AI agents are on in production. They are included on pay as you go, billed per token, and not on Free. Where they're off, creating one is refused, but existing agents keep running and can still be changed and deleted.
 - Each agent has a 1 GB volume for its knowledge, skills, evals, optimization runs and the working files of its chats.
 
 | What | Limit |
@@ -227,5 +227,5 @@ Next: [chat with it and change it](/ai/agents/run).
 | Evals | 20 per agent, 100 test cases and 20 checks each, 1 to 3 epochs, 300 trials and 600 seconds per trial. The last 20 runs of each eval are kept. |
 | Optimizations | A budget of $1 to $500, one run at a time. The last 10 runs are kept. |
 | AI Gateways | 20 per environment, 10 models each |
-- An agent is a service: its instances, sleep mode and volumes follow your plan, like any service. On our Business plan test account, **Settings** → **Scale** offered up to 10 instances.
+- An agent is a service: its instances, sleep mode and volumes follow your account's limits, like any service.
 - Every chat uses tokens on the agent's model. With a provider, you pay the provider. With an AI model of your own, you pay for its GPU.

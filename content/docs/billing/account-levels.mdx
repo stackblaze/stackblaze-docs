@@ -1,0 +1,70 @@
+---
+title: Account levels and limits
+description: The limits of each pay-as-you-go account level, how an organization moves up, when the card is charged, what happens when a charge fails, and how to raise limits sooner.
+---
+
+This page covers account levels: the limits each level sets on a pay-as-you-go organization, how it moves to the next level, when its card is charged and what happens when a charge fails.
+
+Account levels limit how much an organization can run until it has a payment history. They apply to [pay as you go](/billing/plans#pay-as-you-go) only. Free has its own fixed limits (see [Free](/billing/plans#free)), and Enterprise has custom limits.
+
+## The levels
+
+| | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 |
+| --- | --- | --- | --- | --- | --- |
+| Reached at total paid | Card added | $50 | $250 | $1,000 | $4,000 |
+| Card charged when the unpaid balance reaches | $25 | $50 | $250 | $1,000 | $4,000 |
+| Projects | 5 | 10 | 25 | 50 | 100 |
+| Services per project | 10 | 20 | 50 | 100 | 200 |
+| Databases | 2 | 4 | 10 | 20 | 30 |
+| Largest service | 2 vCPU · 4 GB | 4 vCPU · 8 GB | 4 vCPU · 16 GB | 8 vCPU · 32 GB | 8 vCPU · 32 GB |
+| Instances per service | 2 | 3 | 3 | 5 | 10 |
+| Volumes | 5, up to 50 GB each | 10, up to 100 GB each | 25, up to 250 GB each | 50, up to 500 GB each | 100, up to 1 TB each |
+| Builds at the same time | 2 | 3 | 5 | 8 | 10 |
+| Backup and log retention | 14 days | 14 days | 30 days | 30 days | 30 days |
+
+On every level, members are unlimited and a project can have 5 environments.
+
+**Largest service** is the most one service can use in total. A service with more than one instance splits it: each instance gets an equal share. A helper container that runs inside an instance, such as the private-network proxy, takes its part from that instance's share, and the app container always keeps at least 60% of it. Each run of a scheduled task gets the size of one instance, and runs of the same task never overlap.
+
+A database's memory is capped at 24 GiB, the most one node holds, so on levels 4 and 5 a database gets 24 GiB, not 32 GB.
+
+A build over **Builds at the same time** isn't queued: it's refused, and you can start it again once a build finishes (see [Deploy from CI](/cli/ci#build-limits)).
+
+## Moving up
+
+An organization starts on level 1 when a card is added. It moves to the next level by itself when the total it has paid reaches that level's amount.
+
+- The total is the sum of its paid invoices. Credits and promotions don't count.
+- An organization never moves down a level.
+
+## How charging works
+
+Usage adds up during the billing month, at the [usage rates](/billing/usage#usage-breakdown). The billing month starts on the day the card was added.
+
+Your card is charged at two moments:
+
+- **When the unpaid balance reaches your level's amount.** The whole balance at that moment is charged. On level 1 that is every time the balance reaches $25.
+- **At the end of the billing month**, for whatever hasn't been charged yet.
+
+So a level 1 organization that uses $40 in a billing month is charged $25 during the month, and $15 at the end of it.
+
+To cap what a month can cost, set a monthly spending limit: usage stops when it is reached.
+
+## If a charge fails
+
+1. New deploys and new resources are refused until the invoice is paid. Apps that are running keep running.
+2. The payment is tried again. If the invoice is still unpaid after the retries, the organization's apps are paused until it is paid.
+
+Your invoices and their status are listed on [Billing](/billing#invoices).
+
+## Raising limits sooner
+
+There are two ways to get higher limits before your payments add up to the next level.
+
+### Prepay
+
+You can prepay. The prepayment becomes credit, and your usage draws it down. It is non-refundable and expires 18 months after purchase.
+
+### Request a limit increase
+
+You can request a limit increase and give the reason. The StackBlaze team reviews each request.

@@ -54,7 +54,7 @@ If the workspace signs out of Hugging Face later, a gated model can't download o
 
 - **GPU type (advanced)**: **Any GPU that fits (cheapest)**, or one GPU type, each with its memory and starting hourly price.
 - **Region**: **United States**, **Canada**, **Europe**, **Asia Pacific** or **Any region**, with how many GPUs for this model are available there right now. The price range updates for the region.
-- **GPUs**: copies of the model on separate GPUs, sharing the requests, up to your plan's limit. With one GPU, the model is down a few minutes if its machine fails or has maintenance.
+- **GPUs**: copies of the model on separate GPUs, sharing the requests, up to your account's limit. With one GPU, the model is down a few minutes if its machine fails or has maintenance.
 - **How it runs**: **On demand** sleeps after 5 minutes idle and wakes in about a minute. **Always on** never sleeps, and is billed every hour.
 
 <Screenshot id="ai-model/5-gpu-type" alt="GPU type: Any GPU that fits (cheapest), then each GPU with memory and price" />
@@ -150,17 +150,11 @@ The same goes for a model StackBlaze put to sleep because it couldn't start (see
 
 <Screenshot id="ai-model/m-metrics-after" alt="Metrics after one request: Requests, Response time, Tokens, Errors" />
 
-## Plans and GPU credit
+## Limits and GPU credit
 
-Every paid plan includes AI models; the Free Trial and the Free plan have none. Your plan sets how many you can have per workspace, how many copies (**GPUs**) each can run, and how big a machine it can rent:
+AI models are not included on Free. Your account sets how many you can have per workspace, how many copies (**GPUs**) each can run, and how big a machine it can rent.
 
-| Plan | AI models | Copies of a model | GPUs in one machine |
-| --- | --- | --- | --- |
-| Developer | 3 | 1 | 1 |
-| Pro | 3 | 2 | 4 |
-| Business | 10 | 6 | 8 |
-
-A model too big for one GPU runs on a machine with 2, 4 or 8 GPUs. Over your plan's limits, the deploy is refused with the reason, such as **Your plan allows up to 3 AI models per workspace. Delete one to add another.** `stackblaze models sizes` shows your plan's limits.
+A model too big for one GPU runs on a machine with 2, 4 or 8 GPUs. Over your account's limits, the deploy is refused with the reason. `stackblaze models sizes` shows your limits.
 
 GPU time is paid from prepaid [GPU credit](/billing#gpu-credit), billed per second:
 
@@ -168,7 +162,7 @@ GPU time is paid from prepaid [GPU credit](/billing#gpu-credit), billed per seco
 - **When the credit runs out**, every model of the workspace is paused: no GPU runs, and requests get `503` with **This AI model is paused.** and the reason. The card says **Paused: your GPU credit is used up. Add GPU credit in Billing to start it again.** Once you add credit, each model starts again, or goes back to sleep if it was asleep.
 - **Asleep**, a model is billed for its stored disk only. `stackblaze models sizes` gives the price: on our account, up to $0.02 an hour.
 
-Models are also paused while the workspace has an unpaid invoice, has used up its usage credit, or is on a plan without AI models. The card then says why.
+Models are also paused while the workspace has an unpaid invoice, has used up its usage credit, or is on Free, which has no AI models. The card then says why.
 
 ## Where it runs
 
