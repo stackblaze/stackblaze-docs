@@ -69,7 +69,7 @@ When a command fails with `--json`, the error is JSON too, on stderr:
 | `0` | It worked |
 | `1` | A usage or validation error, a failed build or deploy, a wait that ended badly, or a question that couldn't be asked |
 | `2` | No token, or a wrong or expired one (401) |
-| `3` | The API refused or couldn't be reached: no permission or a blocked account (403), a plan limit (402), any other API error, a network error or a timeout |
+| `3` | The API refused or couldn't be reached: no permission or a blocked account (403), an account limit (402), any other API error, a network error or a timeout |
 | `127` | `stackblaze run`: the program you asked it to run couldn't be started |
 
 The app-not-found error above exits with `3`; the wrong token with `2`; the refused delete with `1`.

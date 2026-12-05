@@ -65,7 +65,7 @@ The new point appears under **Recovery points**, with its time and what it holds
 | App volumes | A copy of each volume, listed under **Volumes** with its app |
 | Valkey, Memcached | Not listed under **Databases**: they have no dumps |
 
-A point you take with **Back up now** is kept for 7 days, or less if your plan keeps backups for less.
+A point you take with **Back up now** is kept for 7 days, or less if your account keeps backups for less.
 
 ## Restore as a copy
 
@@ -174,10 +174,9 @@ Open the point and click **Delete recovery point**. The deletion is staged: **Co
 
 <Screenshot id="backups/13-delete-commit" alt="Delete backup: cannot be undone, type dev to confirm" />
 
-## Plan limits
+## Account limits
 
-- **Your plan caps how long backups are kept**: 7 days on Developer, 14 on Pro and 30 on Business (see [Billing](/billing/plans#the-plans)). A longer retention you choose is saved as your plan's maximum.
-- **The Free Trial and the Free plan have no backups.** Turning a schedule on, or **Back up now**, is refused with "Database backups are not included in the … plan. Upgrade to turn backups on."
+- **Your account level caps how long backups are kept**: on pay as you go, 14 days on levels 1 and 2, and 30 days on levels 3, 4 and 5 (see [Account levels and limits](/billing/account-levels)). A longer retention you choose is saved as your account's maximum.
 - Backups are never turned on for you. Nothing is backed up until you turn on a [schedule](/data/environment-backups#turn-on-a-schedule) or click **Back up now**.
 
 Restores from the dashboard and the CLI always create a copy. They never write over a running database.
@@ -216,9 +215,9 @@ stackblaze addons backups restore postgresql-u0kr --backup <name> --wait -p shop
 
 ## Point-in-time recovery (PostgreSQL, API only) [#point-in-time-recovery]
 
-Point-in-time recovery restores one PostgreSQL database as it was at a moment you choose, into a **new** database. It is turned on per database, and today only through the API, with [`stackblaze api`](/cli/api) or an [API token](/security/api-tokens). There is no dashboard control. It needs a plan with backups, and it isn't available in preview environments or for MariaDB and Valkey.
+Point-in-time recovery restores one PostgreSQL database as it was at a moment you choose, into a **new** database. It is turned on per database, and today only through the API, with [`stackblaze api`](/cli/api) or an [API token](/security/api-tokens). There is no dashboard control. It isn't available in preview environments or for MariaDB and Valkey.
 
-Once it is on, the database's changes are archived continuously, with a full base backup every day at 02:00 UTC. You choose how long the archive is kept: 7, 14 or 28 days, capped by your plan (Developer offers 7, Pro 7 or 14).
+Once it is on, the database's changes are archived continuously, with a full base backup every day at 02:00 UTC. You choose how long the archive is kept: 7, 14 or 28 days, capped by your account level's backup retention.
 
 Read the state of a database (a read; it changes nothing). The answer below is trimmed:
 

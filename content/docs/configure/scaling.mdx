@@ -7,16 +7,18 @@ description: Set how many instances of a service run, let it autoscale on CPU or
 
 <Screenshot id="settings/scale" alt="Scale: Autoscale Off, Instances 1, and Sleep mode Off" />
 
+On Free, a web app sleeps after 10 minutes without a request, whatever is set here: see [Sleeping apps on Free](/billing/sleeping-apps). On pay as you go, apps are always on.
+
 ## Instances
 
-**Instances** is the number of copies that run, set with **−** and **+**. The card says how many your plan allows, for example "Up to 10 instances on your plan." The limit per plan:
+**Instances** is the number of copies that run, set with **−** and **+**. The card says how many your account allows. On pay as you go, the limit follows the account level (see [Account levels and limits](/billing/account-levels)):
 
-| Plan | Instances per service |
+| Account level | Instances per service |
 | --- | --- |
-| Trial | 1 |
-| Developer | 1 |
-| Pro | 3 |
-| Business | 10 |
+| Level 1 | 2 |
+| Levels 2 and 3 | 3 |
+| Level 4 | 5 |
+| Level 5 | 10 |
 
 <Steps>
 
@@ -86,8 +88,7 @@ The dialog lists **Autoscaling** `off` → `on` and **Web autoscale range** `0�
 ### Limits of the fields
 
 - **CPU** and **Memory** targets go from `10` to `90`, in steps of `5`. Typing `5` or `95` marks the field invalid ("Value must be greater than or equal to 10.", "Value must be less than or equal to 90.").
-- **Min** and **Max** go from `1` to `10`. Your plan's limit per service still applies.
-- At your plan's limit, when a bigger plan allows more, an **Upgrade** tag appears next to **Scale**: "Your plan's instance limit per service is reached." On **Trial** and **Developer**, which allow one instance, there is nothing to scale between.
+- **Min** and **Max** go from `1` to `10`. Your account's limit per service still applies.
 
 When autoscale is on, a [worker](/networking/visibility#make-a-service-a-worker) gets its own **Worker process** **Min** and **Max**, with the warning "Scales on CPU/memory, not queue depth. For queue-driven workers, prefer setting instances manually."
 
@@ -118,7 +119,7 @@ With autoscale on, it has its own range:
 | `stackblaze scale --autoscale web=2:5` | Autoscale between 2 and 5 web instances |
 | `stackblaze scale --autoscale-off web` | Back to a fixed number |
 
-Counts are checked against your plan's limit per service. See [`stackblaze scale`](/cli/reference/scale).
+Counts are checked against your account's limit per service. See [`stackblaze scale`](/cli/reference/scale).
 
 ## In stackblaze.yaml
 

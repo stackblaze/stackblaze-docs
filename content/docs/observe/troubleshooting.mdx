@@ -25,7 +25,7 @@ From the terminal, `stackblaze deployments list` shows each deploy's status (for
 |---|---|---|
 | **Deploy failed**, the build step exited with a code | A command in your build failed: a script, a missing dependency, a test run during the build | Read the build log for the first error. Run the same build locally. |
 | The deploy stays **rolling out** and never goes live | The new version never passes its health check: the app doesn't answer on the checked path, or it listens on the wrong address or port | See [The app never becomes ready](#the-app-never-becomes-ready). |
-| A build is refused: "Your plan runs 1 build at a time and one is running." | The organization already runs as many builds as its plan allows | Wait for a build to finish, or upgrade. See [Build limits](/cli/ci#build-limits). |
+| A build is refused because of the build limit | The organization already runs as many builds as its account allows | Wait for a build to finish. See [Build limits](/cli/ci#build-limits). |
 | The app still has an old value | Variable and setting changes are staged until you commit and deploy them | Click **Commit** and **Deploy** (see [Environment variables](/configure/environment-variables)). Check you changed the right environment. |
 | No `DATABASE_URL` in the app | The database isn't connected to this service, or it's in another environment | In the database's panel, turn the app on under **Connections**, then deploy (see [PostgreSQL](/data/databases/postgresql#connect-an-app)). |
 | The service keeps restarting, and **Memory usage** on [Metrics](/observe/metrics) is at the service's size | It runs out of memory | Give the service a bigger size (see [Scaling](/configure/scaling)), or make the app use less. |

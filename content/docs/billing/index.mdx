@@ -1,23 +1,27 @@
 ---
 title: Billing
-description: Your current plan, GPU credit, how you pay, billing details, support plans and invoices.
+description: How your organization pays, GPU credit, the card on file, billing details, support plans and invoices.
 ---
 
-The **Billing** page holds your organization's plan, its prepaid GPU credit, the card you pay with, the details printed on your invoices, your support plan and every invoice. What you have used this period is on [Usage](/billing/usage).
+The **Billing** page holds how your organization pays, its prepaid GPU credit, the card you pay with, the details printed on your invoices, your support plan and every invoice. What you have used this period is on [Usage](/billing/usage).
 
 ## Open Billing
 
 In the sidebar, under **Administration**, click **Billing**.
 
-<Screenshot id="billing/1-overview" alt="Billing: Credits $3.00, the Current plan card with Business $499/mo, Change plan and Cancel subscription, and the GPU credit card" />
-
 ## Credits
 
 When your organization has promotional credit, a **Credits** row at the top shows the balance: "Promotional credit, used before your card is charged." The expiry date follows, for example "Expires February 11, 2027."
 
-## Current plan
+## How you pay
 
-The **Current plan** card shows the plan's name and price, for example **Business** **$499/mo**, and when the included usage starts again: "Included usage resets on Dec 11 (17 days left)". From it you can change plan, upgrade, downgrade or cancel: see [Plans](/billing/plans).
+An organization is on Free, on pay as you go or on Enterprise:
+
+- **Free**: no card. $5 of usage every month, with fixed limits, and web apps that [sleep](/billing/sleeping-apps) when idle.
+- **Pay as you go**: a card on file. Usage is billed from the first cent, apps are always on, and limits follow the organization's [account level](/billing/account-levels).
+- **Enterprise**: contract and invoice, single sign-on and custom limits.
+
+See [Free, pay as you go and Enterprise](/billing/plans) for what each includes.
 
 ## GPU credit
 
@@ -39,9 +43,11 @@ A typed amount is checked as you type:
 
 ## Payment method
 
-**Payment method** shows the card on file: its brand, the last four digits and when it expires, with "Charged for renewals."
+**Payment method** shows the card on file: its brand, the last four digits and when it expires. On pay as you go, this is the card your usage is charged to: whenever the unpaid balance reaches your account level's amount, and at the end of each billing month (see [How charging works](/billing/account-levels#how-charging-works)).
 
 **Update card** opens the billing portal in the same tab, where you change the card.
+
+Adding a card moves a Free organization to pay as you go. Removing the card moves it back to Free (see [Removing the card](/billing/plans#removing-the-card)).
 
 <Screenshot id="billing/8-payment-details" alt="Payment method with a Visa card and Update card, and Billing details with Edit" />
 
@@ -65,22 +71,18 @@ The tax ID field is named for the country; the window above is for Canada. **Sav
 
 ## Support plans
 
+Support plans are sold separately from usage. You can add one on Free, pay as you go or Enterprise.
+
 The **Support** card says which support plan you're on. Click **Compare support plans** to see them side by side.
 
-<Screenshot id="billing/10-support-plans" alt="Support plans: Community Free, Standard $19/month, Premium $149/month and Enterprise Custom" />
-
-| Plan | Price | Response | Includes |
+| Plan | Price | First response | Also includes |
 | --- | --- | --- | --- |
 | **Community** | Free | Best effort | The community chat, documentation and guides |
-| **Standard** | $19/month | 24-hour first response on business days | Email support, help with deploys, builds and databases |
-| **Premium** | $149/month | 8-hour first response, 1 hour for urgent issues | Free hands-on migration from your current setup, architecture reviews |
-| **Enterprise** | Custom | 24/7 response with an uptime SLA | A dedicated chat channel, free hands-on migration, a named support engineer, custom terms |
+| **Standard** | $29/month | Within 36 hours | |
+| **Premium** | $199/month | Within 24 hours; within 1 hour for urgent issues | A Slack channel |
+| **Enterprise** | From $2,500/month | Within 4 hours, 24x7; within 15 minutes for emergencies | A Slack channel and a 99.9% uptime SLA |
 
-Community comes with every plan. Standard and Premium are add-ons you can buy on any plan. Click **Add Standard** or **Add Premium** and the dashboard asks first, for example "Add Standard support? $19/month, billed monthly with your plan. Prices exclude tax." Click **Cancel** to back out.
-
-<Screenshot id="billing/12-support-confirm" alt="Add Standard support? $19/month, billed monthly with your plan. Prices exclude tax. Cancel and Add Standard" />
-
-For Enterprise, **Contact us** opens the StackBlaze contact page. To leave the comparison, close the window with **×**.
+Community comes with every organization.
 
 ## Invoices
 
@@ -88,4 +90,4 @@ For Enterprise, **Contact us** opens the StackBlaze contact page. To leave the c
 
 <Screenshot id="billing/11-invoices" alt="Invoices: Date, Invoice, Amount, Status and PDF for three paid invoices, and Need to cancel your subscription? Manage in Stripe" />
 
-Below the list, **Manage in Stripe** opens the same billing portal as **Update card**, where you can also manage your subscription.
+Below the list, **Manage in Stripe** opens the same billing portal as **Update card**.
