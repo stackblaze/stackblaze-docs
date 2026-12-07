@@ -1028,6 +1028,13 @@
     "capturedAt": "2026-11-25T07:54:05.707Z",
     "source": "/pipeline/github-demo-gv35/apps"
   },
+  "billing/1-account-free": {
+    "src": "/screenshots/billing/1-account-free.png",
+    "width": 979,
+    "height": 304,
+    "capturedAt": "2026-12-07T06:14:20.646Z",
+    "source": "/billing"
+  },
   "billing/1-overview": {
     "src": "/screenshots/billing/1-overview.png",
     "width": 971,
@@ -1056,11 +1063,25 @@
     "capturedAt": "2026-11-24T18:33:24.091Z",
     "source": "/billing"
   },
+  "billing/2-add-card": {
+    "src": "/screenshots/billing/2-add-card.png",
+    "width": 448,
+    "height": 868,
+    "capturedAt": "2026-12-07T06:14:28.557Z",
+    "source": "/billing"
+  },
   "billing/2-change-plan": {
     "src": "/screenshots/billing/2-change-plan.png",
     "width": 918,
     "height": 490,
     "capturedAt": "2026-11-24T18:33:01.167Z",
+    "source": "/billing"
+  },
+  "billing/3-account-payg": {
+    "src": "/screenshots/billing/3-account-payg.png",
+    "width": 979,
+    "height": 193,
+    "capturedAt": "2026-12-07T06:14:43.892Z",
     "source": "/billing"
   },
   "billing/3-plan-list": {
@@ -1077,11 +1098,25 @@
     "capturedAt": "2026-11-24T18:33:11.047Z",
     "source": "/billing"
   },
+  "billing/4-payment-methods": {
+    "src": "/screenshots/billing/4-payment-methods.png",
+    "width": 971,
+    "height": 215,
+    "capturedAt": "2026-12-07T06:14:45.010Z",
+    "source": "/billing"
+  },
   "billing/5-cancel": {
     "src": "/screenshots/billing/5-cancel.png",
     "width": 448,
     "height": 246,
     "capturedAt": "2026-11-24T18:33:13.064Z",
+    "source": "/billing"
+  },
+  "billing/5-invoices": {
+    "src": "/screenshots/billing/5-invoices.png",
+    "width": 963,
+    "height": 701,
+    "capturedAt": "2026-12-07T06:14:46.578Z",
     "source": "/billing"
   },
   "billing/6-gpu-credit-min": {
@@ -1112,11 +1147,18 @@
     "capturedAt": "2026-11-24T18:28:16.393Z",
     "source": "/usage"
   },
+  "billing/usage-1-summary": {
+    "src": "/screenshots/billing/usage-1-summary.png",
+    "width": 986,
+    "height": 371,
+    "capturedAt": "2026-12-07T06:11:22.633Z",
+    "source": "/usage"
+  },
   "billing/usage-2-breakdown": {
     "src": "/screenshots/billing/usage-2-breakdown.png",
-    "width": 963,
-    "height": 867,
-    "capturedAt": "2026-11-24T18:28:18.100Z",
+    "width": 970,
+    "height": 723,
+    "capturedAt": "2026-12-07T06:11:23.827Z",
     "source": "/usage"
   },
   "billing/usage-3-limits": {
@@ -1124,6 +1166,27 @@
     "width": 963,
     "height": 261,
     "capturedAt": "2026-11-24T18:28:19.743Z",
+    "source": "/usage"
+  },
+  "billing/usage-3-limits-free": {
+    "src": "/screenshots/billing/usage-3-limits-free.png",
+    "width": 970,
+    "height": 504,
+    "capturedAt": "2026-12-07T06:11:25.658Z",
+    "source": "/usage"
+  },
+  "billing/usage-4-limits-payg": {
+    "src": "/screenshots/billing/usage-4-limits-payg.png",
+    "width": 970,
+    "height": 503,
+    "capturedAt": "2026-12-07T06:14:50.168Z",
+    "source": "/usage"
+  },
+  "billing/usage-5-spend-limit": {
+    "src": "/screenshots/billing/usage-5-spend-limit.png",
+    "width": 448,
+    "height": 266,
+    "capturedAt": "2026-12-07T06:14:51.812Z",
     "source": "/usage"
   },
   "canvas/1-apps": {
@@ -1320,7 +1383,7 @@
     "width": 1440,
     "height": 900,
     "capturedAt": "2026-11-25T15:39:46.686Z",
-    "source": "Navigator: app \u2192 public \u2192 customers, orders"
+    "source": "Navigator: app → public → customers, orders"
   },
   "console/7-navigator-settings": {
     "src": "/screenshots/console/7-navigator-settings.png",
@@ -3210,6 +3273,13 @@
     "width": 920,
     "height": 518,
     "capturedAt": "2026-11-24T16:23:29.379Z",
+    "source": "/"
+  },
+  "projects/org-6-new-org": {
+    "src": "/screenshots/projects/org-6-new-org.png",
+    "width": 448,
+    "height": 868,
+    "capturedAt": "2026-12-07T06:15:00.112Z",
     "source": "/"
   },
   "projects/org-7-plans": {

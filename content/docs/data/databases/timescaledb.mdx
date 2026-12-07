@@ -88,9 +88,9 @@ Click **TimescaleDB** on the card. The sheet has four tabs: **Deployment**, **Lo
 
 **Settings** has these sections, in this order.
 
-### Plan limits
+### Account limits
 
-How many clients can connect at once (**Connections**) and how long its backups are kept (**Backup retention**), from your plan. On the Business plan we saw 500 connections and 30 days.
+How many clients can connect at once (**Connections**) and how long its backups are kept (**Backup retention**), from your account.
 
 <Screenshot id="timescaledb/6-limits" alt="Plan limits: Connections 500, Backup retention 30 days" />
 
@@ -111,7 +111,7 @@ Leave `timescaledb` on in `app`: your hypertables depend on it.
 
 ### High availability [#high-availability]
 
-A new database runs as a **Single primary**. **Enable HA** turns it into a cluster of three instances with streaming replication, the same as [PostgreSQL high availability](/data/databases/postgresql#high-availability). It's a one-way upgrade: "there is no in-place downgrade". High availability is included on the Pro and Business plans.
+A new database runs as a **Single primary**. **Enable HA** turns it into a cluster of three instances with streaming replication, the same as [PostgreSQL high availability](/data/databases/postgresql#high-availability). It's a one-way upgrade: "there is no in-place downgrade". High availability is included on pay as you go. It is not included on Free.
 
 <Screenshot id="timescaledb/9-ha" alt="High availability: Single primary, with Enable HA" />
 
