@@ -156,7 +156,7 @@ AI models are not included on Free. Your account sets how many you can have per 
 
 A model too big for one GPU runs on a machine with 2, 4 or 8 GPUs. Over your account's limits, the deploy is refused with the reason. `stackblaze models sizes` shows your limits.
 
-GPU time is paid from prepaid [GPU credit](/billing#gpu-credit), billed per second:
+GPU time is paid from prepaid [GPU credit](/billing#credit), billed per second:
 
 - **Deploying** needs credit for one hour at the model's highest price. Otherwise it's refused: **AI models run on prepaid GPU credit. Add GPU credit in Billing to deploy one.**, or with some credit, **This model can cost up to $… an hour and your GPU credit is $…. Add GPU credit in Billing to deploy it.**
 - **When the credit runs out**, every model of the workspace is paused: no GPU runs, and requests get `503` with **This AI model is paused.** and the reason. The card says **Paused: your GPU credit is used up. Add GPU credit in Billing to start it again.** Once you add credit, each model starts again, or goes back to sleep if it was asleep.

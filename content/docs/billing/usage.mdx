@@ -1,33 +1,31 @@
 ---
 title: Usage
-description: What your apps have used this billing period, what it costs, the rate for each resource, the spending limit and your account's limits.
+description: What your apps used, by resource and by project, what it costs, and the limits of your organization, with the spending limit.
 ---
 
-The **Usage** page shows what your apps have used this billing period, what that costs, and the rate each resource is billed at. The header gives the period, for example "What your apps are using this period, Nov 11 – Dec 11."
+The **Usage** page shows what your apps used, what that costs, and what your organization can run. It has three views: **Summary**, **By project** and **Limits**.
 
 ## Open Usage
 
 In the sidebar, under **Administration**, click **Usage**.
 
-## How usage is paid for
+## The period
 
-Every organization is billed at the same rates, listed under [Usage breakdown](#usage-breakdown). What differs is how it is paid for:
+**This period** shows the current billing period, with its dates next to it, for example "Dec 7, 2026 – Jan 7, 2027". **Last period** shows the one before. An organization created during this period has no last period yet, so the button isn't shown.
 
-- **On Free**, usage is counted against the $5 the organization gets every month. Nothing is charged. When the $5 is used, services stop until the next month or until a card is added (see [Free](/billing/plans#free)).
-- **On pay as you go**, there is no free allowance: usage is billed from the first cent. The card is charged whenever the unpaid balance reaches the account level's amount, and at the end of the billing month for the rest (see [How charging works](/billing/account-levels#how-charging-works)). The billing month starts on the day the card was added.
-- **On Enterprise**, usage is billed by invoice, under the contract.
+When a limit is full or nearly full, a warning above every view names it, for example "Projects 1 / 1, at limit." **View limits** opens [Limits](#limits); on Free, **Add a card** is there too.
 
-GPU time for AI models is separate: it is paid from prepaid [GPU credit](/billing#gpu-credit).
+## Summary
 
-## Spending limit
+The Summary starts with three figures:
 
-You can set a monthly spending limit for the organization. Usage stops when it is reached.
+- **Total spend**: what the period's usage costs. On Free it says "Nothing is charged on Free"; on pay as you go, "Charged to your card".
+- **Daily average**: the spend per day so far (for the last period, over the whole period).
+- On Free, **Included left**: what is left of the $5 included this month, for example "$5.00 of $5.00". On pay as you go, **Projected**: this period at the current daily rate.
 
-## Usage breakdown
+### Spend by resource
 
-**Usage breakdown** lists what your apps used this period, one row per resource, with the rate under each name, what was used and what it cost.
-
-<Screenshot id="billing/usage-2-breakdown" alt="Usage breakdown: CPU, Memory, Storage, Database backups, Outbound bandwidth, AI assistant, Email and AI model GPU rows with Used and Cost, and the Total" />
+**Spend by resource** lists what your apps used, one row per resource, with the rate under each name, what was used and what it cost. Resources you didn't use are folded away under **Show all rates**.
 
 | Resource | Rate | Used is counted in |
 | --- | --- | --- |
@@ -41,18 +39,35 @@ You can set a monthly spending limit for the organization. Usage stops when it i
 | **AI models, 16 GB GPU** (one row per GPU size used) | Billed at each machine's own price | GPU-hours |
 | **AI models, asleep** | Billed at each stopped machine's own price | GPU-hours |
 
-A month here is 730 hours, so 730 vCPU-hours is one vCPU-month. There is one AI model row for each GPU size your models ran on this period.
-
-The **Total** row gives the period's usage cost.
+A month here is 730 hours, so 730 vCPU-hours is one vCPU-month. The **Total** row gives the period's usage cost; on Free it says whether it is within your included usage.
 
 Builds and inbound bandwidth to your apps are free. An AI model's data transfer (its model download, requests and answers) is billed as bandwidth.
 
-## Account limits
+## By project
 
-How many projects, services, databases and volumes an organization can have, and how big a service can be, depends on how it pays:
+**Spend by project** splits CPU, memory and bandwidth by project, with what each cost. Storage, backups, the AI assistant and email are billed for the whole organization, so they are not split by project. A project you have deleted keeps its row for the period, marked as deleted.
 
-- **Free** has fixed limits: 1 project, 3 services, 1 volume, 1 database, 1 member and 1 region, with 1 build at a time. See [Free](/billing/plans#free).
-- **Pay as you go** has limits by account level, from level 1 when the card is added to level 5. An organization moves up by itself as the total it has paid grows. Members are unlimited. See [Account levels and limits](/billing/account-levels).
-- **Enterprise** has custom limits.
+## Limits
 
-To get higher limits before you reach the next level, you can prepay or request a limit increase (see [Raising limits sooner](/billing/account-levels#raising-limits-sooner)).
+**Limits** shows what the organization can run today: projects, services per project, databases and volumes, each with how many are used, then the largest service, the largest volume and how many builds run at once.
+
+- **On Free** the limits are fixed. "Adding a card raises these limits." with **Add a card**.
+- **On pay as you go** the limits rise as you pay (see [Account levels and limits](/billing/account-levels)). The header has **Request an increase**, **Set spend limit** and **Add funds**.
+
+### Spending limit
+
+On pay as you go, **Set spend limit** opens **Spend limit**: "Usage is charged to your card. Set a monthly cap, or allow unlimited." Choose **Fixed** and type a monthly amount, **Unlimited**, or **Off**, and click **Save**. **Cancel** leaves it as it was. When a fixed limit is reached, your services stop until the next billing period or until you raise the limit.
+
+### Request an increase
+
+**Request an increase** opens **Request a limit increase**: "Tell us which limit to raise and why. We answer by email." Choose the **Limit**, type the **New limit** and the **Reason**, and click **Send request**. Your requests and their status are listed under it. See [Request a limit increase](/billing/account-levels#request-a-limit-increase).
+
+## How usage is paid for
+
+Every organization is billed at the same rates. What differs is how it is paid for:
+
+- **On Free**, usage is counted against the $5 the organization gets every month. Nothing is charged. When the $5 is used, services stop until the next month or until a card is added (see [Free](/billing/plans#free)).
+- **On pay as you go**, there is no free allowance: usage is billed from the first cent. The card is charged when the unpaid balance reaches $25 (a higher amount once your limits have risen), and at the end of the billing period for the rest (see [How charging works](/billing/account-levels#how-charging-works)).
+- **On Enterprise**, usage is billed by invoice, under the contract.
+
+GPU time for AI models is separate: it is paid from prepaid [GPU credit](/billing#credit).

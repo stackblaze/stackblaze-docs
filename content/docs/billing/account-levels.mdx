@@ -5,7 +5,7 @@ description: The limits of each pay-as-you-go account level, how an organization
 
 This page covers account levels: the limits each level sets on a pay-as-you-go organization, how it moves to the next level, when its card is charged and what happens when a charge fails.
 
-Account levels limit how much an organization can run until it has a payment history. They apply to [pay as you go](/billing/plans#pay-as-you-go) only. Free has its own fixed limits (see [Free](/billing/plans#free)), and Enterprise has custom limits.
+Account levels limit how much an organization can run until it has a payment history. The dashboard shows your current limits on [Usage → Limits](/billing/usage#limits), not the level number. They apply to [pay as you go](/billing/plans#pay-as-you-go) only. Free has its own fixed limits (see [Free](/billing/plans#free)), and Enterprise has custom limits.
 
 ## The levels
 
@@ -18,7 +18,7 @@ Account levels limit how much an organization can run until it has a payment his
 | Databases | 2 | 4 | 10 | 20 | 30 |
 | Largest service | 2 vCPU · 4 GB | 4 vCPU · 8 GB | 4 vCPU · 16 GB | 8 vCPU · 32 GB | 8 vCPU · 32 GB |
 | Instances per service | 2 | 3 | 3 | 5 | 10 |
-| Volumes | 5, up to 50 GB each | 10, up to 100 GB each | 25, up to 250 GB each | 50, up to 500 GB each | 100, up to 1 TB each |
+| Volumes | 5, up to 50 GB each | 10, up to 100 GB each | 25, up to 250 GB each | 50, up to 500 GB each | 100, up to 1,000 GB each |
 | Builds at the same time | 2 | 3 | 5 | 8 | 10 |
 | Backup and log retention | 14 days | 14 days | 30 days | 30 days | 30 days |
 
@@ -34,12 +34,12 @@ A build over **Builds at the same time** isn't queued: it's refused, and you can
 
 An organization starts on level 1 when a card is added. It moves to the next level by itself when the total it has paid reaches that level's amount.
 
-- The total is the sum of its paid invoices. Credits and promotions don't count.
+- The total is the sum of its paid invoices and the funds it has added. Credit granted by StackBlaze doesn't count.
 - An organization never moves down a level.
 
 ## How charging works
 
-Usage adds up during the billing month, at the [usage rates](/billing/usage#usage-breakdown). The billing month starts on the day the card was added.
+Usage adds up during the billing month, at the [usage rates](/billing/usage#spend-by-resource). The billing month starts on the day the card was added.
 
 Your card is charged at two moments:
 
@@ -48,7 +48,7 @@ Your card is charged at two moments:
 
 So a level 1 organization that uses $40 in a billing month is charged $25 during the month, and $15 at the end of it.
 
-To cap what a month can cost, set a monthly spending limit: usage stops when it is reached.
+To cap what a month can cost, set a monthly spending limit on [Usage → Limits](/billing/usage#spending-limit): when it is reached, your services stop until the next billing period or until you raise the limit.
 
 ## If a charge fails
 
@@ -61,10 +61,12 @@ Your invoices and their status are listed on [Billing](/billing#invoices).
 
 There are two ways to get higher limits before your payments add up to the next level.
 
-### Prepay
+### Add funds
 
-You can prepay. The prepayment becomes credit, and your usage draws it down. It is non-refundable and expires 18 months after purchase.
+On [Usage → Limits](/billing/usage#limits) (or **Account** on [Billing](/billing#account)), click **Add funds**: "Pay ahead with your card. Your usage draws the credit down first." The amounts offered are what the next levels need, for example "$720 raises your limits to 50 projects, 100 services per project, 20 databases, services up to 8 vCPU · 32 GB", or type your own. **Pay** charges the card on file at once, and the limits rise straight away.
+
+Added funds become credit your usage draws down first. They are non-refundable and valid for 18 months.
 
 ### Request a limit increase
 
-You can request a limit increase and give the reason. The StackBlaze team reviews each request.
+On [Usage → Limits](/billing/usage#limits), click **Request an increase**. Choose the **Limit**, type the **New limit** and the **Reason**, and click **Send request**. The StackBlaze team reviews each request and answers by email; your requests and their status are listed in the same window. An approved request raises that one limit, up to level 5's.
