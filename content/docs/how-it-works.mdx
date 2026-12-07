@@ -102,16 +102,16 @@ A push to the branch builds every service that deploys that branch, except when:
 - the service's **Autodeploy** is off. The push is listed on the **Deployment** tab as skipped. (An Instant Rollback turns Autodeploy off.)
 - the commit message contains `[skip deploy]`, `[deploy skip]`, `[skip cd]` or `[cd skip]`. The push is listed as skipped. `[skip ci]` does **not** skip a deploy.
 - the push changed no file the service watches. A service whose **Build path** is a folder only rebuilds when files in that folder change. When GitHub doesn't say which files changed, it rebuilds.
-- the workspace is already running as many builds as its plan allows. See [below](#builds-at-the-same-time).
+- the organization is already running as many builds as its account allows. See [below](#builds-at-the-same-time).
 
 Pushes that arrive close together are built once, from the newest commit. A new deploy of a service replaces one that is still building.
 
 ## Builds at the same time
 
-Each plan runs a set number of builds at once across the whole organization: 1 on the Free Trial and the Free plan, 2 on Developer, 5 on Pro and 10 on Business. A build that would go over it is not queued. It's refused, and nothing is built:
+An organization runs a set number of builds at once, across all its projects. On Free it is 1. On pay as you go the number follows the account level: 2 on level 1, 3 on level 2, 5 on level 3, 8 on level 4 and 10 on level 5 (see [Account levels and limits](/billing/account-levels)). A build that would go over it is not queued. It's refused, and nothing is built:
 
-- A push that hits the limit is listed on the service's **Deployment** tab as **Skipped: build limit**, with an **Upgrade** button, and the bell gets "Build skipped for *service*: …". The running version keeps serving.
-- A build you start yourself (from the dashboard, the CLI or the API) fails with "Your plan runs *N* builds at a time and … running. Try again when it finishes, or upgrade to build more at once." The API answers `402` with the code `CONCURRENT_BUILD_LIMIT`.
+- A push that hits the limit is listed on the service's **Deployment** tab as **Skipped: build limit**, and the bell gets "Build skipped for *service*: …". The running version keeps serving.
+- A build you start yourself (from the dashboard, the CLI or the API) fails with a message that says how many builds your organization runs at a time. The API answers `402` with the code `CONCURRENT_BUILD_LIMIT`.
 
 Start it again once a build finishes. A new build of a service that is already building doesn't count twice: it replaces the old one.
 

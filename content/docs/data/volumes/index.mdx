@@ -11,7 +11,12 @@ A volume is a shared filesystem: if the service runs more than one instance, eve
 
 Only write to the same files from several instances if your app is built for it. A file database such as SQLite on a volume should run with one instance.
 
-Your plan can limit how many volumes your organization has and how big one can be: the Free Trial and the Free plan (with or without a card) have 1 volume of up to 5 GB, the Developer plan 5 volumes of up to 100 GB each, the Pro plan 25 volumes and the Business plan 100 volumes, with no size limit on those two (see [Plans](/billing/plans#the-free-plan)). A volume over the limit is refused when you deploy, with "Your Free plan includes 1 volume. Upgrade to add more." or "A volume can be up to 5 GB on the Free plan; this one asks for 10 GB. Upgrade for larger volumes." Volumes you already have are never removed or shrunk.
+How many volumes your organization can have, and how big one can be, depends on how it pays:
+
+- **Free**: 1 volume of up to 0.5 GB.
+- **Pay as you go**: by account level, from 5 volumes of up to 50 GB each on level 1 to 100 volumes of up to 1 TB each on level 5 (see [Account levels and limits](/billing/account-levels)).
+
+A volume over the limit is refused when you deploy. Volumes you already have are never removed or shrunk.
 
 ## Add a volume
 
@@ -29,7 +34,7 @@ Click **Add volume**. Each volume has:
 
 <Screenshot id="settings/volume-add" alt="A new volume: Name data, Size 5 GB, Mount Path /data" />
 
-The sizes go from **5 GB** to **1 TB**: 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 250, 500 and 750 GB, and 1 TB. On a plan with a largest volume size, the menu stops there: **5 GB** on the Free Trial and on the Free plan, **100 GB** on the Developer plan.
+The sizes go from **5 GB** to **1 TB**: 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 250, 500 and 750 GB, and 1 TB. A volume can't be larger than your account's limit.
 
 <Screenshot id="settings/volume-sizes" alt="The size menu: 5 GB up to 1 TB" />
 

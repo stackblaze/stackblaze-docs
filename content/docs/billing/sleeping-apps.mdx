@@ -1,0 +1,26 @@
+---
+title: Sleeping apps on Free
+description: Which services sleep on Free, when they sleep, how long the first request takes afterwards, what keeps running, and how to keep an app always on.
+---
+
+This page covers sleep on [Free](/billing/plans#free): what sleeps, when, what a visitor sees, and how to avoid it.
+
+## What sleeps, and when
+
+A web app on Free sleeps after 10 minutes without a request. It wakes on the next request.
+
+## The first request after a sleep
+
+The request that wakes the app takes a few seconds, because the app has to start first. A browser sees a "Waking up" page during that time. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
+
+## What keeps running
+
+Databases stay on. They don't sleep.
+
+## How to avoid it
+
+Add a card. That moves the organization to [pay as you go](/billing/plans#pay-as-you-go), where apps are always on. Pay as you go has no free allowance: usage is billed from the first cent (see [How you're charged](/billing/plans#how-youre-charged)).
+
+## Sleeping is not the same as stopped
+
+Sleep is about requests: an app that sleeps wakes on the next one. When the month's $5 of usage is used, services stop instead, and a request doesn't wake them. They start again the next month or when a card is added (see [When the $5 is used](/billing/plans#when-the-5-is-used)).

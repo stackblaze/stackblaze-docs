@@ -1,18 +1,18 @@
-// Billing: Settings → Billing (/billing). Opens every dialog on the page and
-// closes it again: the plan is never changed or cancelled, no GPU credit is
-// bought, no support add-on is added and the billing details are not saved.
-// "Update card" and "Manage in Stripe" leave the dashboard, so they are not
-// clicked. The card, invoice numbers and the address are blanked before every
-// shot, and the flow refuses to shoot while any of them is still on screen.
+// Billing (/billing), Usage → Limits on pay as you go, and New organization.
+// Starts on Free. Performs Add a card (a Stripe test card on dashboard-dev)
+// to show pay as you go, then Remove card and clears the billing address,
+// so the account ends as it began. Every other window is opened and closed
+// without saving. The card, its expiry and invoice numbers are blanked
+// before every shot, and the flow refuses to shoot while one is on screen.
 import { open } from '../lib.mjs';
 
-// Other clients attached to the shared Chrome can race us on a native dialog.
 process.on('uncaughtException', (e) => {
   if (/No dialog is showing/.test(e?.message ?? '')) return;
   console.error(e);
   process.exit(1);
 });
 
+const TEST_CARD = '5555555555554444';
 const c = await open();
 const { page } = c;
 const writes = [];
@@ -21,162 +21,129 @@ page.on('request', (r) => {
   if (r.method() !== 'GET' && u.includes('/api/') && !u.includes('/api/chat/warmup')) writes.push(`${r.method()} ${new URL(u).pathname}`);
 });
 
-/** Blank what is personal to the account: card, invoice numbers, address. */
-async function maskBilling() {
+/** Blank what is personal to the account: card, expiry, invoice numbers. */
+async function maskOnce() {
   const leak = await page.evaluate(() => {
     const secret = [];
     const pm = document.querySelector('[data-testid=payment-method-summary]');
     if (pm) {
-      const m = pm.textContent.match(/ending\s+(\d{4})/); if (m) secret.push(m[1]);
-      const e = pm.textContent.match(/(\d{2}\/\d{2})/); if (e) secret.push(e[1]);
-      pm.textContent = pm.textContent.replace(/ending\s+\d{4}/, 'ending ••••').replace(/\d{2}\/\d{2}/, '••/••');
+      for (const el of pm.querySelectorAll('span')) {
+        const t = el.textContent;
+        const last4 = t.match(/••••\s*(\d{4})/);
+        if (last4) { secret.push(last4[1]); el.textContent = t.replace(/(••••\s*)\d{4}/, '$1••••'); }
+        const exp = t.match(/(\d{2}\/\d{2})/);
+        if (exp) { secret.push(exp[1]); el.textContent = el.textContent.replace(/\d{2}\/\d{2}/, '••/••'); }
+      }
     }
     for (const row of document.querySelectorAll('[data-testid=invoice-row]')) {
       const td = row.querySelectorAll('td')[1];
-      if (td && td.textContent.trim() !== '—') { secret.push(td.textContent.trim()); td.textContent = '••••••••-••••'; }
+      if (td && td.textContent.trim() !== '—' && !td.textContent.includes('•')) { secret.push(td.textContent.trim()); td.textContent = '••••••••-••••'; }
     }
-    const bd = document.querySelector('[data-testid=billing-details-summary]');
-    if (bd) {
-      const ps = [...bd.querySelectorAll('p')];
-      // First line is the company name; the rest is the street and city.
-      for (const p of ps.slice(1)) {
-        for (const part of p.textContent.split(/[·,]/).map((s) => s.trim()).filter((s) => s.length > 3)) secret.push(part);
-        const country = p.textContent.includes('·') ? p.textContent.split('·').pop().trim() : '';
-        p.textContent = country ? `••• ••• · ${country}` : '•••••••';
-      }
-    }
-    for (const id of ['bill-line1', 'bill-line2', 'bill-city', 'bill-postal']) {
-      const el = document.getElementById(id);
-      if (el && el.value) { secret.push(el.value); el.value = '•••••••'; }
-    }
-    const text = document.body.innerText;
-    return secret.filter((s) => s && !s.includes('•') && text.includes(s));
+    return secret.filter((s) => document.body.innerText.includes(s));
   });
-  if (leak.length) throw new Error(`${leak.length} personal value(s) still on screen`);
+  return leak.length;
+}
+/** The invoice list re-renders when it reloads (after a card is added): mask again until nothing is left. */
+async function maskBilling() {
+  for (let i = 0; i < 3; i++) {
+    const left = await maskOnce();
+    await page.waitForTimeout(500);
+    if (!left && !(await maskOnce())) return;
+  }
+  throw new Error('still on screen after masking');
 }
 async function shot(id, opts) {
   await maskBilling();
   await c.shot(id, opts);
 }
-const lastDialog = () => page.locator('[role=dialog],[role=alertdialog]').last();
-async function closeDialog() {
-  await lastDialog().getByRole('button', { name: 'Close' }).click();
-  await page.locator('[role=dialog],[role=alertdialog]').first().waitFor({ state: 'detached' });
+async function openBilling() {
+  await c.goto('/billing');
+  await page.getByTestId('billing-credit').waitFor({ timeout: 30000 });
+  await page.waitForTimeout(1200);
 }
 
-console.log('1. Sidebar → Administration → Billing');
-await c.goto('/');
-// The Administration group in the sidebar can be collapsed.
-const navItem = page.getByText('Billing', { exact: true }).first();
-if (!(await navItem.isVisible().catch(() => false))) await page.getByTestId('nav-group-administration').click();
-await navItem.click();
-await page.waitForURL(/\/billing/);
-await page.getByTestId('invoices-card').waitFor({ timeout: 30000 });
-await page.getByTestId('gpu-credit-card').waitFor();
-await page.waitForTimeout(1000);
-await shot('billing/1-overview', { around: [page.getByRole('heading', { name: 'Billing' }).first(), page.getByTestId('credits-card'), page.getByTestId('gpu-credit-card')], pad: 16 });
+console.log('1. Billing on Free: Account and Credit');
+await openBilling();
+await page.getByTestId('account-card-free').waitFor();
+await shot('billing/1-account-free', { around: [page.getByRole('heading', { name: 'Account' }).first(), page.getByTestId('billing-credit')], pad: 16 });
 
-console.log('2. Change plan: the picker, monthly and annual');
-await page.getByTestId('change-plan').click();
-const dlg = lastDialog();
-await page.getByTestId('upgrade-picker-pane').waitFor();
-await dlg.getByText("What's included:").waitFor();
-await page.waitForTimeout(1500);
-// The window scrolls when the downgrade checks are long: shoot its top,
-// the plan, the cadence, what's included and the change summary.
-await page.waitForTimeout(2500);
-await dlg.evaluate((el) => { for (const n of [el, ...el.querySelectorAll('*')]) if (n.scrollTop) n.scrollTop = 0; });
-await shot('billing/2-change-plan', { around: [dlg.getByRole('heading').first(), dlg.getByText('Unlimited free build minutes'), dlg.getByText('Downgrade your plan'), dlg.getByText('No refund for the current billing period.')], pad: 24 });
-await page.getByTestId('plan-picker-trigger').click();
-const list = page.getByTestId('plan-picker-list');
-await list.waitFor();
-const offered = await list.locator('[data-testid^=plan-option-]').evaluateAll((es) => es.map((e) => e.dataset.testid.replace('plan-option-', '')));
-console.log('    offered:', offered.join(', '));
-await shot('billing/3-plan-list', { around: [page.getByTestId('plan-picker-trigger'), list], pad: 16 });
-for (const slug of offered) {
-  if (!(await list.isVisible())) await page.getByTestId('plan-picker-trigger').click();
-  await page.getByTestId(`plan-option-${slug}`).click();
-  await page.waitForTimeout(800);
-  for (const cad of ['Annual', 'Monthly']) {
-    await dlg.getByRole('tab', { name: cad }).click();
-    await page.waitForTimeout(600);
-    console.log(`    ${slug} ${cad}:`, (await page.getByTestId('plan-picker-headline').innerText()).trim());
-  }
-}
-// Back to Pro, annual, for the shot.
-await page.getByTestId('plan-picker-trigger').click();
-await page.getByTestId('plan-option-pro').click();
-await dlg.getByRole('tab', { name: 'Annual' }).click();
-await dlg.getByText('Billed once a year, up front').waitFor();
+console.log('2. Add a card (test card), with the billing address');
+await page.getByTestId('account-add-card').click();
+await page.getByTestId('add-card-form').waitFor();
+await page.waitForTimeout(6000);
+const cardF = page.frameLocator('[data-testid="add-card-form"] iframe').first();
+const addrF = page.frameLocator('[data-testid="add-card-address"] iframe').first();
+await addrF.locator('select[name="country"]').selectOption('US');
+await page.waitForTimeout(1200);
+await addrF.locator('input[name="name"]').fill('Example Inc.');
+await addrF.locator('input[name="addressLine1"]').fill('1 Market St');
+await page.keyboard.press('Escape');
+await addrF.locator('input[name="locality"]').fill('San Francisco');
+await addrF.locator('select[name="administrativeArea"]').selectOption('CA').catch(async () => addrF.locator('input[name="administrativeArea"]').fill('CA'));
+await addrF.locator('input[name="postalCode"]').fill('94105');
+await c.shot('billing/2-add-card', { locator: '[role=dialog]' });
+await cardF.locator('input[name="number"]').fill(TEST_CARD);
+await cardF.locator('input[name="expiry"]').fill('12 / 34');
+await cardF.locator('input[name="cvc"]').fill('123');
 await page.waitForTimeout(800);
-await shot('billing/4-change-plan-annual', { around: [page.getByTestId('plan-picker-trigger'), dlg.getByText('Billed once a year, up front')], pad: 16 });
-await closeDialog();
+await page.getByTestId('add-card-save').click();
+await page.getByTestId('add-card-saved').waitFor({ timeout: 60000 });
+await page.getByTestId('add-card-done').click();
+await page.waitForTimeout(4000);
 
-console.log('3. Cancel subscription → Keep my plan');
-await page.getByTestId('cancel-subscription').click();
-const cd = lastDialog();
-await cd.getByText('Cancel your subscription?').waitFor();
-await page.waitForTimeout(500);
-await shot('billing/5-cancel', { around: [cd], pad: 0 });
-await cd.getByRole('button', { name: 'Keep my plan' }).click();
-await page.locator('[role=dialog],[role=alertdialog]').first().waitFor({ state: 'detached' });
-await page.getByTestId('cancel-subscription').waitFor();
-
-console.log('4. GPU credit: presets, a typed amount and its checks (nothing bought)');
-const gpu = page.getByTestId('gpu-credit-card');
-const custom = page.getByTestId('gpu-credit-custom');
-const said = {};
-for (const v of ['abc', '5', '2500']) {
-  await custom.fill(v);
-  said[v] = await page.getByTestId('gpu-credit-amount-error').innerText();
-  if (await page.getByTestId('gpu-credit-buy').isEnabled()) throw new Error(`Add credit enabled for ${v}`);
-}
-console.log('    errors:', JSON.stringify(said));
-await custom.fill('5');
-await shot('billing/6-gpu-credit-min', { around: [gpu], pad: 8 });
-await custom.fill('');
-await page.getByTestId('gpu-credit-preset-2500').click();
-if (!(await page.getByTestId('gpu-credit-buy').isEnabled())) throw new Error('Add credit disabled with a preset');
-await shot('billing/7-gpu-credit', { around: [gpu], pad: 8 });
-
-console.log('5. Payment method and billing details');
-const pm = page.getByTestId('payment-method-card');
-await pm.scrollIntoViewIfNeeded();
-await page.waitForTimeout(400);
-await shot('billing/8-payment-details', { around: [pm, page.getByTestId('billing-details-card')], pad: 8 });
-await page.getByTestId('edit-billing-details').click();
-const bd = lastDialog();
-await bd.locator('#bill-line1').waitFor();
-await page.waitForTimeout(800);
-await shot('billing/9-billing-details', { around: [bd], pad: 0 });
-await closeDialog();
-
-console.log('6. Support → Compare support plans');
-const sup = page.getByTestId('support-summary-card');
-await sup.scrollIntoViewIfNeeded();
-await page.getByTestId('compare-support-plans').click();
-const sd = lastDialog();
-await sd.getByTestId('support-plan-enterprise').waitFor();
-await page.waitForTimeout(600);
-await shot('billing/10-support-plans', { around: [sd], pad: 0 });
-console.log('    Enterprise → Contact us links to', await sd.getByTestId('support-contact-enterprise').getAttribute('href'));
-// Add Standard asks first: read the question, then say no.
-await sd.getByTestId('support-buy-standard').click();
-const ask = page.locator('[role=dialog],[role=alertdialog]').filter({ hasText: 'Add Standard support?' }).last();
-await ask.waitFor();
-console.log('    confirm:', (await ask.innerText()).replace(/\s+/g, ' '));
-await page.waitForTimeout(400);
-await shot('billing/12-support-confirm', { around: [ask], pad: 0 });
-await ask.getByRole('button', { name: 'Cancel' }).click();
-await ask.waitFor({ state: 'detached' });
-await closeDialog();
-
-console.log('7. Invoices and Manage in Stripe');
+console.log('3. Billing on pay as you go: Account, Payment methods, Invoices');
+await openBilling();
+await page.getByTestId('account-card-payg').waitFor({ timeout: 30000 });
+await shot('billing/3-account-payg', { around: [page.getByRole('heading', { name: 'Account' }).first(), page.getByTestId('account-card-payg')], pad: 16 });
+const pmSection = page.getByTestId('payment-method-card');
+await pmSection.scrollIntoViewIfNeeded();
+await page.getByTestId('payment-method-more').click();
+await page.getByTestId('remove-card').waitFor();
+await shot('billing/4-payment-methods', { around: [pmSection, page.getByRole('menu')], pad: 12 });
+await page.keyboard.press('Escape');
 const inv = page.getByTestId('invoices-card');
 await inv.scrollIntoViewIfNeeded();
-await page.getByText('Need to cancel your subscription?').scrollIntoViewIfNeeded();
-await page.waitForTimeout(400);
-await shot('billing/11-invoices', { around: [inv, page.getByText('Need to cancel your subscription?')], pad: 8 });
+await page.waitForTimeout(500);
+await shot('billing/5-invoices', { around: [inv], pad: 8 });
 
-if (writes.length) throw new Error(`the flow sent writes: ${writes.join(', ')}`);
+console.log('4. Usage → Limits on pay as you go, and Set spend limit');
+await c.goto('/usage#limits');
+const limits = page.getByTestId('account-limits-card');
+await limits.waitFor({ timeout: 30000 });
+await page.getByTestId('limits-spend-limit').waitFor();
+await page.waitForTimeout(800);
+await shot('billing/usage-4-limits-payg', { around: [limits], pad: 8 });
+await page.getByTestId('limits-spend-limit').click();
+await page.getByTestId('spend-limit-fields').waitFor();
+await page.waitForTimeout(600);
+await shot('billing/usage-5-spend-limit', { locator: '[role=dialog]' });
+await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+
+console.log('5. New organization when the account already has one');
+await c.goto('/');
+await page.getByTestId('org-switcher').click();
+await page.getByText('Create Organization').click();
+await page.getByTestId('new-org-payg').waitFor({ timeout: 30000 });
+await page.getByTestId('new-org-card').locator('iframe').first().waitFor();
+await page.waitForTimeout(5000);
+await c.shot('projects/org-6-new-org', { locator: '[role=dialog]' });
+await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+
+console.log('6. Put the account back: Remove card, clear the billing address');
+await openBilling();
+await page.getByTestId('payment-method-more').click();
+await page.getByTestId('remove-card').click();
+await page.waitForTimeout(1200);
+await page.getByRole('alertdialog').or(page.getByRole('dialog')).last().getByRole('button', { name: /remove|confirm|yes/i }).last().click();
+await page.getByTestId('payment-method-none').waitFor({ timeout: 60000 });
+const cleared = await page.request.put(new URL('/api/billing/address', page.url()).href, {
+  data: { name: '', line1: '', line2: '', city: '', state: '', postalCode: '', country: '', taxIdValue: '' },
+});
+if (!cleared.ok()) throw new Error(`clearing the billing address: ${cleared.status()}`);
+
+// Add a card, Remove card and the address are the writes this flow makes;
+// opening New organization starts its card setup (a SetupIntent, no charge).
+const expected = /^(POST|PUT|DELETE) \/api\/(billing\/(payment-method|address)|workspaces\/with-card\/setup)/;
+const other = writes.filter((w) => !expected.test(w));
+if (other.length) throw new Error(`the flow sent other writes: ${other.join(', ')}`);
 await c.done();

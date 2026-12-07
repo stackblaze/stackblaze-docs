@@ -1,91 +1,65 @@
 ---
 title: Billing
-description: Your current plan, GPU credit, how you pay, billing details, support plans and invoices.
+description: How your organization pays, its credit, the card and billing address, and every invoice.
 ---
 
-The **Billing** page holds your organization's plan, its prepaid GPU credit, the card you pay with, the details printed on your invoices, your support plan and every invoice. What you have used this period is on [Usage](/billing/usage).
+The **Billing** page shows how your organization pays, any credit it has, the card you pay with, the address printed on your invoices, and every invoice. What your apps used is on [Usage](/billing/usage), not here.
 
 ## Open Billing
 
 In the sidebar, under **Administration**, click **Billing**.
 
-<Screenshot id="billing/1-overview" alt="Billing: Credits $3.00, the Current plan card with Business $499/mo, Change plan and Cancel subscription, and the GPU credit card" />
+## Account
 
-## Credits
+**Account** says how the organization pays and what to do next.
 
-When your organization has promotional credit, a **Credits** row at the top shows the balance: "Promotional credit, used before your card is charged." The expiry date follows, for example "Expires February 11, 2027."
+- **Free**: "Apps sleep after 10 minutes without a request and wake on the next one. Includes $5 of usage a month; when it is used, services stop until next month. Adding a card moves you to pay as you go: apps stay on and you pay only for usage." **Add a card** opens the card form (see [Add a card](#add-a-card)).
+- **Pay as you go**: "Your card is charged when the balance reaches $25, and at the end of the period." The amount is higher once your limits have risen (see [How charging works](/billing/account-levels#how-charging-works)). **Paid to date** is what the organization has paid so far, and **See limits** opens [Usage → Limits](/billing/usage#limits). **Add funds** pays ahead (see [Add funds](/billing/account-levels#add-funds)).
 
-## Current plan
+See [Free, pay as you go and Enterprise](/billing/plans) for what each includes.
 
-The **Current plan** card shows the plan's name and price, for example **Business** **$499/mo**, and when the included usage starts again: "Included usage resets on Dec 11 (17 days left)". From it you can change plan, upgrade, downgrade or cancel: see [Plans](/billing/plans).
+<Screenshot id="billing/1-account-free" alt="Account on Free with Add a card and the Free rules, and Credit with GPU credit and Add credit" />
 
-## GPU credit
+<Screenshot id="billing/3-account-payg" alt="Account on pay as you go: Add funds, the card is charged when the balance reaches $25, and Paid to date with See limits" />
 
-**GPU credit** is prepaid credit for AI model GPU time. Models are paused when it runs out. The card shows the balance and your **Recent top-ups**.
+## Credit
 
-To add credit, pick **$10**, **$25**, **$50** or **$100**, or type an amount in **Other amount**, then click **Add credit**. **Add credit** goes on to checkout, where you pay.
+**Credit** lists money the organization already has:
 
-A typed amount is checked as you type:
+- **Account credit**, when StackBlaze has granted the organization credit: the balance and when it expires. It is used before your card is charged.
+- **Prepaid funds**, when you have [added funds](/billing/account-levels#add-funds): the balance your usage draws down first.
+- **GPU credit**: prepaid credit for AI model GPU time; models pause when it runs out. **Add credit** opens the amounts ($10, $25, $50 or $100, or **Other amount**, from $10 to $2,000) and goes on to checkout, where you pay.
 
-| You type | You see |
-| --- | --- |
-| Something that isn't an amount | Enter an amount in dollars, such as 25 or 12.50. |
-| Less than $10 | The smallest amount is $10. |
-| More than $2,000 | The largest amount is $2000. |
+GPU time for [AI models](/ai/models) is paid only from GPU credit, never from your usage.
 
-**Add credit** stays greyed out until the amount is valid.
+## Payment methods
 
-<Screenshot id="billing/6-gpu-credit-min" alt="GPU credit with 5 typed in Other amount, Add credit greyed out and The smallest amount is $10." />
+**Payment methods** shows the card you pay with and your billing address.
 
-## Payment method
+<Screenshot id="billing/4-payment-methods" alt="Payment methods: a Mastercard with its number and expiry hidden, Default, the card menu with Update card and Remove card, Edit billing details, and the billing address" />
 
-**Payment method** shows the card on file: its brand, the last four digits and when it expires, with "Charged for renewals."
+- With no card: "You haven't added a payment method yet." and **Add payment method**.
+- With a card: its brand and last four digits, when it expires, and **Default**. The **⋯** menu next to it has **Update card** (opens the billing portal) and **Remove card** (see [Removing the card](/billing/plans#removing-the-card)).
+- **Billing address**: the company, address and tax ID printed on your invoices. **Add billing details** (or **Edit billing details**) opens the form. The tax ID field is named for the country, for example **GST/HST number** for Canada.
 
-**Update card** opens the billing portal in the same tab, where you change the card.
+When a card has expired or expires within 30 days, a warning asks you to update it so charges don't fail.
 
-<Screenshot id="billing/8-payment-details" alt="Payment method with a Visa card and Update card, and Billing details with Edit" />
+### Add a card
 
-## Billing details
+<Screenshot id="billing/2-add-card" alt="Add a card: the card number, expiry and security code, and the billing address with name, country and address, then Cancel and Save card" />
 
-**Billing details** is the company, address and tax ID printed on your invoices. Click **Edit** to change them.
+The card form asks for the card and the billing address. The address is your tax location, so it is saved first; then the card is saved. Nothing is charged when you add a card. On Free, adding a card moves the organization to [pay as you go](/billing/plans#pay-as-you-go) at once.
 
-<Screenshot id="billing/9-billing-details" alt="The Billing details window: Company name, Country, Street address, Address line 2, City and postal code, Province, GST/HST number and Save" />
-
-| Field | |
-| --- | --- |
-| **Company name** | Optional. |
-| **Country** | Required. |
-| **Street address** | Required. |
-| **Address line 2** | Optional. |
-| **City and postal code** | Required. |
-| **Province** | Required (a list, for Canada). |
-| **GST/HST number** | Optional. The business tax ID printed on invoices, for example 123456789RT0001. |
-
-The tax ID field is named for the country; the window above is for Canada. **Save** stays greyed out until you change something. To leave without saving, close the window with **×**.
-
-## Support plans
-
-The **Support** card says which support plan you're on. Click **Compare support plans** to see them side by side.
-
-<Screenshot id="billing/10-support-plans" alt="Support plans: Community Free, Standard $19/month, Premium $149/month and Enterprise Custom" />
-
-| Plan | Price | Response | Includes |
-| --- | --- | --- | --- |
-| **Community** | Free | Best effort | The community chat, documentation and guides |
-| **Standard** | $19/month | 24-hour first response on business days | Email support, help with deploys, builds and databases |
-| **Premium** | $149/month | 8-hour first response, 1 hour for urgent issues | Free hands-on migration from your current setup, architecture reviews |
-| **Enterprise** | Custom | 24/7 response with an uptime SLA | A dedicated chat channel, free hands-on migration, a named support engineer, custom terms |
-
-Community comes with every plan. Standard and Premium are add-ons you can buy on any plan. Click **Add Standard** or **Add Premium** and the dashboard asks first, for example "Add Standard support? $19/month, billed monthly with your plan. Prices exclude tax." Click **Cancel** to back out.
-
-<Screenshot id="billing/12-support-confirm" alt="Add Standard support? $19/month, billed monthly with your plan. Prices exclude tax. Cancel and Add Standard" />
-
-For Enterprise, **Contact us** opens the StackBlaze contact page. To leave the comparison, close the window with **×**.
+A prepaid card isn't accepted for pay as you go.
 
 ## Invoices
 
-**Invoices** lists every invoice for this organization, newest first, 10 to a page (change it with **10 / page**). Each row has the **Date**, the **Invoice** number, the **Amount**, the **Status** (for example **Paid**) and a **PDF** link that opens the invoice. Click a column heading to sort by it, or search with **Search invoices…**.
+<Screenshot id="billing/5-invoices" alt="Invoices: Search invoices, the Date, Invoice, Amount and Status columns with Paid, Draft and Void invoices and PDF links, and 10 / page" />
 
-<Screenshot id="billing/11-invoices" alt="Invoices: Date, Invoice, Amount, Status and PDF for three paid invoices, and Need to cancel your subscription? Manage in Stripe" />
+**Invoices** lists every invoice for this organization, 10 to a page (change it with **10 / page**). Each row has the **Date**, the **Invoice** number, the **Amount**, the **Status** (for example **Paid** or **Void**) and a **PDF** link. Click a column heading to sort by it.
 
-Below the list, **Manage in Stripe** opens the same billing portal as **Update card**, where you can also manage your subscription.
+If a charge fails, an alert at the top of Billing says so and links to **Pay invoice**. Running apps are not affected, but you can't deploy or create anything until the invoice is paid (see [If a charge fails](/billing/account-levels#if-a-charge-fails)).
+
+## Support plans
+
+Support plans are on the [Support](/support#support-plans) page.
