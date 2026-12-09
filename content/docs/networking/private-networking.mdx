@@ -44,7 +44,7 @@ Inside the environment, these names also reached the same service:
 - its resource name (`wsdemo-zmfb`),
 - both with `-kuberoapp` added (`wsdemo-kuberoapp`, `wsdemo-zmfb-kuberoapp`).
 
-They are handy in a `docker-compose.yml` you [imported](/build-deploy/import), where services call each other by name. A short name can be taken by something else in the environment, though, such as a database with the same name. The private address from `STACKBLAZE_PRIVATE_DOMAIN` always belongs to the service.
+They are handy in a `docker-compose.yml` you [imported](/build-deploy/import), where services call each other by name. A service that came from a Compose file, by import or from a repository that holds one, also answers at its Compose service name, on port 80 and on the port the file gives it. A short name can be taken by something else in the environment, though, such as a database with the same name. The private address from `STACKBLAZE_PRIVATE_DOMAIN` always belongs to the service.
 
 ## Databases and add-ons
 

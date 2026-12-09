@@ -112,11 +112,16 @@ We imported a `docker-compose.yml` that uses each of these fields into an empty 
 | any other `image` | a service that runs that image, with its tag |
 | `build` | a service built with **Docker**: `context` becomes the **Build path** and `dockerfile` the Dockerfile |
 | `ports` | the service's port: the container side, so `"8080:3000"` gives `3000`. Only the first port is used. |
-| no `ports` | a **Worker** (no port, no URL) |
+| `expose`, or no `ports` but the image listens on a port | an **Internal** service: reachable inside the project, no public URL |
+| no port at all | a **Worker** (no port, no URL) |
 | `environment` | variables. A value that names another Compose service, such as `db` or `cache`, is pointed at that database's private address. `${NAME}` is asked for under **Values this file asks for**. |
 | `command` | the start command |
 | `volumes` (a named volume) | a 1 GiB volume at that path. Bind mounts such as `./src:/app` are dropped. |
 | `deploy.replicas` | the number of instances |
+
+If the file publishes no port for any service, the dialog says **No public service detected** and asks which service should get the public URL. You can change any service's type later under [Visibility](/networking/visibility).
+
+Each service keeps its Compose name inside the environment, on port 80 and on the port the file gives it, so `http://backend:8000` keeps working. See [Private networking](/networking/private-networking).
 
 Other datastore images that have no StackBlaze equivalent are skipped, with a note saying so. A service with neither `image` nor `build` is skipped too.
 
