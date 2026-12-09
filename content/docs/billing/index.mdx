@@ -1,65 +1,76 @@
 ---
 title: Billing
-description: How your organization pays, its credit, the card and billing address, and every invoice.
+description: How your organization pays, its credit, its payment method and billing address, and every invoice.
 ---
 
-The **Billing** page shows how your organization pays, any credit it has, the card you pay with, the address printed on your invoices, and every invoice. What your apps used is on [Usage](/billing/usage), not here.
+The **Billing** page: "Manage your account, payment methods and invoices." It shows how your organization pays, any credit it has, the payment method you pay with, the address printed on your invoices, and every invoice. What your apps used is on [Usage](/billing/usage): **View usage** at the top of the page opens it.
 
 ## Open Billing
 
 In the sidebar, under **Administration**, click **Billing**.
 
-## Account
+## Your account
 
-**Account** says how the organization pays and what to do next.
+The first card, **Your account**, says whether the organization is on **Free** or **Pay as you go**, and what to do next. See [Free, pay as you go and Enterprise](/billing/plans) for what each includes.
 
-- **Free**: "Apps sleep after 10 minutes without a request and wake on the next one. Includes $5 of usage a month; when it is used, services stop until next month. Adding a card moves you to pay as you go: apps stay on and you pay only for usage." **Add a card** opens the card form (see [Add a card](#add-a-card)).
-- **Pay as you go**: "Your card is charged when the balance reaches $25, and at the end of the period." The amount is higher once your limits have risen (see [How charging works](/billing/account-levels#how-charging-works)). **Paid to date** is what the organization has paid so far, and **See limits** opens [Usage → Limits](/billing/usage#limits). **Add funds** pays ahead (see [Add funds](/billing/account-levels#add-funds)).
+**Free** has **Add payment method** (see [Add a payment method](#add-a-payment-method)). Under it:
 
-See [Free, pay as you go and Enterprise](/billing/plans) for what each includes.
+- **Included on Free**: "$5 of monthly usage", "Apps sleep after 10 minutes of inactivity" and "Services pause when included usage runs out".
+- **Unlock pay as you go**: "Always-on applications", "Higher resource limits" and "Usage-based billing".
 
-<Screenshot id="billing/1-account-free" alt="Account on Free with Add a card and the Free rules, and Credit with GPU credit and Add credit" />
+<Screenshot id="billing/1-account-free" alt="Your account on Free with Add payment method, Included on Free and Unlock pay as you go, and GPU credit beside No payment method" />
 
-<Screenshot id="billing/3-account-payg" alt="Account on pay as you go: Add funds, the card is charged when the balance reaches $25, and Paid to date with See limits" />
+**Pay as you go** has **Add funds**, which pays ahead (see [Add funds](/billing/account-levels#add-funds)). Under it:
+
+- **How you are charged**: "Your payment method is charged when the balance reaches $25, and at the end of the period." The amount is higher once your limits have risen (see [How charging works](/billing/account-levels#how-charging-works)). "Apps stay on; you pay only for what you use."
+- **Your account**: "Paid to date", what the organization has paid so far, and **See limits**, which opens [Usage → Limits](/billing/usage#limits).
+
+<Screenshot id="billing/3-account-payg" alt="Your account on pay as you go with Add funds, How you are charged, and Paid to date with See limits" />
 
 ## Credit
 
-**Credit** lists money the organization already has:
+Beside the payment method are the cards for money the organization already has:
 
-- **Account credit**, when StackBlaze has granted the organization credit: the balance and when it expires. It is used before your card is charged.
-- **Prepaid funds**, when you have [added funds](/billing/account-levels#add-funds): the balance your usage draws down first.
-- **GPU credit**: prepaid credit for AI model GPU time; models pause when it runs out. **Add credit** opens the amounts ($10, $25, $50 or $100, or **Other amount**, from $10 to $2,000) and goes on to checkout, where you pay.
+- **GPU credit**: the "Available prepaid GPU balance" for AI model GPU time. "AI models pause when your GPU credit runs out." **Add credit** opens the amounts ($10, $25, $50 or $100, or **Other amount**, from $10 to $2,000) and its recent top-ups; **Buy credit** goes on to checkout, where you pay.
+- **Account credit**, when the organization has some: credit "granted by StackBlaze, used before your payment method is charged", with when it expires, and funds you [added](/billing/account-levels#add-funds), "used before your payment method is charged".
 
 GPU time for [AI models](/ai/models) is paid only from GPU credit, never from your usage.
 
-## Payment methods
+## Payment method
 
-**Payment methods** shows the card you pay with and your billing address.
+**Payment method** shows how you pay and your billing address.
 
-<Screenshot id="billing/4-payment-methods" alt="Payment methods: a Mastercard with its number and expiry hidden, Default, the card menu with Update card and Remove card, Edit billing details, and the billing address" />
+- With none: "No payment method" and "Add a payment method to enable pay-as-you-go billing." Add one with **Add payment method** in [Your account](#your-account).
+- With one: its brand and last four digits, when it expires, and **Default**. The **⋯** menu next to it has **Update payment method** (opens the billing portal) and **Remove payment method** (see [Removing the payment method](/billing/plans#removing-the-payment-method)).
+- **Billing address**: the company, address and tax ID printed on your invoices. **Add billing details** (or **Edit billing details**) opens **Billing details**: "Company, address and tax ID printed on your invoices." The tax ID field is named for the country, for example **GST/HST number** for Canada, and is optional. Only workspace owners and billing admins can see the billing address.
 
-- With no card: "You haven't added a payment method yet." and **Add payment method**.
-- With a card: its brand and last four digits, when it expires, and **Default**. The **⋯** menu next to it has **Update card** (opens the billing portal) and **Remove card** (see [Removing the card](/billing/plans#removing-the-card)).
-- **Billing address**: the company, address and tax ID printed on your invoices. **Add billing details** (or **Edit billing details**) opens the form. The tax ID field is named for the country, for example **GST/HST number** for Canada.
+<Screenshot id="billing/4-payment-methods" alt="Payment method: a Mastercard with its number and expiry hidden, Default, the menu with Update payment method and Remove payment method, and the billing address with Edit billing details" />
 
-When a card has expired or expires within 30 days, a warning asks you to update it so charges don't fail.
+When a card has expired or expires soon, a warning asks you to update it "so charges don't fail."
 
-### Add a card
+### Add a payment method
 
-<Screenshot id="billing/2-add-card" alt="Add a card: the card number, expiry and security code, and the billing address with name, country and address, then Cancel and Save card" />
+On Free, **Add payment method** opens the form: "Adding a payment method moves your workspace to pay as you go: apps stay on and you pay only for usage." It asks for the card and, under **Billing address**, the address. Click **Save card**; **Cancel** closes it.
 
-The card form asks for the card and the billing address. The address is your tax location, so it is saved first; then the card is saved. Nothing is charged when you add a card. On Free, adding a card moves the organization to [pay as you go](/billing/plans#pay-as-you-go) at once.
+<Screenshot id="billing/2-add-card" alt="Add payment method: the card number, expiry and security code, and the billing address with name, country and address, then Cancel and Save card" />
 
-A prepaid card isn't accepted for pay as you go.
+The address is your tax location, so it is saved first; then the card is saved. When it is saved, the form says "Card added" and "Your workspace is now on pay as you go. Apps stay on and you pay only for what you use." Click **Done**.
+
+If the card can't move the organization off Free (for example, it is already used by another workspace), the form says "Your workspace stays on Free." and why.
 
 ## Invoices
 
-<Screenshot id="billing/5-invoices" alt="Invoices: Search invoices, the Date, Invoice, Amount and Status columns with Paid, Draft and Void invoices and PDF links, and 10 / page" />
+**Invoices**: "View and download your billing history." It lists every invoice for this organization, newest first, 10 to a page (change it with **10 / page**). Each row has the **Date** (click it to sort), the **Invoice** number, the **Amount**, the **Status** (for example **Paid** or **Void**) and a **PDF** link. The footer counts the invoices in the workspace.
 
-**Invoices** lists every invoice for this organization, 10 to a page (change it with **10 / page**). Each row has the **Date**, the **Invoice** number, the **Amount**, the **Status** (for example **Paid** or **Void**) and a **PDF** link. Click a column heading to sort by it.
+- **All statuses** filters the list by status.
+- **Hide zero-value invoices** leaves out invoices of $0.
 
-If a charge fails, an alert at the top of Billing says so and links to **Pay invoice**. Running apps are not affected, but you can't deploy or create anything until the invoice is paid (see [If a charge fails](/billing/account-levels#if-a-charge-fails)).
+<Screenshot id="billing/5-invoices" alt="Invoices: the All statuses filter, Hide zero-value invoices, the Date, Invoice, Amount, Status and PDF columns, and 10 / page" />
 
-## Support plans
+With none yet, it says "No invoices yet" and "Your first invoice appears here after your first billing period." Only workspace owners and billing admins can see invoices.
 
-Support plans are on the [Support](/support#support-plans) page.
+## If a payment fails
+
+An alert at the top of Billing says so: "A payment failed. Your running apps are not affected, but you cannot deploy or create anything until the invoice is paid." **Pay invoice** opens the unpaid invoice. When there is no invoice link, update your payment method and the invoice is charged again.
+
+If the invoice stays unpaid, the apps are paused and the alert says "Payment failed and your apps are paused. Pay the open invoice to resume.", with the date after which the organization will be deleted if no payment is received. You can't delete your account while a balance is unpaid. See [If a charge fails](/billing/account-levels#if-a-charge-fails).
