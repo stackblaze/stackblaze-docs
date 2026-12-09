@@ -1,5 +1,5 @@
-// Usage (/usage) on Free: the period, the three figures, Spend by resource
-// with every rate, and Limits. Read only: the flow fails if it sends a write.
+// Usage (/usage) on Free: the tabs, the period, the financial overview and
+// Cost breakdown, Usage by resource with every rate, and Limits. Read only: the flow fails if it sends a write.
 import { open } from '../lib.mjs';
 
 process.on('uncaughtException', (e) => {
@@ -16,7 +16,7 @@ page.on('request', (r) => {
   if (r.method() !== 'GET' && u.includes('/api/') && !u.includes('/api/chat/warmup')) writes.push(`${r.method()} ${new URL(u).pathname}`);
 });
 
-console.log('1. Usage: the period and the Summary figures');
+console.log('1. Usage: the tabs, the period, the overview and Cost breakdown');
 await c.goto('/');
 const navItem = page.getByText('Usage', { exact: true }).first();
 if (!(await navItem.isVisible().catch(() => false))) await page.getByTestId('nav-group-administration').click();
@@ -24,13 +24,14 @@ await navItem.click();
 await page.waitForURL(/\/usage/);
 await page.getByTestId('usage-stats').waitFor({ timeout: 30000 });
 await page.waitForTimeout(800);
-for (const id of ['stat-spent', 'stat-daily', 'stat-credit']) {
+for (const id of ['stat-spent', 'stat-daily', 'stat-due', 'stat-credit']) {
   console.log(`    ${id}:`, (await page.getByTestId(id).innerText().catch(() => '—')).replace(/\s+/g, ' '));
 }
-await c.shot('billing/usage-1-summary', { around: [page.getByRole('heading', { name: 'Usage' }).first(), page.getByTestId('usage-stats')], pad: 16 });
+await page.getByTestId('usage-cost-breakdown').waitFor();
+await c.shot('billing/usage-1-summary', { around: [page.getByTestId('usage-tab-summary'), page.getByTestId('usage-stats'), page.getByTestId('usage-cost-breakdown')], pad: 16 });
 
-console.log('2. Spend by resource, every rate shown');
-await page.getByTestId('usage-show-all').click().catch(() => {});
+console.log('2. Usage by resource, Show unused resources ticked');
+await page.getByTestId('usage-show-all').check().catch(() => {});
 const bd = page.getByTestId('usage-breakdown');
 await page.setViewportSize({ width: 1440, height: 1300 });
 await page.waitForTimeout(600);

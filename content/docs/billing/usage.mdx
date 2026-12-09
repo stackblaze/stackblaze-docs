@@ -1,86 +1,97 @@
 ---
 title: Usage
-description: What your apps used, by resource and by project, what it costs, and the limits of your organization, with the spending limit.
+description: What your apps used, by resource and by project, what it costs, and the limits of your organization, with the spend limit.
 ---
 
-The **Usage** page shows what your apps used, what that costs, and what your organization can run. It has three views: **Summary**, **By project** and **Limits**.
+The **Usage** page shows what your apps used, what that costs, and what your organization can run: "Track your resource consumption and associated costs." Every organization has the same Usage page. Its views are the tabs on the left: **Summary**, **By project** and **Limits**.
 
 ## Open Usage
 
-In the sidebar, under **Administration**, click **Usage**.
+In the sidebar, under **Administration**, click **Usage**. **View usage** at the top of [Billing](/billing) opens it too.
 
 ## The period
 
-**This period** shows the current billing period, with its dates next to it, for example "Dec 7, 2026 – Jan 7, 2027". **Last period** shows the one before. An organization created during this period has no last period yet, so the button isn't shown.
+On **Summary** and **By project**, the period control shows the dates of the billing period, for example "Dec 7, 2026 – Jan 7, 2027", with **This period** and **Last period**. An organization created during this period has no last period yet, so **Last period** isn't shown.
 
-When a limit is full or nearly full, a warning above every view names it, for example "Projects 1 / 1, at limit." **View limits** opens [Limits](#limits); on Free, **Add a card** is there too.
+When a limit is reached, a line above the view names it, for example "You've reached your project limit.", with **View limits**, which opens [Limits](#limits).
 
 ## Summary
 
-The Summary starts with three figures:
+<Screenshot id="billing/usage-1-summary" alt="Usage on Free: Summary, By project and Limits, the period with This period, Resource consumption, Daily average and Amount due, Included usage with what is remaining, and Cost breakdown" />
 
-<Screenshot id="billing/usage-1-summary" alt="Usage on Free: This period with its dates, Summary, By project and Limits, the warning Projects 1 / 1, at limit with View limits and Add a card, and Total spend, Daily average and Included left $5.00 of $5.00" />
+### Financial overview
 
-- **Total spend**: what the period's usage costs. On Free it says "Nothing is charged on Free"; on pay as you go, "Charged to your card".
-- **Daily average**: the spend per day so far (for the last period, over the whole period).
-- On Free, **Included left**: what is left of the $5 included this month, for example "$5.00 of $5.00". On pay as you go, **Projected**: this period at the current daily rate.
+The first card has three figures:
 
-### Spend by resource
+- **Resource consumption**: what the period's usage costs. On Free it says "Covered by included credits" (or "Included usage is used up"); on pay as you go, "This billing period".
+- **Daily average**: the cost per day so far (for the last period, over the whole period).
+- **Amount due**: on Free "$0.00" and "No payment required"; on pay as you go what the period's usage costs, "Charged to your payment method".
 
-**Spend by resource** lists what your apps used, one row per resource, with the rate under each name, what was used and what it cost. Resources you didn't use are folded away under **Show all rates**.
+On Free, **Included usage** under them shows what is left of the $5 included this period ("$5.00 remaining"), how much of it is used ("$0.00 of $5.00 used") and the share consumed.
 
-<Screenshot id="billing/usage-2-breakdown" alt="Spend by resource with every rate shown: CPU, Memory, Storage, Database backups, Outbound bandwidth, AI assistant and Email, and the Total within your included usage" />
+### Cost breakdown
 
-| Resource | Rate | Used is counted in |
+**Cost breakdown** is a chart of the resources that cost something this period, with the **Total usage** in the middle and each resource's cost and share beside it. With no usage yet it says "No usage yet this period."
+
+### Usage by resource
+
+**Usage by resource** lists what your apps used, one row per resource, with the **Usage**, the **Rate** and the **Cost**, highest cost first. Resources you didn't use are hidden; tick **Show unused resources** to list them too, with their rates. The **Total** row gives the period's cost; on Free the line under it says how it compares with your included usage, for example "Your consumption is within your included usage."
+
+<Screenshot id="billing/usage-2-breakdown" alt="Usage by resource with Show unused resources ticked: the Resource, Usage, Rate and Cost columns for CPU, Memory, Storage (provisioned), Database backups, Outbound bandwidth, AI assistant and Email, and the Total" />
+
+| Resource | Rate | Usage is counted in |
 | --- | --- | --- |
-| **CPU** | $14.00 per vCPU-month | vCPU-hours, with the same in vCPU-months below |
-| **Memory** | $7 per GB-month | GB-hours, with the same in GB-months below |
+| **CPU** | $14 per vCPU-month | vCPU-hours |
+| **Memory** | $7 per GB-month | GB-hours |
 | **Storage (provisioned)** | $0.15 per GB-month | GB of volumes |
 | **Database backups** | First 10 GB free, then $0.15 per GB-month | GB of backups |
-| **Outbound bandwidth** | $0.05 per GB | GB transferred, with what AI models transferred below |
+| **Outbound bandwidth** | $0.05 per GB | GB transferred |
 | **AI assistant** | $1 per 1M tokens | tokens |
 | **Email** | $1 per 1,000 emails | emails |
 | **AI models, 16 GB GPU** (one row per GPU size used) | Billed at each machine's own price | GPU-hours |
 | **AI models, asleep** | Billed at each stopped machine's own price | GPU-hours |
 
-A month here is 730 hours, so 730 vCPU-hours is one vCPU-month. The **Total** row gives the period's usage cost; on Free it says whether it is within your included usage.
+A month here is 730 hours, so 730 vCPU-hours is one vCPU-month. When AI models transferred data, the bandwidth row says how much of it was theirs. When the AI assistant has a lower price for cached tokens, the rate shows it too.
 
 Builds and inbound bandwidth to your apps are free. An AI model's data transfer (its model download, requests and answers) is billed as bandwidth.
 
 ## By project
 
-**Spend by project** splits CPU, memory and bandwidth by project, with what each cost. Storage, backups, the AI assistant and email are billed for the whole organization, so they are not split by project. A project you have deleted keeps its row for the period, marked as deleted.
+**Spend by project** splits **CPU**, **Memory** and **Bandwidth** by project, with each project's **Cost**. "Storage, backups, AI assistant and email are billed for the whole workspace, so they are not split by project." A project you have deleted keeps its row for the period, marked "(deleted)".
 
 ## Limits
 
-**Limits** shows what the organization can run today: projects, services per project, databases and volumes, each with how many are used, then the largest service, the largest volume and how many builds run at once.
+**Workspace limits**: "Resources available to this workspace." It has two cards:
 
-- **On Free** the limits are fixed. "Adding a card raises these limits." with **Add a card**.
+- **Resource allocation**: **Projects**, **Services per project**, **Databases** and **Volumes**, each with how many are used of the limit, for example "1 / 1".
+- **Deployment capabilities**: **CPU per service**, **Memory per service**, **Instances per service**, **Maximum volume size** and **Concurrent builds**.
 
-<Screenshot id="billing/usage-3-limits-free" alt="Limits on Free: Projects 1 / 1 at limit, Services per project, Databases and Volumes, Largest service, Largest volume, Builds at once, and Adding a card raises these limits" />
+When a limit is reached, a notice above the cards names it and says how to raise it.
 
-- **On pay as you go** the limits rise as you pay (see [Account levels and limits](/billing/account-levels)). The header has **Request an increase**, **Set spend limit** and **Add funds**.
+**On Free** the limits are fixed. The header has **Add payment method**, and the note under the cards says "Need additional resources? StackBlaze uses usage-based billing." with **View pricing**.
 
-<Screenshot id="billing/usage-4-limits-payg" alt="Limits on pay as you go with Request an increase, Set spend limit and Add funds, the limits with what is used, and how limits rise" />
+<Screenshot id="billing/usage-3-limits-free" alt="Workspace limits on Free with Add payment method: Resource allocation with Projects, Services per project, Databases and Volumes, Deployment capabilities, and Need additional resources? StackBlaze uses usage-based billing, with View pricing" />
 
+**On pay as you go** the limits rise as you pay (see [Account levels and limits](/billing/account-levels)). The header has **Request an increase**, **Set spend limit** and **Add funds**. The note under the cards says "Limits rise as you pay invoices, or at once when you add funds." and what paying more unlocks.
 
-### Spending limit
+<Screenshot id="billing/usage-4-limits-payg" alt="Workspace limits on pay as you go with Request an increase, Set spend limit and Add funds, Resource allocation, Deployment capabilities, and how limits rise" />
 
-On pay as you go, **Set spend limit** opens **Spend limit**: "Usage is charged to your card. Set a monthly cap, or allow unlimited." Choose **Fixed** and type a monthly amount, **Unlimited**, or **Off**, and click **Save**. **Cancel** leaves it as it was. When a fixed limit is reached, your services stop until the next billing period or until you raise the limit.
+### Spend limit
+
+On pay as you go, **Set spend limit** opens **Spend limit**: "Usage is charged to your payment method. Set a monthly cap, or allow unlimited." Under **Monthly limit**, choose **Fixed** and type a monthly amount in dollars, **Unlimited**, or **Off**, and click **Save**. **Cancel** leaves it as it was. When a spend limit is reached, apps are paused.
 
 <Screenshot id="billing/usage-5-spend-limit" alt="Spend limit: Monthly limit set to Unlimited, Currently unlimited, Cancel and Save" />
 
-
 ### Request an increase
 
-**Request an increase** opens **Request a limit increase**: "Tell us which limit to raise and why. We answer by email." Choose the **Limit**, type the **New limit** and the **Reason**, and click **Send request**. Your requests and their status are listed under it. See [Request a limit increase](/billing/account-levels#request-a-limit-increase).
+On pay as you go, **Request an increase** opens **Request a limit increase**: "Tell us which limit to raise and why. We answer by email." Choose the **Limit**, type the **New limit** and the **Reason**, and click **Send request**. **Your requests** in the same window lists them with their status. Up to 5 requests can wait for an answer at once. See [Request a limit increase](/billing/account-levels#request-a-limit-increase).
 
 ## How usage is paid for
 
 Every organization is billed at the same rates. What differs is how it is paid for:
 
-- **On Free**, usage is counted against the $5 the organization gets every month. Nothing is charged. When the $5 is used, services stop until the next month or until a card is added (see [Free](/billing/plans#free)).
-- **On pay as you go**, there is no free allowance: usage is billed from the first cent. The card is charged when the unpaid balance reaches $25 (a higher amount once your limits have risen), and at the end of the billing period for the rest (see [How charging works](/billing/account-levels#how-charging-works)).
+- **On Free**, usage is counted against the $5 the organization gets every month. Nothing is charged. When the $5 is used, services pause until the next month or until a payment method is added (see [Free](/billing/plans#free)).
+- **On pay as you go**, there is no free allowance: usage is billed from the first cent. Your payment method is charged when the balance reaches $25 (a higher amount once your limits have risen), and at the end of the period for the rest (see [How charging works](/billing/account-levels#how-charging-works)).
 - **On Enterprise**, usage is billed by invoice, under the contract.
 
 GPU time for AI models is separate: it is paid from prepaid [GPU credit](/billing#credit).
