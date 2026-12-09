@@ -28,13 +28,17 @@ export async function open() {
   const probe = await base.newPage();
   await probe.goto(DASHBOARD + '/favicon.ico').catch(() => {});
   const local = await probe.evaluate(() => Object.entries(localStorage)).catch(() => []);
+  // context.cookies() leaves out the __Host- session cookie; CDP returns every one.
+  const cdp = await base.newCDPSession(probe);
+  const cookies = (await cdp.send('Network.getAllCookies')).cookies.map(({ name, value, domain, path, expires, httpOnly, secure, sameSite }) =>
+    ({ name, value, domain, path, expires, httpOnly, secure, ...(sameSite ? { sameSite } : {}) }));
   await probe.close();
   const context = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 2,
     colorScheme: 'light',
     storageState: {
-      cookies: await base.cookies(),
+      cookies,
       origins: [{ origin: DASHBOARD, localStorage: [...local.filter(([k]) => k !== 'theme').map(([name, value]) => ({ name, value })), { name: 'theme', value: 'light' }] }],
     },
   });
