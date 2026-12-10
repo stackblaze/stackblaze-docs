@@ -24,6 +24,10 @@ www.stackblaze.com/docs. The app runs under `basePath: '/docs'`; the website on 
 CAPTURE_MASK=<account email> node scripts/capture/flows/quickstart.mjs
 ```
 
+Flows with Stripe fields (`billing-index.mjs`) need that Chrome started with
+`--disable-site-isolation-trials --disable-features=IsolateOrigins,site-per-process`, or the
+card and address iframes come out half painted.
+
 `CAPTURE_MASK` (comma-separated) replaces those strings in the UI before each shot. Never commit
 an account email or any secret.
 

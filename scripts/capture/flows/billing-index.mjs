@@ -83,7 +83,17 @@ await page.keyboard.press('Escape');
 await addrF.locator('input[name="locality"]').fill('San Francisco');
 await addrF.locator('select[name="administrativeArea"]').selectOption('CA').catch(async () => addrF.locator('input[name="administrativeArea"]').fill('CA'));
 await addrF.locator('input[name="postalCode"]').fill('94105');
-await c.shot('billing/2-add-card', { locator: '[role=dialog]' });
+// Stripe's fields are cross-origin iframes: headless Chromium paints only their
+// top unless the capture browser runs with site isolation off
+// (--disable-site-isolation-trials --disable-features=IsolateOrigins,site-per-process).
+// Make the window tall enough for the whole dialog and wait for each iframe's last field.
+await page.setViewportSize({ width: 1440, height: 1500 });
+await cardF.locator('input[name="cvc"]').waitFor({ state: 'visible', timeout: 30000 });
+await addrF.locator('input[name="postalCode"]').waitFor({ state: 'visible', timeout: 30000 });
+await page.waitForTimeout(2000);
+const dlg = await page.locator('[role=dialog]').first().boundingBox();
+await c.shot('billing/2-add-card', { clip: dlg });
+await page.setViewportSize({ width: 1440, height: 900 });
 await cardF.locator('input[name="number"]').fill(TEST_CARD);
 await cardF.locator('input[name="expiry"]').fill('12 / 34');
 await cardF.locator('input[name="cvc"]').fill('123');
