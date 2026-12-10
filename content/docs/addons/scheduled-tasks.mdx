@@ -120,10 +120,12 @@ The CLI also takes `@hourly` and `@daily`.
 | Command | What it does |
 | --- | --- |
 | `stackblaze cron list` | The tasks with their schedule, command and last run |
-| `stackblaze cron set report --schedule "0 3 * * *" --command "node report.js"` | Add a task or change one, in one release |
+| `stackblaze cron set report --schedule "0 3 * * *" --command "node report.js"` | Plan adding a task or changing one |
 | `stackblaze cron run report` | Run it now |
 | `stackblaze cron logs report` | The logs of its runs, while their containers still exist |
-| `stackblaze cron delete report` | Remove it |
+| `stackblaze cron delete report` | Plan removing it |
+
+`set` and `delete` wait in the environment's plan until you run `stackblaze apply`, or pass `--apply` to apply right away.
 
 `--command` doesn't go through a shell: use `sh -c '…'` for pipes and `;`. `--image` runs another image instead of the service's.
 

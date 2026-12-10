@@ -1,13 +1,17 @@
-Create a scheduled task that runs every night at 02:00 UTC in the app's image. Use `sh -c '…'` when the command needs a shell.
+Plan a scheduled task that runs every night at 02:00 UTC in the app's image, then apply it. Use `sh -c '…'` when the command needs a shell.
 
 ```sh
 stackblaze cron set nightly-report --schedule "0 2 * * *" \
   --command "sh -c 'echo report for \$(date -u +%F); nginx -v'" \
-  -p github-demo-cw8z -e dev -a hello-web
+  -p docs-cli-12100335 -e dev -a hello-web
+stackblaze apply -p docs-cli-12100335 -e dev
 ```
 
 ```text
-OK Created nightly-report: 0 2 * * *  sh -c 'echo report for $(date -u +%F); nginx -v'
+  spec cronjobs: (set) → (changed)
+OK Planned 1 change(s) on hello-web. Run `stackblaze apply` to apply.
+OK Changeset #9 applied
+applied  cmxgtv1670044pz01gne99skp  hello-web-2hcd
 ```
 
 Run it again with only `--schedule` or only `--command` to change just that.
