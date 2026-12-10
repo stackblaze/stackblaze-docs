@@ -1,11 +1,20 @@
-Move an image app to a new tag and turn on the HTTP health check, so the new version only takes traffic once `/` answers.
+Plan moving an image app to a new tag with the HTTP health check on, so the new version only takes traffic once `/` answers. Then apply it.
 
 ```sh
-stackblaze apps update hello-web -p github-demo-cw8z --phase dev \
-  --tag 1.27.3-alpine --healthcheck-path /
+stackblaze apps update hello-web -p docs-cli-12100335 --phase dev \
+  --tag plain-text --healthcheck-path /
+stackblaze apply -p docs-cli-12100335 -e dev
 ```
 
 ```text
-OK Updated github-demo-cw8z/dev/hello-web
-image.tag, healthcheck.path=/, healthcheck on
+  tag: latest → plain-text
+  healthcheck: (none) → true
+  healthcheck path: (none) → /
+  healthcheck startup seconds: (none) → 90
+  healthcheck timeout seconds: (none) → 3
+  healthcheck period seconds: (none) → 10
+  spec deployOverrides: (none) → (changed)
+OK Planned 7 change(s) on hello-web. Run `stackblaze apply` to apply.
+OK Changeset #11 applied
+applied  cmxgtveao004bpz01x8veitct  hello-web-2hcd
 ```

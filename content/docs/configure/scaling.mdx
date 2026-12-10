@@ -97,10 +97,10 @@ When autoscale is on, a [worker](/networking/visibility#make-a-service-a-worker)
 A web service can also run a worker process: a second set of instances from the same image, with no port and no traffic. There is no switch for this in the dashboard. Add it from the [CLI](/cli):
 
 ```sh
-stackblaze scale web=1 worker=1 -a crondemo
+stackblaze scale web=1 worker=1 -a crondemo --apply
 ```
 
-The CLI said `web → 1 instance(s)` and `worker → 1 instance(s) (was 0)`. **Scale** then shows a **Worker process** row ("1 instance · background") under **Instances**, with its own **−** and **+**, up to `10`. The worker process ran the service's start command, the same as the web process.
+**Scale** then shows a **Worker process** row ("1 instance · background") under **Instances**, with its own **−** and **+**, up to `10`. The worker process ran the service's start command, the same as the web process.
 
 <Screenshot id="net/scale-worker-process" alt="Scale: Instances 1 and Worker process 1 instance · background" />
 
@@ -110,7 +110,7 @@ With autoscale on, it has its own range:
 
 ## From the CLI
 
-`stackblaze scale` changes both processes in one release:
+`stackblaze scale` plans changes to both processes. `stackblaze apply` ships everything planned in the environment as one changeset; `--apply` plans and applies in one go:
 
 | Command | What it does |
 | --- | --- |
