@@ -9,7 +9,7 @@ Each time a service's configuration changes, or it is restarted or deployed agai
 
 Each row shows:
 
-- the status (see [below](#release-states)), for example **rolling out** while the new version starts, **running** for the one serving now, **superseded** for older ones;
+- the status (see [below](#release-states)): its step while it runs, for example **rolling out** while the new version starts, then **Deployed** once it went live. The release that is serving also shows what the service is doing now (**Running**, **Sleeping**, **Out of memory**…);
 - the image (for example `nginx:1.27`), with its digest when one was recorded;
 - when it started, how long the rollout took, and who made it;
 - on the right, its title.
@@ -55,7 +55,7 @@ Every row has a **⋯** menu:
 - **Promote**, on the releases of a preview environment. See [below](#promote-a-preview).
 - **Inspect Deployment** opens the service's logs.
 - **Copy URL** and **Visit**.
-- **Cancel**, only while a release is rolling out. The row also has a **Cancel** button then.
+- **Cancel**, only while a release is queued or building. The row also has a **Cancel** button then. Once a release is rolling out it can't be canceled: the new version is already going out, so [roll back](#instant-rollback) to the previous release instead.
 
 <Screenshot id="deployments/9-row-menu-0" alt="The menu of a release that is rolling out: Cancel, Redeploy, Inspect Deployment, Copy URL, Visit" />
 
@@ -158,13 +158,17 @@ A release's status reads, from start to finish:
 | **queued** | Accepted, waiting to start. |
 | **building** | The image is being built. |
 | **running pre-deploy** | The [pre-deploy command](/configure/start-and-build#pre-deploy) runs in the new image. |
-| **rolling out** | The new version is starting; the old one still serves. |
-| **running** | This release is serving now. |
-| **superseded** | It went live, then a newer release took over. |
-| **failed** | The build, the pre-deploy command or the rollout failed. The release before it keeps serving. |
+| **rolling out** | The new version is starting; the old one still serves. A release that hasn't started within 15 minutes is stopped and marked failed. |
+| **waiting** | The release is in place, but the service runs no instances: it is asleep, paused, or set to zero instances. The row says when it starts ("starts on the next visit", "starts when the service is resumed"). It becomes **Deployed** once an instance of it has started, or **failed** if that start fails. |
+| **Deployed** | It went live. The one serving now also shows the service's state. |
+| **failed** | The build, the pre-deploy command or the rollout failed, with the reason in the row. A failed build never touches what is running. After a failed rollout the release before it keeps serving, unless nothing was running (a first deploy, or a service that was asleep, paused or at zero instances). |
 | **canceled** | Canceled, or replaced by a newer deploy before it went live. |
 
-Events that aren't deploys are listed too, such as **Skipped** (a push that didn't deploy, see [Which pushes build](/how-it-works#which-pushes-build)), **Crashed**, **Out of memory**, **Paused** and **Resumed**.
+While a new version fails to start and the previous one still answers, the service's card reads **Deploy failed**: the service is up, on its previous release. When the service itself is down, the card names the cause when it is known, for example **Out of memory** or **Crashing**.
+
+Events that aren't deploys are listed too, such as **Skipped** (a push that didn't deploy, see [Which pushes build](/how-it-works#which-pushes-build)), **Crashed**, **Out of memory**, **Service recovered**, **Paused**, **Resumed** and **Scaled** ("to 2 instances (was 1)"). A crash that repeats stays one row with a count ("4 times"). A service that sleeps has one **Sleeping** / **Woke up** row: it moves to the top each time the service falls asleep or is woken, and says how often it was woken today.
+
+While a service keeps running out of memory, a message above the list names the limit it hit and offers the way out: **Upgrade** when the service already has the most memory its plan allows, **Change size** otherwise.
 
 ## From the CLI
 
