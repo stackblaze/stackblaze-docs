@@ -1383,7 +1383,7 @@
     "width": 1440,
     "height": 900,
     "capturedAt": "2026-11-25T15:39:46.686Z",
-    "source": "Navigator: app → public → customers, orders"
+    "source": "Navigator: app \u2192 public \u2192 customers, orders"
   },
   "console/7-navigator-settings": {
     "src": "/screenshots/console/7-navigator-settings.png",
@@ -1746,8 +1746,8 @@
     "src": "/screenshots/deployments/1-tab.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-11-24T22:21:09.431Z",
-    "source": "/pipeline/import-demo-brkm/apps"
+    "capturedAt": "2026-12-10T13:11:32.053Z",
+    "source": "/pipeline/docs-deploys/apps"
   },
   "deployments/10-rollback-review": {
     "src": "/screenshots/deployments/10-rollback-review.png",
@@ -1760,8 +1760,8 @@
     "src": "/screenshots/deployments/11-after-rollback.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-11-24T16:19:49.875Z",
-    "source": "/pipeline/import-demo-brkm/apps"
+    "capturedAt": "2026-12-10T13:03:51.055Z",
+    "source": "/pipeline/docs-deploys/apps"
   },
   "deployments/2-manual-deploy": {
     "src": "/screenshots/deployments/2-manual-deploy.png",
@@ -1795,8 +1795,8 @@
     "src": "/screenshots/deployments/9-row-menu-0.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-11-24T16:18:01.386Z",
-    "source": "/pipeline/import-demo-brkm/apps"
+    "capturedAt": "2026-12-10T13:10:48.593Z",
+    "source": "/pipeline/docs-deploys/apps"
   },
   "deployments/9-row-menu-2": {
     "src": "/screenshots/deployments/9-row-menu-2.png",
@@ -1837,8 +1837,8 @@
     "src": "/screenshots/deployments/ir-4-after.png",
     "width": 851,
     "height": 763,
-    "capturedAt": "2026-11-25T07:44:39.920Z",
-    "source": "/pipeline/github-demo-cw8z/apps"
+    "capturedAt": "2026-12-10T13:20:01.183Z",
+    "source": "/pipeline/docs-ir/apps"
   },
   "docker/1-open": {
     "src": "/screenshots/docker/1-open.png",
