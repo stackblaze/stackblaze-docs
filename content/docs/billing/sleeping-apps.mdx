@@ -15,11 +15,11 @@ The request that wakes the app takes a few seconds, because the app has to start
 
 ## Services in the same project wake together
 
-When a project environment has more than one web service that sleeps, they wake and sleep as a group. A request to any of them wakes all of them, and none goes back to sleep while another is still getting requests. So a frontend that calls its backend by the backend's private name (for example `http://backend:8000`) also wakes the backend, even though those calls never pass through the backend's public URL.
+When a project environment has more than one web service that sleeps, they wake and sleep as a group. A request to the public URL of any of them wakes all of them, and none goes back to sleep while another is still getting requests. So when a visitor opens the frontend, the backend wakes with it, and the frontend's calls to the backend's private name (for example `http://backend:8000`) find it running. A call to a private name does not wake a sleeping service by itself.
 
 Two things to know:
 
-- The "Waking up" page stays until every service of the group is up, so the app opens with its backend ready. If one of them still isn't up after 90 seconds (for example a service that crashes on start), the page opens the app anyway.
+- The "Waking up" page stays until the service you opened is up. It also waits for the others of the group, so the app opens with its backend ready, but only until 90 seconds have passed since the page opened. If one of the others still isn't up by then (for example a service that crashes on start), the page opens the app anyway.
 - A service with no public URL (Internal or a worker) does not sleep, so it is always running and is not part of the group.
 
 ## What keeps running
