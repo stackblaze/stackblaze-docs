@@ -1746,7 +1746,7 @@
     "src": "/screenshots/deployments/1-tab.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-12-10T13:11:32.053Z",
+    "capturedAt": "2026-12-10T17:08:15.358Z",
     "source": "/pipeline/docs-deploys/apps"
   },
   "deployments/10-rollback-review": {
@@ -1760,7 +1760,7 @@
     "src": "/screenshots/deployments/11-after-rollback.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-12-10T13:03:51.055Z",
+    "capturedAt": "2026-12-10T17:06:25.959Z",
     "source": "/pipeline/docs-deploys/apps"
   },
   "deployments/2-manual-deploy": {
@@ -1795,7 +1795,7 @@
     "src": "/screenshots/deployments/9-row-menu-0.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-12-10T13:10:48.593Z",
+    "capturedAt": "2026-12-10T17:07:47.126Z",
     "source": "/pipeline/docs-deploys/apps"
   },
   "deployments/9-row-menu-2": {
@@ -1837,7 +1837,7 @@
     "src": "/screenshots/deployments/ir-4-after.png",
     "width": 851,
     "height": 763,
-    "capturedAt": "2026-12-10T13:20:01.183Z",
+    "capturedAt": "2026-12-10T17:09:32.482Z",
     "source": "/pipeline/docs-ir/apps"
   },
   "docker/1-open": {
