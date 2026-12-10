@@ -5,7 +5,7 @@ description: Every release of a service, what it changed and who made it. Redepl
 
 Each time a service's configuration changes, or it is restarted or deployed again, StackBlaze makes a new **release**. Open a service on the canvas and click **Deployment** to see them: **Events, deploys and rollbacks**, newest first.
 
-<Screenshot id="deployments/1-tab" alt="The Deployment tab: the running release titled Redeploy, then earlier ones titled Restarted, Rollback to Add CANVAS_DEMO and Remove CANVAS_DEMO" />
+<Screenshot id="deployments/1-tab" alt="The Deployment tab: the latest release titled Restarted, Deployed and Running, then earlier ones titled Restarted, Rollback to Add CANVAS_DEMO, Remove CANVAS_DEMO, Add CANVAS_DEMO and First Deploy" />
 
 Each row shows:
 
@@ -57,7 +57,7 @@ Every row has a **⋯** menu:
 - **Copy URL** and **Visit**.
 - **Cancel**, only while a release is queued or building. The row also has a **Cancel** button then. Once a release is rolling out it can't be canceled: the new version is already going out, so [roll back](#instant-rollback) to the previous release instead.
 
-<Screenshot id="deployments/9-row-menu-0" alt="The menu of a release that is rolling out: Cancel, Redeploy, Inspect Deployment, Copy URL, Visit" />
+<Screenshot id="deployments/9-row-menu-0" alt="The menu of a release that is rolling out: Redeploy, Inspect Deployment, Copy URL, Visit, with no Cancel" />
 
 Earlier releases also have **Rollback Config**:
 
@@ -91,7 +91,7 @@ You can type a **Commit message** for the history. Without one, the release is t
 
 Click **Rollback**. The service redeploys, and a new release appears at the top. Ours, rolling back to **Add CANVAS_DEMO**, brought the `CANVAS_DEMO` variable back and is titled **Rollback to Add CANVAS_DEMO**.
 
-<Screenshot id="deployments/11-after-rollback" alt="The history with the new release Rollback to Add CANVAS_DEMO rolling out above Remove CANVAS_DEMO and Add CANVAS_DEMO" />
+<Screenshot id="deployments/11-after-rollback" alt="The history with the new release Rollback to Add CANVAS_DEMO, Deployed and Running, above Remove CANVAS_DEMO and Add CANVAS_DEMO" />
 
 </Step>
 
@@ -131,9 +131,9 @@ The dialog, here **Roll back to 1.26?**, says what is restored: "Restores this d
 
 ### Check the result
 
-A new release titled **Rollback** rolls out with `nginx:1.26`, and then it's **running**. The releases before it stay in the history.
+A new release titled **Rollback** rolls out with `nginx:1.26`, and then it shows **Deployed** and **Running**. The releases before it stay in the history.
 
-<Screenshot id="deployments/ir-4-after" alt="The history: Deploy running nginx:1.26 titled Rollback, above the nginx:1.27 release and the First Deploy" />
+<Screenshot id="deployments/ir-4-after" alt="The history: the release titled Rollback, Deployed and Running nginx:1.26, above the nginx:1.27 release and the First Deploy" />
 
 </Step>
 
