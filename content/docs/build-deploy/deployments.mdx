@@ -166,7 +166,9 @@ A release's status reads, from start to finish:
 
 While a new version fails to start and the previous one still answers, the service's card reads **Deploy failed**: the service is up, on its previous release. When the service itself is down, the card names the cause when it is known, for example **Out of memory** or **Crashing**.
 
-Events that aren't deploys are listed too, such as **Skipped** (a push that didn't deploy, see [Which pushes build](/how-it-works#which-pushes-build)), **Crashed**, **Out of memory**, **Service recovered**, **Paused** and **Resumed**. A crash that repeats stays one row with a count ("4 times").
+Events that aren't deploys are listed too, such as **Skipped** (a push that didn't deploy, see [Which pushes build](/how-it-works#which-pushes-build)), **Crashed**, **Out of memory**, **Service recovered**, **Paused**, **Resumed** and **Scaled** ("to 2 instances (was 1)"). A crash that repeats stays one row with a count ("4 times"). A service that sleeps has one **Sleeping** / **Woke up** row: it moves to the top each time the service falls asleep or is woken, and says how often it was woken today.
+
+While a service keeps running out of memory, a message above the list names the limit it hit and offers the way out: **Upgrade** when the service already has the most memory its plan allows, **Change size** otherwise.
 
 ## From the CLI
 
