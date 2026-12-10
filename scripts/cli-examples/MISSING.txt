@@ -34,4 +34,3 @@ sandboxes ide
 shell
 tokens create
 tokens renew
-volume delete
