@@ -19,7 +19,7 @@ When a project environment has more than one web service that sleeps, they wake 
 
 Two things to know:
 
-- They start at the same moment, but each takes its own time. If the backend takes longer to start than the frontend, the frontend's first calls to it can fail for those extra seconds. Retry such calls, or show a loading state until the backend answers.
+- The "Waking up" page stays until every service of the group is up, so the app opens with its backend ready. If one of them still isn't up after 90 seconds (for example a service that crashes on start), the page opens the app anyway.
 - A service with no public URL (Internal or a worker) does not sleep, so it is always running and is not part of the group.
 
 ## What keeps running
