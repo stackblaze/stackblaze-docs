@@ -13,6 +13,15 @@ A web app on Free sleeps after 10 minutes without a request. It wakes on the nex
 
 The request that wakes the app takes a few seconds, because the app has to start first. A browser sees a "Waking up" page during that time. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
 
+## Services in the same project wake together
+
+When a project environment has more than one web service that sleeps, they wake and sleep as a group. A request to any of them wakes all of them, and none goes back to sleep while another is still getting requests. So a frontend that calls its backend by the backend's private name (for example `http://backend:8000`) also wakes the backend, even though those calls never pass through the backend's public URL.
+
+Two things to know:
+
+- The "Waking up" page stays until every service of the group is up, so the app opens with its backend ready. If one of them still isn't up after 90 seconds (for example a service that crashes on start), the page opens the app anyway.
+- A service with no public URL (Internal or a worker) does not sleep, so it is always running and is not part of the group.
+
 ## What keeps running
 
 Databases stay on. They don't sleep.
