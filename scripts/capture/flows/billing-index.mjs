@@ -1,6 +1,6 @@
 // Billing (/billing), Usage → Limits on pay as you go, and New organization.
-// Starts on Free. Performs Add a card (a Stripe test card on dashboard-dev)
-// to show pay as you go, then Remove card and clears the billing address,
+// Starts on Free. Performs Add payment method (a Stripe test card on dashboard-dev)
+// to show pay as you go, then Remove payment method and clears the billing address,
 // so the account ends as it began. Every other window is opened and closed
 // without saving. The card, its expiry and invoice numbers are blanked
 // before every shot, and the flow refuses to shoot while one is on screen.
@@ -58,16 +58,18 @@ async function shot(id, opts) {
 }
 async function openBilling() {
   await c.goto('/billing');
-  await page.getByTestId('billing-credit').waitFor({ timeout: 30000 });
+  await page.locator('[data-testid^=account-card-]').waitFor({ timeout: 30000 });
+  await page.getByTestId('payment-method-card').waitFor();
   await page.waitForTimeout(1200);
 }
 
-console.log('1. Billing on Free: Account and Credit');
+console.log('1. Billing on Free: Your account, GPU credit and Payment method');
 await openBilling();
 await page.getByTestId('account-card-free').waitFor();
-await shot('billing/1-account-free', { around: [page.getByRole('heading', { name: 'Account' }).first(), page.getByTestId('billing-credit')], pad: 16 });
+await page.getByTestId('payment-method-none').waitFor();
+await shot('billing/1-account-free', { around: [page.getByTestId('account-card-free'), page.getByTestId('payment-method-card')], pad: 16 });
 
-console.log('2. Add a card (test card), with the billing address');
+console.log('2. Add payment method (test card), with the billing address');
 await page.getByTestId('account-add-card').click();
 await page.getByTestId('add-card-form').waitFor();
 await page.waitForTimeout(6000);
@@ -91,10 +93,10 @@ await page.getByTestId('add-card-saved').waitFor({ timeout: 60000 });
 await page.getByTestId('add-card-done').click();
 await page.waitForTimeout(4000);
 
-console.log('3. Billing on pay as you go: Account, Payment methods, Invoices');
+console.log('3. Billing on pay as you go: Your account, Payment method, Invoices');
 await openBilling();
 await page.getByTestId('account-card-payg').waitFor({ timeout: 30000 });
-await shot('billing/3-account-payg', { around: [page.getByRole('heading', { name: 'Account' }).first(), page.getByTestId('account-card-payg')], pad: 16 });
+await shot('billing/3-account-payg', { around: [page.getByTestId('account-card-payg')], pad: 16 });
 const pmSection = page.getByTestId('payment-method-card');
 await pmSection.scrollIntoViewIfNeeded();
 await page.getByTestId('payment-method-more').click();
@@ -129,19 +131,19 @@ await page.waitForTimeout(5000);
 await c.shot('projects/org-6-new-org', { locator: '[role=dialog]' });
 await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
 
-console.log('6. Put the account back: Remove card, clear the billing address');
+console.log('6. Put the account back: Remove payment method, clear the billing address');
 await openBilling();
 await page.getByTestId('payment-method-more').click();
 await page.getByTestId('remove-card').click();
 await page.waitForTimeout(1200);
-await page.getByRole('alertdialog').or(page.getByRole('dialog')).last().getByRole('button', { name: /remove|confirm|yes/i }).last().click();
+await page.getByRole('alertdialog').or(page.getByRole('dialog')).last().getByRole('button', { name: 'Remove payment method' }).last().click();
 await page.getByTestId('payment-method-none').waitFor({ timeout: 60000 });
 const cleared = await page.request.put(new URL('/api/billing/address', page.url()).href, {
   data: { name: '', line1: '', line2: '', city: '', state: '', postalCode: '', country: '', taxIdValue: '' },
 });
 if (!cleared.ok()) throw new Error(`clearing the billing address: ${cleared.status()}`);
 
-// Add a card, Remove card and the address are the writes this flow makes;
+// Add payment method, Remove payment method and the address are the writes this flow makes;
 // opening New organization starts its card setup (a SetupIntent, no charge).
 const expected = /^(POST|PUT|DELETE) \/api\/(billing\/(payment-method|address)|workspaces\/with-card\/setup)/;
 const other = writes.filter((w) => !expected.test(w));

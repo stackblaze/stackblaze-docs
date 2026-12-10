@@ -1,4 +1,3 @@
-apply
 cdn purge
 destroy
 env pull
@@ -34,3 +33,5 @@ sandboxes ssh
 sandboxes ide
 shell
 tokens create
+tokens renew
+volume delete

@@ -1,9 +1,14 @@
-Run two web instances, with a release message for the deployments timeline.
+Plan two web instances, then apply the plan.
 
 ```sh
-stackblaze scale web=2 -p github-demo-cw8z -e dev -a hello-web -m "More capacity for launch"
+stackblaze scale web=2 -p docs-cli-12100335 -e dev -a hello-web
+stackblaze apply -p docs-cli-12100335 -e dev
 ```
 
 ```text
-OK Scaled github-demo-cw8z/dev/hello-web web → 2 instance(s) (was 1)
+  replicas: 1 → 2
+  autoscale min: 1 → 2
+OK Planned 2 change(s) on hello-web. Run `stackblaze apply` to apply.
+OK Changeset #5 applied
+applied  cmxgtuo8b003xpz01r6en89sj  hello-web-2hcd
 ```

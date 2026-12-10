@@ -1,13 +1,14 @@
-Set every variable from a `.env` file in one release. Variables that aren't in the file stay as they are (pass `--replace` to remove them).
+Plan every variable from a `.env` file. Variables that aren't in the file stay as they are (pass `--replace` to remove them).
 
 ```sh
 cat .env.production
-stackblaze variables import .env.production -p github-demo-cw8z -e dev -a hello-web -m "Import production settings"
+stackblaze variables import .env.production -p docs-cli-12100335 -e dev -a hello-web
 ```
 
 ```text
 CACHE_TTL=300
 SUPPORT_EMAIL=help@example.com
-OK Imported into github-demo-cw8z/dev/hello-web-qw6y: CACHE_TTL, SUPPORT_EMAIL
-One release: rolling out (config revision cmww82bif005puz01d5nsbwb5). Follow it with `stackblaze deployments`.
+  env CACHE_TTL: (none) → 300
+  env SUPPORT_EMAIL: (none) → help@example.com
+OK Planned 2 change(s) on hello-web. Run `stackblaze apply` to apply.
 ```

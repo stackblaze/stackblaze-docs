@@ -1,15 +1,15 @@
 ---
 title: Free, pay as you go and Enterprise
-description: The three ways to pay for StackBlaze, what each includes, its limits, and what happens when you add or remove a card.
+description: The three ways to pay for StackBlaze, what each includes, its limits, and what happens when you add or remove a payment method.
 ---
 
-This page covers the three ways to pay for StackBlaze: what each one includes, what it limits and how you move between them. There are no fixed plans and no trial: an organization is on **Free** until it has a card, on **pay as you go** once it has one, and on **Enterprise** by contract.
+This page covers the three ways to pay for StackBlaze: what each one includes, what it limits and how you move between them. There are no fixed plans and no trial: an organization is on **Free** until it has a payment method, on **pay as you go** once it has one, and on **Enterprise** by contract.
 
 | | Free | Pay as you go |
 | --- | --- | --- |
-| How you start | Sign up; no credit card | Add a card |
+| How you start | Sign up; no credit card | Add a payment method |
 | Price | $0 | $0 base; you pay for what you use |
-| Usage | $5 of usage every month | Billed from the first cent at the [usage rates](/billing/usage#spend-by-resource) |
+| Usage | $5 of usage every month | Billed from the first cent at the [usage rates](/billing/usage#usage-by-resource) |
 | Web apps | [Sleep](/billing/sleeping-apps) after 10 minutes without a request | Always on |
 | Limits | [Fixed](#free) | By [account level](/billing/account-levels) |
 
@@ -17,11 +17,11 @@ This page covers the three ways to pay for StackBlaze: what each one includes, w
 
 ## Free
 
-Free needs no credit card. An account can have one Free organization; every further organization needs a card and is on [pay as you go](#pay-as-you-go) from the start (see [Create an organization](/projects/organizations#create-an-organization)).
+Free needs no credit card. An account can have one Free organization; every further organization needs a payment method and is on [pay as you go](#pay-as-you-go) from the start (see [Create an organization](/projects/organizations#create-an-organization)).
 
 ### What you get
 
-Each month the organization gets $5 of usage. Your usage is counted against it at the [usage rates](/billing/usage#spend-by-resource). The $5 starts again every month, and what you don't use doesn't roll over.
+Each month the organization gets $5 of usage. Your usage is counted against it at the [usage rates](/billing/usage#usage-by-resource). The $5 starts again every month, and what you don't use doesn't roll over.
 
 | Limit | Free |
 | --- | --- |
@@ -54,11 +54,11 @@ All of them are included on [pay as you go](#pay-as-you-go).
 
 ### When the $5 is used
 
-Your services stop. They stay stopped until the next month starts, or until you add a card. Your volumes and your database data are kept.
+Your services stop. They stay stopped until the next month starts, or until you add a payment method. Your volumes and your database data are kept.
 
 ## Pay as you go
 
-Adding a card moves the organization to pay as you go. There is no base fee and no free allowance: usage is billed from the first cent, at the [usage rates](/billing/usage#spend-by-resource).
+Adding a payment method moves the organization to pay as you go. There is no base fee and no free allowance: usage is billed from the first cent, at the [usage rates](/billing/usage#usage-by-resource).
 
 ### What you get
 
@@ -69,26 +69,30 @@ Adding a card moves the organization to pay as you go. There is no base fee and 
 
 ### Account levels
 
-How much an organization can run depends on its **account level**. It starts on level 1 when the card is added, and moves up by itself as the total it has paid grows. A level sets the number of projects, services, databases and volumes, the largest service, how many builds run at once, and how long backups and logs are kept. See [Account levels and limits](/billing/account-levels) for the table. The dashboard shows your current limits on [Usage → Limits](/billing/usage#limits); it doesn't show the level number.
+How much an organization can run depends on its **account level**. It starts on level 1 when the payment method is added, and moves up by itself as the total it has paid grows. A level sets the number of projects, services, databases and volumes, the largest service, how many builds run at once, and how long backups and logs are kept. See [Account levels and limits](/billing/account-levels) for the table. The dashboard shows your current limits on [Usage → Limits](/billing/usage#limits); it doesn't show the level number.
 
 ### How you're charged
 
-Usage adds up during the month. The billing month starts on the day you added the card.
+Usage adds up during the month. The billing month starts on the day you added the payment method.
 
-- Your card is charged whenever the unpaid balance reaches your level's amount, which is $25 on level 1. The whole balance at that moment is charged.
+- Your payment method is charged whenever the unpaid balance reaches your level's amount, which is $25 on level 1. The whole balance at that moment is charged.
 - At the end of the billing month it is charged once more, for the rest.
 
 What happens when a charge fails is on [Account levels and limits](/billing/account-levels#if-a-charge-fails).
 
 ### Spending limit
 
-You can set a monthly spending limit on [Usage → Limits](/billing/usage#spending-limit) with **Set spend limit**.
+You can set a monthly spending limit on [Usage → Limits](/billing/usage#spend-limit) with **Set spend limit**.
 
-### Removing the card
+### Removing the payment method
 
-On [Billing](/billing#payment-methods), the card's **⋯** menu has **Remove card**. Removing it moves the organization back to [Free](#free), with Free's limits, and web apps start to [sleep](/billing/sleeping-apps) when idle.
+On [Billing](/billing#payment-method), the payment method's **⋯** menu has **Remove payment method**. Removing it moves the organization back to [Free](#free), with Free's limits, and web apps start to [sleep](/billing/sleeping-apps) when idle.
 
-What you owe so far is charged to the card first. If that charge is declined, the card is still removed: the invoice stays open, Billing shows **Pay invoice**, and the organization can't deploy or create anything until it is paid. Running apps are not affected.
+What you owe so far is charged to the payment method first. If that charge is declined, the payment method is still removed: the invoice stays open, Billing shows **Pay invoice**, and the organization can't deploy or create anything until it is paid. Running apps are not affected.
+
+## Support plans
+
+Support is sold separately and can be added on Free, pay as you go or Enterprise. See [Support plans](/support#support-plans).
 
 ## Enterprise
 
@@ -99,10 +103,6 @@ Enterprise is for organizations that need a contract. It adds:
 - custom limits.
 
 To set it up, contact sales.
-
-## Support plans
-
-Support is sold separately and can be added on Free, pay as you go or Enterprise. See [Support plans](/support#support-plans).
 
 ## GPUs and AI models
 
