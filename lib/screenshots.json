@@ -1032,7 +1032,7 @@
     "src": "/screenshots/billing/1-account-free.png",
     "width": 986,
     "height": 489,
-    "capturedAt": "2026-12-09T21:02:35.182Z",
+    "capturedAt": "2026-12-10T00:38:02.783Z",
     "source": "/billing"
   },
   "billing/1-overview": {
@@ -1066,8 +1066,8 @@
   "billing/2-add-card": {
     "src": "/screenshots/billing/2-add-card.png",
     "width": 448,
-    "height": 868,
-    "capturedAt": "2026-12-09T21:02:52.760Z",
+    "height": 959,
+    "capturedAt": "2026-12-10T00:38:12.846Z",
     "source": "/billing"
   },
   "billing/2-change-plan": {
@@ -1081,7 +1081,7 @@
     "src": "/screenshots/billing/3-account-payg.png",
     "width": 986,
     "height": 262,
-    "capturedAt": "2026-12-09T21:03:07.446Z",
+    "capturedAt": "2026-12-10T00:38:26.601Z",
     "source": "/billing"
   },
   "billing/3-plan-list": {
@@ -1102,7 +1102,7 @@
     "src": "/screenshots/billing/4-payment-methods.png",
     "width": 493,
     "height": 222,
-    "capturedAt": "2026-12-09T21:03:08.543Z",
+    "capturedAt": "2026-12-10T00:38:27.656Z",
     "source": "/billing"
   },
   "billing/5-cancel": {
@@ -1115,8 +1115,8 @@
   "billing/5-invoices": {
     "src": "/screenshots/billing/5-invoices.png",
     "width": 970,
-    "height": 269,
-    "capturedAt": "2026-12-09T21:03:10.172Z",
+    "height": 519,
+    "capturedAt": "2026-12-10T00:38:29.292Z",
     "source": "/billing"
   },
   "billing/6-gpu-credit-min": {
@@ -1151,14 +1151,14 @@
     "src": "/screenshots/billing/usage-1-summary.png",
     "width": 986,
     "height": 359,
-    "capturedAt": "2026-12-09T21:01:27.161Z",
+    "capturedAt": "2026-12-10T00:39:14.230Z",
     "source": "/usage"
   },
   "billing/usage-2-breakdown": {
     "src": "/screenshots/billing/usage-2-breakdown.png",
     "width": 970,
     "height": 522,
-    "capturedAt": "2026-12-09T21:01:28.861Z",
+    "capturedAt": "2026-12-10T00:39:15.429Z",
     "source": "/usage"
   },
   "billing/usage-3-limits": {
@@ -1172,21 +1172,21 @@
     "src": "/screenshots/billing/usage-3-limits-free.png",
     "width": 970,
     "height": 402,
-    "capturedAt": "2026-12-09T21:01:31.412Z",
+    "capturedAt": "2026-12-10T00:39:17.380Z",
     "source": "/usage"
   },
   "billing/usage-4-limits-payg": {
     "src": "/screenshots/billing/usage-4-limits-payg.png",
     "width": 970,
     "height": 402,
-    "capturedAt": "2026-12-09T21:03:14.012Z",
+    "capturedAt": "2026-12-10T00:38:32.905Z",
     "source": "/usage"
   },
   "billing/usage-5-spend-limit": {
     "src": "/screenshots/billing/usage-5-spend-limit.png",
     "width": 448,
     "height": 266,
-    "capturedAt": "2026-12-09T21:03:15.970Z",
+    "capturedAt": "2026-12-10T00:38:34.595Z",
     "source": "/usage"
   },
   "canvas/1-apps": {
@@ -3279,7 +3279,7 @@
     "src": "/screenshots/projects/org-6-new-org.png",
     "width": 448,
     "height": 868,
-    "capturedAt": "2026-12-09T21:03:25.033Z",
+    "capturedAt": "2026-12-10T00:38:43.312Z",
     "source": "/"
   },
   "projects/org-7-plans": {
