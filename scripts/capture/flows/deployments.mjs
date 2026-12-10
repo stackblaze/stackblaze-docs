@@ -62,7 +62,7 @@ if (STEP === 'restart' || STEP === 'latest') {
   await sheet.getByRole('button', { name: /Manual Deploy/ }).click(); await page.waitForTimeout(1200);
   await page.locator('[role=menu]').last().getByText(STEP === 'restart' ? 'Restart service' : 'Deploy latest reference').click(); await page.waitForTimeout(1500);
   const dlg = page.locator('[role=alertdialog]');
-  if (await dlg.count()) { console.log('    confirm:', await text(dlg.last())); await c.shot(`deployments/7-${STEP}-confirm`); await dlg.last().getByRole('button').last().click(); }
+  if (await dlg.count()) { console.log('    confirm:', await text(dlg.last())); await c.shot(`deployments/7-${STEP}-confirm`); await dlg.last().getByRole('button', { name: /^(Restart|Redeploy|Deploy|Confirm)/ }).last().click(); }
   await page.waitForTimeout(30000);
   const s2 = await openTab();
   console.log('   ', (await text(s2)).slice(0, 900));
@@ -77,10 +77,10 @@ if (STEP === 'remove-var') {
   console.log('    CANVAS_DEMO row', idx);
   await sh.getByRole('button', { name: 'Remove' }).nth(idx).click(); await page.waitForTimeout(1500);
   await page.keyboard.press('Escape'); await page.waitForTimeout(1500);
-  await page.getByRole('button', { name: /^Commit \d+ change/ }).click(); await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: /^(Commit|Apply) \d+ change/ }).click(); await page.waitForTimeout(1500);
   const dl = page.locator('[role=dialog]').last();
-  await dl.getByPlaceholder('How these releases appear in the history').fill('Remove CANVAS_DEMO');
-  await dl.getByRole('button', { name: /^Deploy \d+ change/ }).click();
+  await dl.getByPlaceholder(/How these releases appear in the history|Describe these changes/).fill('Remove CANVAS_DEMO');
+  await dl.getByRole('button', { name: /^(Deploy|Apply) \d+ change/ }).click();
   for (let i = 0; i < 30 && (await envHas()); i++) await page.waitForTimeout(3000);
   console.log('    CANVAS_DEMO after', await envHas());
   await page.waitForTimeout(30000);
@@ -101,7 +101,7 @@ if (STEP === 'git-commit-dialog' || STEP === 'git-latest') {
   } else {
     await page.locator('[role=menu]').last().getByText('Deploy latest commit').click(); await page.waitForTimeout(2500);
     const dlg = page.locator('[role=alertdialog]');
-    if (await dlg.count()) { console.log('    confirm:', await text(dlg.last())); await dlg.last().getByRole('button').last().click(); }
+    if (await dlg.count()) { console.log('    confirm:', await text(dlg.last())); await dlg.last().getByRole('button', { name: /^(Restart|Redeploy|Deploy|Confirm)/ }).last().click(); }
     await page.waitForTimeout(8000);
     const s2 = await openTab();
     console.log('   ', (await text(s2)).slice(0, 700));
@@ -122,12 +122,12 @@ if (STEP === 'add-var') {
   await sh.getByRole('button', { name: /Add variable/ }).first().click(); await page.waitForTimeout(800);
   await sh.getByPlaceholder('KEY').last().fill('CANVAS_DEMO'); await sh.getByPlaceholder(/value/i).last().fill('on'); await page.waitForTimeout(1500);
   await page.keyboard.press('Escape'); await page.waitForTimeout(1500);
-  await page.getByRole('button', { name: /^Commit \d+ change/ }).click(); await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: /^(Commit|Apply) \d+ change/ }).click(); await page.waitForTimeout(1500);
   const dl = page.locator('[role=dialog]').last();
   console.log('   commit:', await text(dl));
-  await dl.getByPlaceholder('How these releases appear in the history').fill('Add CANVAS_DEMO');
+  await dl.getByPlaceholder(/How these releases appear in the history|Describe these changes/).fill('Add CANVAS_DEMO');
   await c.shot('deployments/0-commit-message', { locator: '[role=dialog]' });
-  await dl.getByRole('button', { name: /^Deploy \d+ change/ }).click();
+  await dl.getByRole('button', { name: /^(Deploy|Apply) \d+ change/ }).click();
   for (let i = 0; i < 30 && !(await envHas()); i++) await page.waitForTimeout(3000);
   console.log('    CANVAS_DEMO after', await envHas());
   await page.waitForTimeout(40000);
@@ -146,5 +146,24 @@ if (STEP === 'rollback-config') {
   const s2 = await openTab();
   console.log('   ', (await text(s2)).slice(0, 900));
   await c.shot('deployments/11-after-rollback');
+}
+if (STEP === 'redeploy-rolling') {
+  // Redeploy the latest release, then open its menu while it is rolling out
+  // (a rolling-out release has no Cancel), and the history once it is Deployed.
+  const m = await rowMenu(0); await m.getByText('Redeploy').click(); await page.waitForTimeout(1200);
+  const dlg = page.locator('[role=alertdialog], [role=dialog]').filter({ hasText: /^Redeploy deployment/ });
+  console.log('    confirm:', await text(dlg.last()));
+  await dlg.last().getByRole('button', { name: /^Redeploy$/ }).click(); await page.waitForTimeout(800);
+  let s2 = sheet;
+  for (let i = 0; i < 60; i++) { await page.waitForTimeout(1000); if (/rolling out/i.test(await text(s2))) break; }
+  console.log('   ', (await text(s2)).slice(0, 300));
+  const rm = await rowMenu(0);
+  console.log('    row 0 while rolling out:', await text(rm));
+  await c.shot('deployments/9-row-menu-0');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+  for (let i = 0; i < 60; i++) { await page.waitForTimeout(3000); if (!/rolling out|building|queued/i.test(await text(s2))) break; }
+  s2 = await openTab();
+  console.log('   ', (await text(s2)).slice(0, 900));
+  await c.shot('deployments/1-tab');
 }
 await c.done();
