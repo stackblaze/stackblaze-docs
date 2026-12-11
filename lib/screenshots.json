@@ -195,6 +195,83 @@
     "capturedAt": "2026-11-24T12:50:12.627Z",
     "source": "/pipeline/github-demo-gv35/apps"
   },
+  "agent-sandboxes/1-menu": {
+    "src": "/screenshots/agent-sandboxes/1-menu.png",
+    "width": 768,
+    "height": 720,
+    "capturedAt": "2026-12-11T19:34:15.736Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/10-card": {
+    "src": "/screenshots/agent-sandboxes/10-card.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-11T19:34:59.242Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/11-delete": {
+    "src": "/screenshots/agent-sandboxes/11-delete.png",
+    "width": 496,
+    "height": 214,
+    "capturedAt": "2026-12-11T19:35:00.896Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/2-sheet": {
+    "src": "/screenshots/agent-sandboxes/2-sheet.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-11T19:34:16.817Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/3-new": {
+    "src": "/screenshots/agent-sandboxes/3-new.png",
+    "width": 432,
+    "height": 338,
+    "capturedAt": "2026-12-11T19:34:19.060Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/4-list": {
+    "src": "/screenshots/agent-sandboxes/4-list.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-11T19:34:31.069Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/5-run": {
+    "src": "/screenshots/agent-sandboxes/5-run.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-11T19:34:34.751Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/6-quick-start": {
+    "src": "/screenshots/agent-sandboxes/6-quick-start.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-11T19:34:38.915Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/7-warm-pool": {
+    "src": "/screenshots/agent-sandboxes/7-warm-pool.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-11T19:34:42.501Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/8-apply": {
+    "src": "/screenshots/agent-sandboxes/8-apply.png",
+    "width": 592,
+    "height": 483,
+    "capturedAt": "2026-12-11T19:34:44.604Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
+  "agent-sandboxes/9-pool-ready": {
+    "src": "/screenshots/agent-sandboxes/9-pool-ready.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-11T19:34:53.802Z",
+    "source": "/pipeline/sleek-glacier-hjd3/apps"
+  },
   "ai-agent/1-open": {
     "src": "/screenshots/ai-agent/1-open.png",
     "width": 1440,
@@ -1383,7 +1460,7 @@
     "width": 1440,
     "height": 900,
     "capturedAt": "2026-11-25T15:39:46.686Z",
-    "source": "Navigator: app \u2192 public \u2192 customers, orders"
+    "source": "Navigator: app → public → customers, orders"
   },
   "console/7-navigator-settings": {
     "src": "/screenshots/console/7-navigator-settings.png",
