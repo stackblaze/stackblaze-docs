@@ -175,7 +175,7 @@ curl -X DELETE https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<envir
 |---|---|
 | `400` | An unknown size, a timeout out of range, or a bad `env`. |
 | `401` | No token, or a token that is not valid. |
-| `402` | The organization is on Free, or the size is above your account level's largest service. |
+| `402` | On Free: a second sandbox, a size other than `small`, or a warm pool. On pay as you go: a size above your account level's largest service. |
 | `403` | Agent sandboxes are switched off, or the organization is suspended. |
 | `404` | The project, environment or sandbox does not exist. A sandbox is gone after its timeout. |
 | `409` | Create: the environment already holds as many sandboxes as it may (`code: AGENT_SANDBOX_LIMIT`, with `limit` and `current`). Run: the sandbox is still starting. |
@@ -258,7 +258,7 @@ That is $0.018 per hour for each vCPU, with its 2 GB of memory. There is no mont
 - The time runs from the create to the delete, or to the timeout if you never delete it. Delete a sandbox when you are done with it to stop the clock early.
 - A warm pool is billed the same way for every sandbox it keeps ready, for as long as the pool is set.
 - Sandboxes have their own line on the [Usage](/billing/usage) page, **Agent sandboxes**, apart from CPU and memory.
-- Agent sandboxes need [pay as you go](/billing/plans#pay-as-you-go). They are not included on Free.
+- On [Free](/billing/plans#free) you can run one Small sandbox at a time; its usage counts toward Free's monthly usage. More at once, the bigger sizes and the warm pool need [pay as you go](/billing/plans#pay-as-you-go): add a payment method.
 
 For example, a Small sandbox that lives 30 minutes costs $0.009, and 1,000 of them cost $9.
 
@@ -272,7 +272,8 @@ Pass what the code needs as `env` when you create the sandbox. Do not put long-l
 
 ## Limits
 
-- An environment holds up to 100 sandboxes at once. The **Sandboxes** tab shows the count and the limit, and a create past it is refused until a sandbox is deleted or expires.
+- On Free, one Small sandbox at a time and no warm pool.
+- On pay as you go, an environment holds up to 100 sandboxes at once. The **Sandboxes** tab shows the count and the limit, and a create past it is refused until a sandbox is deleted or expires.
 - A size above your [account level](/billing/account-levels)'s largest service is refused; the error names the largest size that fits.
 - A sandbox lives 24 hours at most.
 - A command runs 10 minutes at most, and its output is kept up to 1 MB.
