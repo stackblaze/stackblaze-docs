@@ -172,4 +172,5 @@ A few things to know:
 - **Deletes need a yes.** `delete_app`, `delete_pipeline` and `delete_function` refuse to run unless the call says `confirm: true`, and they tell your AI tool to ask you first. Deleting an app also deletes its volumes and the databases made only for it. A call through `run_tool` needs the same `confirm: true`.
 - **Logs**: `get_logs` reads a service's recent lines, the same ones as its **Logs** tab. `search_logs` searches the stored log history. For a live tail, use `stackblaze logs -f` in a terminal. See [Logs](/observe/logs).
 - **`inspect_repo`** clones public repositories over HTTPS only. To deploy private code, connect the repository in the dashboard: see [Deploy from GitHub](/build-deploy/deploy-from-github).
+- **Static sites**: `deploy_app` takes `static: { output_dir, spa_fallback?, fallback_file? }` to deploy a repository as a [static site](/build-deploy/static-sites), and `update_app` takes the same block to change them. `inspect_repo` returns a `staticSite` suggestion, and `get_app` reports `kind: "static site"`.
 - **`inspect_database`** only reads.

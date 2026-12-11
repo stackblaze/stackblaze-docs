@@ -65,7 +65,7 @@ Each entry needs a `name` (lowercase letters, digits and `-`, up to 53 character
 
 | Key | What it does |
 | --- | --- |
-| `type` | `web` (the default), `worker`, `cron`, `job` or `function`. |
+| `type` | `web` (the default), `worker`, `cron`, `job`, `function` or `static`. |
 | `internal` | `true` makes a web service [Internal](/networking/visibility): no public URL. |
 | `runtime` | How it's built. `docker` builds the repository's Dockerfile. `image` runs a prebuilt image (set `image`). `node`, `python`, `go`, `ruby`, `rust` or `elixir`, or no `runtime` at all, build with Railpack. |
 | `image` | `url` and optional `tag` of the image, for `runtime: image` (and for a `cron` or `job` that runs its own image). |
@@ -86,6 +86,8 @@ Each entry needs a `name` (lowercase letters, digits and `-`, up to 53 character
 | `schedule` | A cron expression: required for `cron`, optional for `function`. |
 | `maintenanceMode` | `enabled: true` answers every request with `503` and a maintenance page, while the service keeps running. `customHtml` sets your own page (up to 100 KB). Web services only. |
 | `code` | For `type: function` only, and required there: the TypeScript source, inline, up to 96 KB. See [Functions](/build-deploy/functions). |
+| `publishDir` | For `type: static` only: the output directory of the build. Default `dist`. See [Static sites](/build-deploy/static-sites). |
+| `fallback` | For `type: static` only, and optional: the file served for paths that match no file, such as `index.html` for a single-page app. |
 | `envVars` | The service's variables. See [below](#variables). |
 
 `buildCommand` and a per-service `previews` key are accepted so that files from elsewhere still load, but they're ignored, with a warning.
@@ -97,6 +99,15 @@ Each entry needs a `name` (lowercase letters, digits and `-`, up to 53 character
 - **`cron`** runs `startCommand` on `schedule`, from `image` or, without one, from the image built from the repository.
 - **`job`** runs once after every successful deploy, for example to seed data.
 - **`function`** is one TypeScript file in `code`. With a `schedule` it runs on that schedule and has no URL; without one it's a web service.
+- **`static`** is a [static site](/build-deploy/static-sites): the repository is built and `publishDir` is served as files, with no container running. It takes `rootDir`, `domains`, `envVars`, `buildFilter` and `autoDeploy`. The keys that describe a running service are refused: `startCommand`, `port`, `numInstances`, `scaling`, `disk`, `healthCheckPath`, `preDeployCommand`, `image` and `plan`.
+
+```yaml
+services:
+  - name: site
+    type: static
+    publishDir: dist
+    fallback: index.html
+```
 
 ## Databases
 
