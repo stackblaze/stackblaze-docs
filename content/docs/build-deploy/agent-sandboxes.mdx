@@ -237,12 +237,18 @@ Open the sheet again from the **Agent sandboxes** card. **Settings** shows how m
 
 - A create uses the pool only when it asks for the pool's size and sends no `env`. The sandbox then shows **Start** `warm`; otherwise `cold`.
 - The pool refills by itself after a sandbox is taken from it.
-- A ready sandbox is a running VM: it uses CPU and memory while it waits. Set **Ready sandboxes** to **None** to remove the pool.
+- Each ready sandbox is billed for its size while the pool is set (see [Usage](#usage)). Set **Ready sandboxes** to **None** to remove the pool.
 - You can keep up to 5 ready sandboxes.
 
 ## Usage
 
-A sandbox's CPU and memory use is metered with the rest of its environment and shows on the [Usage](/billing/usage) page under that environment. A sandbox that has been deleted, or has reached its timeout, uses nothing.
+A sandbox is billed for its size for the time it exists, at your plan's CPU and memory rates. It does not matter how busy it is.
+
+- The time runs from the create to the delete, or to the timeout if you never delete it. Delete a sandbox when you are done with it to stop the clock early.
+- A warm pool is billed the same way for every sandbox it keeps ready, for as long as the pool is set.
+- The usage is added to the CPU and memory of the sandbox's environment on the [Usage](/billing/usage) page, and counts toward your plan's included usage like the rest of that environment.
+
+For example, a Small sandbox (1 vCPU, 2 GB) that lives 30 minutes adds 0.5 vCPU-hours and 1 GB-hour.
 
 ## What a sandbox can reach
 
