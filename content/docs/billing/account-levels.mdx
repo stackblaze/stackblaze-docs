@@ -22,7 +22,7 @@ Account levels limit how much an organization can run until it has a payment his
 | Builds at the same time | 2 | 3 | 5 | 8 | 10 |
 | Backup and log retention | 14 days | 14 days | 30 days | 30 days | 30 days |
 
-On every level, members are unlimited and a project can have 5 environments.
+On every level, members are unlimited and a project can have 5 environments. [Static sites](/build-deploy/static-sites) don't count toward **Services per project**.
 
 **Largest service** is the most one service can use in total. A service with more than one instance splits it: each instance gets an equal share. A helper container that runs inside an instance, such as the private-network proxy, takes its part from that instance's share, and the app container always keeps at least 60% of it. Each run of a scheduled task gets the size of one instance, and runs of the same task never overlap.
 
