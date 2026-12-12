@@ -31,7 +31,6 @@ The web services of a project environment wake and sleep as a group, and its wor
 Two things to know:
 
 - The "Waking up" page stays until the service you opened is up. It also waits for the others of the group, so the app opens with its backend ready, but only until 90 seconds have passed since the page opened. If one of the others still isn't up by then (for example a service that crashes on start), the page opens the app anyway.
-- A worker can restart once while the project wakes, when it starts before its database is ready. It recovers by itself.
 
 ## Valkey is empty after a sleep
 
