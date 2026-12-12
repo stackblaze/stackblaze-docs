@@ -22,7 +22,7 @@ Two exceptions:
 
 ## The first request after a sleep
 
-The request that wakes the project takes longer than a normal one, because the databases start first and the app starts after them: usually under a minute, and up to about a minute and a half for an app with MariaDB or Valkey. A browser sees a "Waking up" page during that time. A request that isn't from a browser, such as a webhook or an API call, gets a 503 response while the project wakes and is not held or replayed, so the sender has to retry. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
+The request that wakes the project takes longer than a normal one, because the databases start first and the app starts after them: usually 40 seconds to about a minute, and longer when the app's image first has to be downloaded to the server it starts on. A browser sees a "Waking up" page during that time. A request that isn't from a browser, such as a webhook or an API call, gets a 503 response while the project wakes and is not held or replayed, so the sender has to retry. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
 
 ## Services in the same project wake together
 
