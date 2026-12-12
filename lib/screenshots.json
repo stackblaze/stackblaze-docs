@@ -4458,6 +4458,41 @@
     "capturedAt": "2026-11-24T19:10:37.435Z",
     "source": "/pipeline/github-demo-cw8z/apps"
   },
+  "static-sites/1-menu": {
+    "src": "/screenshots/static-sites/1-menu.png",
+    "width": 768,
+    "height": 720,
+    "capturedAt": "2026-12-12T01:20:33.560Z",
+    "source": "/pipeline/github-opts-ae1e/apps"
+  },
+  "static-sites/2-card": {
+    "src": "/screenshots/static-sites/2-card.png",
+    "width": 354,
+    "height": 161,
+    "capturedAt": "2026-12-12T01:20:39.131Z",
+    "source": "/pipeline/github-opts-ae1e/apps"
+  },
+  "static-sites/3-build-settings": {
+    "src": "/screenshots/static-sites/3-build-settings.png",
+    "width": 792,
+    "height": 248,
+    "capturedAt": "2026-12-12T01:20:46.381Z",
+    "source": "/pipeline/github-opts-ae1e/apps"
+  },
+  "static-sites/4-domain-check": {
+    "src": "/screenshots/static-sites/4-domain-check.png",
+    "width": 824,
+    "height": 375,
+    "capturedAt": "2026-12-12T01:20:49.075Z",
+    "source": "/pipeline/github-opts-ae1e/apps"
+  },
+  "static-sites/5-instant-rollback": {
+    "src": "/screenshots/static-sites/5-instant-rollback.png",
+    "width": 789,
+    "height": 256,
+    "capturedAt": "2026-12-12T01:20:54.035Z",
+    "source": "/pipeline/github-opts-ae1e/apps"
+  },
   "support/1-list": {
     "src": "/screenshots/support/1-list.png",
     "width": 1440,

@@ -1,0 +1,135 @@
+---
+title: Framework guides
+description: The output directory and single-page app fallback for each framework, and what to configure when a framework needs a static export.
+---
+
+A static site needs two answers from your project: which folder the build writes the site to (the **Output directory**), and whether paths with no file should serve one page (the **Single-page app fallback**).
+
+StackBlaze fills both in when it recognises the project. The dashboard does it when you pick the repository, and `stackblaze up --static` and `stackblaze inspect` do it for the folder you are in. It is a suggestion: you can always change it.
+
+## At a glance
+
+| Framework | Output directory | Fallback | Detected by |
+|---|---|---|---|
+| [Vite](#vite) | `dist` | `index.html` for a single-page app | Dashboard, CLI |
+| [Astro](#astro) | `dist` | | Dashboard, CLI |
+| [Create React App](#create-react-app) | `build` | `index.html` | Dashboard, CLI |
+| [Docusaurus](#docusaurus) | `build` | | Dashboard, CLI |
+| [Eleventy](#eleventy) | `_site` | | Dashboard, CLI |
+| [Gatsby](#gatsby) | `public` | | Dashboard, CLI |
+| [VitePress](#vitepress) | `docs/.vitepress/dist` | | Dashboard, CLI |
+| [Hugo](#hugo) | `public` | | Dashboard, CLI |
+| [Jekyll](#jekyll) | `_site` | | Dashboard, CLI |
+| [Plain HTML](#plain-html) | `.` | | Dashboard, CLI |
+| [Next.js static export](#nextjs) | `out` | | CLI |
+| [Nuxt generate](#nuxt) | `.output/public` | | CLI |
+| [SvelteKit static adapter](#sveltekit) | `build` | The adapter's `fallback`, when set | CLI |
+| [Angular](#angular) | `dist/<project>/browser` | `index.html` | CLI |
+
+The output directory is relative to the **Build path**. If the site lives in `apps/web` and builds to `apps/web/dist`, the build path is `apps/web` and the output directory is `dist`. See [Build settings](/build-deploy/static-sites/build#build-path-and-monorepos).
+
+## Frameworks that build static files
+
+### Vite
+
+- **Output directory**: `dist`. If you set `build.outDir` in `vite.config`, enter that folder. The CLI reads it for you.
+- **Fallback**: `index.html` when the project uses a client framework (React, Vue, Svelte, Solid or Preact), because its routes exist only in the browser.
+- A Vite project with several HTML entry pages, or one that prerenders a page per route, has a file for each page. Leave the fallback off for those. The CLI leaves it off for you.
+
+```sh
+stackblaze up --static dist --spa
+```
+
+### Astro
+
+- **Output directory**: `dist`. If you set `outDir` in `astro.config`, enter that folder.
+- **Fallback**: none. Astro writes one HTML file per page.
+- This is for Astro's static output. An Astro project with a server adapter, or with `output: 'server'`, renders pages on request: deploy it as a service.
+
+### Create React App
+
+- **Output directory**: `build`.
+- **Fallback**: `index.html`.
+
+### Docusaurus
+
+- **Output directory**: `build`.
+- **Fallback**: none.
+
+### Eleventy
+
+- **Output directory**: `_site`.
+- **Fallback**: none.
+
+### Gatsby
+
+- **Output directory**: `public`.
+- **Fallback**: none.
+
+### VitePress
+
+- **Output directory**: `docs/.vitepress/dist` when the site's source is in `docs`, which is what the dashboard suggests. When the `.vitepress` folder is at the root of the project, it is `.vitepress/dist`. The CLI checks which one your project has.
+- **Fallback**: none.
+
+### Hugo
+
+- **Output directory**: `public`.
+- **Fallback**: none.
+- Recognised by a `hugo.toml`, `hugo.yaml`, `hugo.yml` or `hugo.json` file.
+
+### Jekyll
+
+- **Output directory**: `_site`.
+- **Fallback**: none.
+- Recognised by a `_config.yml` or `_config.yaml` file.
+
+### Plain HTML
+
+A folder with an `index.html` and no build step.
+
+- **Output directory**: `.` (the folder itself).
+- **Fallback**: none.
+
+```sh
+stackblaze up ./site --static . --local
+```
+
+## Frameworks that need a static export
+
+These frameworks can render pages on a server, so the dashboard never suggests **Static site** for them. They work as a static site only when you configure the project to write static files. Do that in your project first, then turn **Static site** on yourself and enter the output directory. `stackblaze up --static` detects the configured cases below.
+
+Without the configuration, the framework needs a server: deploy it as a [service](/build-deploy/deploy-from-github).
+
+### Next.js
+
+- **In your project**: set `output: 'export'` in `next.config`.
+- **Output directory**: `out`. If you set `distDir`, enter that folder.
+- **Fallback**: none. The export writes one HTML file per page.
+
+### Nuxt
+
+- **In your project**: build the site with `nuxt generate`, for example as the project's `generate` script, and set it as the [build command](/build-deploy/static-sites/build#build-command).
+- **Output directory**: `.output/public`.
+- **Fallback**: none.
+
+### SvelteKit
+
+- **In your project**: use `@sveltejs/adapter-static`.
+- **Output directory**: `build`. If you set the adapter's `pages` option, enter that folder.
+- **Fallback**: the file you set as the adapter's `fallback`, if you set one. Enter the same file name as the **Single-page app fallback**.
+
+### Angular
+
+- **Output directory**: `dist/<project>/browser` with the application builder, where `<project>` is the project's name in `angular.json`. With the older browser builder it is the `outputPath` from `angular.json`.
+- **Fallback**: `index.html`.
+- An Angular project that uses server-side rendering needs a server: deploy it as a service.
+
+## When the scan suggests nothing
+
+The dashboard doesn't suggest **Static site** when the project depends on a server framework or package: Next.js, Nuxt, SvelteKit, Remix, an Astro server adapter, Express, Fastify, Koa, Hono or NestJS. If your project still builds to static files, turn **Static site** on and enter the directory yourself.
+
+With no known framework, `stackblaze up --static` uses `dist` when the project has a `build` script, and `.` when the folder has an `index.html` and no `package.json`. Otherwise it asks you to pass the directory: `stackblaze up --static <dir>`.
+
+## Check the directory before you deploy
+
+Run your build locally and look at where the files land. The folder that holds the site's `index.html` is the output directory. If it is wrong, the deploy fails at the `publish` step and names the folders it did find: see [Troubleshooting](/build-deploy/static-sites/troubleshooting#the-output-directory-was-not-found).

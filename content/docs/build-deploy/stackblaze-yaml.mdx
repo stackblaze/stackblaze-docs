@@ -99,7 +99,7 @@ Each entry needs a `name` (lowercase letters, digits and `-`, up to 53 character
 - **`cron`** runs `startCommand` on `schedule`, from `image` or, without one, from the image built from the repository.
 - **`job`** runs once after every successful deploy, for example to seed data.
 - **`function`** is one TypeScript file in `code`. With a `schedule` it runs on that schedule and has no URL; without one it's a web service.
-- **`static`** is a [static site](/build-deploy/static-sites): the repository is built and `publishDir` is served as files, with no container running. It takes `rootDir`, `domains`, `envVars`, `buildFilter` and `autoDeploy`. The keys that describe a running service are refused: `startCommand`, `port`, `numInstances`, `scaling`, `disk`, `healthCheckPath`, `preDeployCommand`, `image` and `plan`.
+- **`static`** is a [static site](/build-deploy/static-sites): the repository is built and `publishDir` is served as files, with no container running. It takes `rootDir`, `domains`, `envVars`, `buildFilter` and `autoDeploy`. The keys that describe a running service are refused: `image`, `startCommand`, `preDeployCommand`, `internal`, `healthCheckPath`, `numInstances`, `scaling`, `disk`, `schedule`, `port` and `plan`. See [Config as code](/build-deploy/static-sites/config-as-code).
 
 ```yaml
 services:

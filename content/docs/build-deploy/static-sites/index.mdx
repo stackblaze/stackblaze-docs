@@ -1,0 +1,216 @@
+---
+title: Static sites
+description: Build a site from a repository and serve it as files, with no container running. Create one from the dashboard, the CLI, an AI tool or the API.
+---
+
+A static site is a service that is built from a Git repository, or from a folder you upload, and served as files. No container runs. Use one for a site that builds to HTML, CSS and JavaScript: a single-page app, documentation, a marketing site, or the output of a static-site generator.
+
+It is not a service that runs your code. If something has to run on each request, deploy a [service](/build-deploy/deploy-from-github) instead.
+
+| | Static site | Service |
+|---|---|---|
+| What is deployed | The files your build writes to its output directory | A container that runs your code |
+| What answers a request | StackBlaze serves the file | Your process |
+| Instances, size, port, health check | None | Yes |
+| Sleeps | Never | Depends on the plan and settings |
+| Redirects and headers | `_redirects` and `_headers` files in the output | Your own code or web server |
+| Terminal, runtime logs, metrics | None (build logs only) | Yes |
+| Rollback | **Instant Rollback** in every environment | **Instant Rollback** in **Production** |
+
+You choose when you create it. An existing service can't be turned into a static site, and a static site can't be turned into a service.
+
+## Create one in the dashboard
+
+<Steps>
+
+<Step>
+
+### Add a static site
+
+In your project, click **+ Service** and choose **Static site** (**Publish a built site from a repo**). In an empty environment, the **Static Site** tile does the same.
+
+<Screenshot id="static-sites/1-menu" alt="The Add menu with Static site: Publish a built site from a repo" />
+
+</Step>
+
+<Step>
+
+### Pick the repository and branch
+
+Choose the repository and the branch to build, as in [Deploy from GitHub](/build-deploy/deploy-from-github).
+
+</Step>
+
+<Step>
+
+### Check the output directory
+
+StackBlaze scans the repository. When it recognises the project, **Static site** is already on, with the **Output directory** and the **Single-page app fallback** it detected. Change them if your project differs. The value for each framework is in [Framework guides](/build-deploy/static-sites/frameworks).
+
+<Screenshot id="static-sites/3-build-settings" alt="Static site: Output directory dist, Single-page app fallback on with index.html, and Build command" />
+
+</Step>
+
+<Step>
+
+### Deploy
+
+Deploy it like any service built from a repository. StackBlaze builds the site and publishes the output directory. When the card shows **Running**, the site is on its URL, with HTTPS.
+
+<Screenshot id="static-sites/2-card" alt="The card of a static site: its URL and Running" />
+
+</Step>
+
+</Steps>
+
+On the canvas the card is labelled **static site**. It goes through the same states as an app: **Queued**, **Building**, **Rolling out**, **Running**, and **Deploy failed** when a deploy fails.
+
+## Use it from the CLI
+
+`stackblaze up --static` deploys the folder you are in as a static site. In a git checkout with a remote, StackBlaze builds the repository. With `--local`, or in a folder with no git remote, the CLI uploads the folder and StackBlaze builds that.
+
+```sh
+cd my-site
+stackblaze inspect            # what would be deployed
+stackblaze up --static --wait # deploy it and wait until the release is live
+```
+
+`inspect` shows what was detected. For a Vite and React app:
+
+```text
+Repo type: git-only
+static site: yes (Vite, output directory dist, fallback index.html)
+No Dockerfile or compose file — deploys as one app built from source (git mode, railpack by default).
+```
+
+Without a directory, `up --static` uses the same detection and prints its choice, for example `Static site: publishing dist, unknown paths serve index.html`. To set it yourself:
+
+```sh
+stackblaze up --static dist --spa               # publish dist, with index.html as the fallback
+stackblaze up --static build --fallback 404.html
+stackblaze up ./site --static . --local         # upload a folder of plain HTML, no build
+```
+
+| Flag | What it does |
+|---|---|
+| `--static [dir]` | Deploy as a static site. `[dir]` is the output directory, relative to the project. Without it, `up` detects it and prints the choice. |
+| `--spa` | Use `index.html` as the single-page app fallback. |
+| `--fallback <file>` | Use this file as the fallback. |
+
+- `--static` can't be combined with `--image`, `--worker`, `--port` or `--replicas`.
+- Running `up` again on a static site keeps it a static site. `--static <dir>`, `--spa` and `--fallback` change its settings, and the change starts a build.
+- To go back to an earlier release: [`stackblaze deployments rollback`](/cli/reference/deployments).
+
+Every option: [`stackblaze up`](/cli/reference/up) and [`stackblaze inspect`](/cli/reference/inspect).
+
+## Use it from an AI tool
+
+The [StackBlaze MCP server](/ai/coding-tools) deploys a static site with `deploy_app` and a `static` block. It takes a repository, not an image.
+
+```json
+{
+  "mode": "git",
+  "pipeline": "my-project",
+  "phase": "production",
+  "name": "docs",
+  "repository": "https://github.com/me/docs.git",
+  "branch": "main",
+  "static": { "output_dir": "dist", "spa_fallback": true }
+}
+```
+
+| Field of `static` | Meaning |
+|---|---|
+| `output_dir` | The output directory, such as `dist`, or `.` when there is no build. |
+| `spa_fallback` | `true` serves `index.html` for paths that match no file. |
+| `fallback_file` | Another file to serve for those paths. |
+
+| Tool | What it does for a static site |
+|---|---|
+| `inspect_repo` | Returns a `staticSite` suggestion with the `static` value to pass on. |
+| `deploy_app` | Creates the site. |
+| `update_app` | Changes the output directory or the fallback with the same `static` block, which starts a build. |
+| `get_app` | Reports `kind: "static site"`, with its state, URL and output directory. |
+
+## Use it from the API
+
+Create an [API token](/security/api-tokens) and send it as `Authorization: Bearer <token>` (see [HTTP API](/cli/api)). A static site is an app whose body has a `static` block:
+
+```json
+"static": { "enabled": true, "publishDir": "dist", "fallback": "index.html" }
+```
+
+| Field | Meaning |
+|---|---|
+| `enabled` | Always `true`. |
+| `publishDir` | The output directory, relative to the build path. `dist` when left out; `.` for the build path itself. |
+| `fallback` | Optional. The file served for paths that match no file. |
+
+Send it inside the usual body that creates an app (`POST /api/apps/<project>/<environment>/new`); the whole body is in the [API reference](/cli/api#the-api-reference). To change the output directory or the fallback later, save the app with the changed block, which starts a build.
+
+Reading a static site back (`GET /api/apps/<project>/<environment>/<service>`) returns the same block, and no instances. Trimmed, from one of our test sites:
+
+```json
+{
+  "name": "docs-j6lo",
+  "deploymentstrategy": "git",
+  "branch": "static-demo",
+  "static": { "enabled": true, "publishDir": "dist", "fallback": "index.html" },
+  "web": { "replicaCount": 0 },
+  "worker": { "replicaCount": 0 },
+  "sleep": "disabled"
+}
+```
+
+`GET /api/features` returns `staticSites: true` when static sites are on for your workspace.
+
+### Errors
+
+| Code | Status | When |
+|---|---|---|
+| `STATIC_INVALID` | `400` | The `static` block isn't valid, the output directory isn't a path inside the build, the fallback isn't a file, or the app runs an image. |
+| `STATIC_NOT_CONVERTIBLE` | `409` | The call would turn a service into a static site, or a static site into a service. |
+| `STATIC_SITES_UNSUPPORTED_CLUSTER` | `409` | The project's cluster can't serve static sites yet. |
+| `FEATURE_DISABLED`, with `feature: "staticSites"` | `403` | Static sites are switched off. |
+
+## What a static site has
+
+- The same **Deployment** tab as an app: every deploy, **Manual Deploy**, and **Instant Rollback**. See [Deploys and rollback](/build-deploy/static-sites/deploys).
+- **Variables**, read by the build. See [Build settings](/build-deploy/static-sites/build#variables).
+- **Logs**, which hold the build log.
+- **Settings**: **Source**, **Build** and **Custom domains**.
+- [Custom domains](/build-deploy/static-sites/domains) and [preview environments](/build-deploy/static-sites/previews).
+
+## What it doesn't have
+
+Nothing runs, so a static site has no:
+
+- instances, instance size, port, health check or sleep;
+- terminal, runtime logs or metrics;
+- volumes, backups, scheduled tasks, workers, pre-deploy command or maintenance mode;
+- **Security** and **Add-ons** tabs.
+
+## Limits
+
+| Limit | Value |
+|---|---|
+| Size of one file | 25 MiB |
+| Size of one release | 1 GiB |
+| Redirect and rewrite rules | 2,048 |
+| Releases kept for rollback | The newest 10 |
+
+## In this section
+
+| Page | What it answers |
+|---|---|
+| [Framework guides](/build-deploy/static-sites/frameworks) | The output directory and fallback for each framework, and what to configure for a static export. |
+| [Build settings](/build-deploy/static-sites/build) | Build command, build path, variables, which pushes build, and the `publish` step. |
+| [Redirects and routing](/build-deploy/static-sites/redirects) | How a request finds a file, the `_redirects` file, the fallback and `404.html`. |
+| [Headers](/build-deploy/static-sites/headers) | The `_headers` file, the headers you can set, and recipes. |
+| [Caching](/build-deploy/static-sites/caching) | The default cache headers, the edge, compression, and how a new release reaches visitors. |
+| [Deploys and rollback](/build-deploy/static-sites/deploys) | Deploy states, manual deploys, rollback and failed deploys. |
+| [Custom domains](/build-deploy/static-sites/domains) | Your own hostname, and what the domain check shows. |
+| [Preview environments](/build-deploy/static-sites/previews) | A copy of the site for each pull request. |
+| [Config as code](/build-deploy/static-sites/config-as-code) | `type: static` in a `stackblaze.yaml`. |
+| [Production checklist](/build-deploy/static-sites/production-checklist) | What to check before you send visitors to the site. |
+| [Troubleshooting](/build-deploy/static-sites/troubleshooting) | Each failure, its message and its fix, and common questions. |
