@@ -1,0 +1,77 @@
+---
+title: Config as code
+description: Describe a static site in a stackblaze.yaml with type static - every key, a complete file, the keys that are refused, and importing an existing file.
+---
+
+In a [`stackblaze.yaml`](/build-deploy/stackblaze-yaml), a static site is a service with `type: static`. The file lives in the repository the site is built from.
+
+## A complete file
+
+```yaml title="stackblaze.yaml"
+pipeline: my-project
+services:
+  - name: site
+    type: static
+    rootDir: apps/web
+    publishDir: dist
+    fallback: index.html
+    autoDeploy: true
+    buildFilter:
+      includedPaths:
+        - apps/web/**
+        - packages/ui/**
+    domains:
+      - www.example.com
+    envVars:
+      - key: VITE_API_URL
+        value: https://api.example.com
+```
+
+## Keys of a static service
+
+| Key | What it does |
+|---|---|
+| `name` | Required. Lowercase letters, digits and `-`, up to 53 characters. |
+| `type` | `static`. |
+| `publishDir` | The output directory, relative to `rootDir`. Default `dist`. Use `.` for the folder itself. |
+| `fallback` | Optional. The file served for paths that match no file, such as `index.html` for a single-page app. |
+| `rootDir` | The folder to build: the site's **Build path**. |
+| `domains` | [Custom domains](/build-deploy/static-sites/domains). |
+| `envVars` | Variables for the build. Every form is in the [reference](/build-deploy/stackblaze-yaml#variables). |
+| `buildFilter` | Which changed files build the site on a push: `includedPaths` and `ignoredPaths`. |
+| `autoDeploy` | `false` turns **Autodeploy** off. |
+
+`publishDir` has to be a path inside the build: no leading `/`, no `..`. `fallback` has to be a file.
+
+## Keys that are refused
+
+A static site runs nothing, so the keys that describe a running service are refused, each with the message "not allowed on static services (a static site runs no container)":
+
+`image`, `startCommand`, `preDeployCommand`, `internal`, `healthCheckPath`, `numInstances`, `scaling`, `disk`, `schedule`, `port`, `plan`.
+
+Two more things are refused:
+
+- `runtime: image`: a static site is built from the repository.
+- `publishDir` or `fallback` on a service of another type: they are only allowed on `type: static`.
+
+`runtime: static` is not a way to write this. Use `type: static` with `publishDir`.
+
+## Use the file
+
+- **Import it**: on the canvas, **+ Service → Import**, and pick or paste the file. The site is staged until you commit. See [Import a stack](/build-deploy/import).
+- **Apply it on every push**: with **Infrastructure as Code** on for the project, a push to the production branch applies the file before the services build. See [Apply it on every push](/build-deploy/stackblaze-yaml#apply-it-on-every-push).
+- **Export one**: exporting an environment that has a static site writes it as a `type: static` service.
+
+## Import a file from elsewhere
+
+**Import** also reads a `render.yaml`. A static site in it is imported as a `type: static` service:
+
+| In the file | Becomes |
+|---|---|
+| The publish path | `publishDir` |
+| A catch-all rewrite to a file | `fallback` |
+| Other routes | Not imported. Put them in a [`_redirects` file](/build-deploy/static-sites/redirects). |
+| Headers | Not imported. Put them in a [`_headers` file](/build-deploy/static-sites/headers). |
+| The build command | Not imported. Set **Build command** on the site if the default doesn't fit. |
+
+The import lists what it left out.

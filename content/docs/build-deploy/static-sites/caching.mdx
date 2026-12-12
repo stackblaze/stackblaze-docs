@@ -1,0 +1,53 @@
+---
+title: Caching
+description: The cache headers a static site sends by default, what the edge keeps, compression, and how a new release reaches visitors.
+---
+
+A static site sends cache headers that suit most sites without any setup: files whose name changes with their content are cached for a year, and everything else is checked on every load.
+
+## Default cache headers
+
+| Files | `Cache-Control` |
+|---|---|
+| Fingerprinted assets | `public, max-age=31536000, immutable` |
+| HTML and everything else | `public, max-age=0, must-revalidate` |
+
+A file counts as a **fingerprinted asset** when either is true:
+
+- It is under one of these folders at the root of the site: `assets/`, `_astro/`, `_next/static/`, `_app/immutable/`, `static/js/`, `static/css/` or `static/media/`. These are the folders where build tools put files with a hash in the name.
+- Its name ends in a content hash before the extension, such as `app.3f9a1c2b.js` or `index-BxK3aQ9z.css`. The hash is at least eight characters with both a letter and a digit, on a script, style, font, image or source-map file.
+
+To change the header for some files, set `Cache-Control` in a [`_headers` file](/build-deploy/static-sites/headers#cache-a-folder-for-longer). It replaces the default.
+
+## The edge
+
+Visitors reach the site through the [edge network](/networking/edge-network). The edge keeps copies of the assets and answers repeat requests for them itself. It doesn't keep HTML: every page load gets the HTML of the current release.
+
+## How a new release reaches visitors
+
+- **HTML** is never cached without a check, so the next page load after a deploy gets the new pages.
+- **Fingerprinted assets** get a new name when their content changes. The new HTML points at the new names, so nothing stale is used, and the old files can stay cached without harm.
+- **Other files**, such as `/logo.png` or `/robots.txt`, are checked on every load and updated when they changed.
+
+What to watch for:
+
+- A file under one of the fingerprinted folders is cached for a year, **even if its name has no hash**. Don't put a file there that you change under the same name, such as `assets/logo.png`. Keep it elsewhere, let your build tool hash it, or give that path its own `Cache-Control`.
+- If you set a long `Cache-Control` yourself for files without a hash, browsers keep them for that long after a deploy.
+
+## Compression
+
+Text files are compressed: HTML, CSS, JavaScript, JSON, XML, SVG, WebAssembly and uncompressed fonts. The response uses Brotli, gzip or zstd, chosen from the browser's `Accept-Encoding` header. Files that are already compressed, such as images, WOFF and WOFF2 fonts, audio, video and archives, are sent as they are.
+
+You don't need to compress files in your build.
+
+## Revalidation
+
+Files have an `ETag`. A browser that already has a file sends it back in `If-None-Match` and gets `304 Not Modified` with no body when the file is unchanged. This is what makes "checked on every load" cheap.
+
+## Check it yourself
+
+```sh
+curl -sI https://<your-site>/                       # the HTML: max-age=0, must-revalidate
+curl -sI https://<your-site>/assets/<file>.js       # an asset: max-age=31536000, immutable
+curl -sI -H "Accept-Encoding: br" https://<your-site>/ | grep -i content-encoding
+```

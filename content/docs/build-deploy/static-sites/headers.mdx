@@ -1,0 +1,108 @@
+---
+title: Headers
+description: Set response headers on a static site with a _headers file - the syntax, the headers you can set, and recipes to copy.
+---
+
+Put a file named `_headers` at the root of the output directory to add response headers to the files of a static site. It uses the common `_headers` file format. The file itself is not served.
+
+## Syntax
+
+A rule is a path line, followed by indented `Name: value` lines.
+
+```text title="_headers"
+/downloads/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+```
+
+| Path | Applies to |
+|---|---|
+| `/about.html` | That path only. |
+| `/downloads/*` | Everything under `/downloads/`. |
+| `/*` | Every path. |
+
+- A path starts with `/`. A `*` has to be the whole last segment: `/*.js` is not accepted.
+- **Only the first rule that matches a request applies.** Rules are not merged. Put the specific paths first and `/*` last, and repeat in a specific rule any header from `/*` that you still want there.
+
+## Headers you can set
+
+| Header | Typical use |
+|---|---|
+| `Cache-Control` | Replace the [default cache header](/build-deploy/static-sites/caching) of the matching files. |
+| `Content-Security-Policy` | Limit what the page can load and run. |
+| `X-Frame-Options` | Stop other sites from framing yours. |
+| `X-Content-Type-Options` | `nosniff`. |
+| `Referrer-Policy` | What the browser sends as the referrer. |
+| `Permissions-Policy` | Which browser features the page can use. |
+| `X-Robots-Tag` | Keep pages out of search engines. |
+| `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers` | Let other origins load your files (CORS). |
+| `Cross-Origin-Opener-Policy`, `Cross-Origin-Embedder-Policy`, `Cross-Origin-Resource-Policy` | Cross-origin isolation. |
+| `Link` | Preload hints and similar. |
+
+Any other header is ignored. The rest of its rule still applies. Each ignored header is listed as a warning at the end of the build log, in the `publish` step, for example:
+
+```text
+==> Warning: _headers: rule #1 "/*": header "X-Powered-By" ignored (not in the list of allowed headers)
+```
+
+Headers that StackBlaze sets itself, such as `Content-Length`, `Content-Encoding` and `Location`, can never be set. To send visitors to another address, use a [redirect](/build-deploy/static-sites/redirects).
+
+## Recipes
+
+### Security headers
+
+```text title="_headers"
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+```
+
+Add a `Content-Security-Policy` that fits what your pages load. Test it before you rely on it: a policy that is too strict stops your own scripts.
+
+### Let other sites load your assets
+
+For fonts or scripts that another origin loads:
+
+```text title="_headers"
+/assets/*
+  Access-Control-Allow-Origin: *
+```
+
+### Keep a staging site out of search engines
+
+```text title="_headers"
+/*
+  X-Robots-Tag: noindex
+```
+
+Build the file only for the staging site, for example from a [variable](/build-deploy/static-sites/build#variables) your build reads, so the production site doesn't get it.
+
+### Cache a folder for longer
+
+Files that have no content hash in their name are revalidated on every load by default. To let browsers keep a folder of them for a day:
+
+```text title="_headers"
+/images/*
+  Cache-Control: public, max-age=86400
+```
+
+A `Cache-Control` you set replaces the default for those files. A file cached this way can stay in browsers for that long after you change it.
+
+### Several rules together
+
+Because only the first match applies, a folder with its own rule doesn't get the headers of `/*`. Repeat the ones you want:
+
+```text title="_headers"
+/assets/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+```

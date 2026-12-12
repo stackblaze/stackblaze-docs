@@ -1,0 +1,65 @@
+---
+title: Deploys and rollback
+description: How a static site is deployed, the states it goes through, manual deploys, Instant Rollback in every environment, and what a failed deploy looks like.
+---
+
+Every deploy of a static site is a **release**: a complete copy of the site's files. The site serves one release at a time and switches to a new one only when it is fully published. Visitors never see a mix of two releases.
+
+The **Deployment** tab lists the deploys, newest first, as for an app (see [Deployments](/build-deploy/deployments)).
+
+## Deploy states
+
+The card on the canvas and the newest row on the **Deployment** tab show where a deploy is:
+
+| State | What is happening |
+|---|---|
+| **Queued** | The deploy is waiting to build. |
+| **Building** | The build is running. Its last step, `publish`, uploads the release. |
+| **Rolling out** | The site is switching to the new release. |
+| **Running** | The release is being served. |
+| **Deploy failed** | The build or its `publish` step failed. The previous release keeps serving. See [below](#when-a-deploy-fails). |
+
+## What starts a deploy
+
+- **A push.** While **Autodeploy** is on, a push to the branch the site follows builds and deploys it. When we tried it with a small Vite site, the change was live about 35 seconds after the push.
+- **Manual Deploy**, at the top of the **Deployment** tab:
+  - **Deploy latest commit** builds the newest commit of the branch.
+  - **Deploy a specific commit…** builds the commit you pick.
+- **A changed setting.** Saving a new output directory or fallback builds the site again (see [Build settings](/build-deploy/static-sites/build#changing-a-setting-builds-the-site-again)).
+- **Redeploy**, in the **⋯** menu of a deploy, builds that deploy's commit again.
+
+## Roll back
+
+A rollback switches the site back to an earlier release. It does not build anything: the files of that release are still stored. It took about 12 seconds when we tried it.
+
+On the **Deployment** tab, open the **⋯** menu of an earlier deploy and choose **Instant Rollback**.
+
+<Screenshot id="static-sites/5-instant-rollback" alt="The menu of an earlier deploy: Instant Rollback, Redeploy, Inspect Deployment, Copy URL, Visit" />
+
+- **Every environment.** A static site has **Instant Rollback** in every environment, not only in **Production**. A [preview environment](/build-deploy/static-sites/previews) has no rollback.
+- **Which deploys.** Earlier deploys that went live have it. The release being served now, a deploy that is still in progress and a failed deploy don't.
+- **Autodeploy is turned off**, so the next push doesn't undo the rollback. The card shows **Auto-deploy off** and the tab says "Auto-deploy is off. Pushes … are not deployed until it is back on." Click **Turn on auto-deploy** when the fix is pushed.
+- **The newest 10 releases are kept.** A rollback to an older one is refused: "That release is no longer stored (only the newest releases of a static site are kept); redeploy the commit instead." Use **Redeploy** on that row, or **Deploy a specific commit…**.
+
+From the terminal, [`stackblaze deployments rollback`](/cli/reference/deployments) does the same, in any environment.
+
+## When a deploy fails
+
+When a build or its `publish` step fails, nothing changes for visitors: **the previous release keeps serving**.
+
+What you see:
+
+- The card on the canvas reads **Deploy failed**, in red.
+- The newest row on the **Deployment** tab reads **Deploy failed**, with the reason. For a wrong output directory:
+
+```text
+The publish step failed: Output directory "nope" was not found in the build (looked at /app/nope). Top-level entries in /app: dist. The deploy was aborted and the previous version keeps running.
+```
+
+- The build log's `publish` step shows the same reason. Open it with **Inspect Deployment** in the row's menu, or on the **Logs** tab.
+
+Fix the cause and deploy again. **Deploy failed** clears with the next successful deploy, or with a rollback. Each cause and its fix is in [Troubleshooting](/build-deploy/static-sites/troubleshooting).
+
+## Delete a static site
+
+Deleting a static site also removes its stored releases.

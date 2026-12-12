@@ -1,0 +1,88 @@
+---
+title: Build settings
+description: The build command, build path, variables and pushes that build a static site, and what the publish step does.
+---
+
+A static site builds like any service built from a repository. One step is added at the end: `publish`, which takes the output directory out of the build and uploads it.
+
+Its settings are in **Settings** → **Build**.
+
+<Screenshot id="static-sites/3-build-settings" alt="Static site: Output directory dist, Single-page app fallback on with index.html, and Build command" />
+
+| Setting | What it does |
+|---|---|
+| **Output directory** | The folder the build writes the site to, relative to the build path. For example `dist`, or `.` for plain HTML with no build. |
+| **Single-page app fallback** | On or off, with a file name (`index.html` by default). When on, that file is served for paths that match no file. See [Redirects and routing](/build-deploy/static-sites/redirects#single-page-app-fallback). |
+| **Build command** | Replaces the build step. |
+| **Build path** | The folder to build. |
+
+The value of the first two for each framework is in [Framework guides](/build-deploy/static-sites/frameworks).
+
+## Changing a setting builds the site again
+
+The output directory and the fallback are read by the build. When you change one, the change is staged: apply it with **Commit changes**. The review says "Rebuilds and publishes the site (output directory / fallback). The current release keeps serving until the new one is published."
+
+The save starts a build. The change is live when that build finishes, and visitors get the current release until then. The same happens when you change them with `stackblaze up --static <dir>` or with `update_app` from an AI tool.
+
+## Build command
+
+Leave **Build command** blank to use the framework's default, which is the project's `build` script. Set it when the site is built by another script, for example `npm run generate`. How it is applied is in [Source and build](/configure/source-and-build#build-command).
+
+## Build path and monorepos
+
+**Build path** is the folder StackBlaze builds, for a site that isn't at the root of the repository. The **Output directory** is relative to it.
+
+| The site is in | It builds to | Build path | Output directory |
+|---|---|---|---|
+| the repository root | `dist` | `./` | `dist` |
+| `apps/web` | `apps/web/dist` | `apps/web` | `dist` |
+| `docs` | `docs/.vitepress/dist` | `./` | `docs/.vitepress/dist` |
+
+To deploy several sites from one repository, add one static site per folder.
+
+## Variables
+
+A static site's variables are available to the build, as for any build. Nothing runs after the build, so there are no variables at runtime: a value the site needs must be in the files the build writes.
+
+Frameworks copy the variables with a public prefix (such as `VITE_` or `NEXT_PUBLIC_`) into the JavaScript they build, where anyone who loads the page can read them. Never give those a secret value.
+
+Set them on the **Variables** tab, as for an app (see [Environment variables](/configure/environment-variables)).
+
+## Which pushes build
+
+- **Autodeploy** is on by default: a push to the branch the site follows builds and deploys it. With it off, deploy with **Manual Deploy** (see [Deploys and rollback](/build-deploy/static-sites/deploys)).
+- By default a push builds the site when it changes a file in the **Build path**. With the build path at the root, any change does.
+- For finer rules, set `buildFilter` in a [`stackblaze.yaml`](/build-deploy/static-sites/config-as-code). It is allowed on a static site.
+
+The other rules for pushes, and how to skip one, are in [How StackBlaze works](/how-it-works#which-pushes-build).
+
+## The publish step
+
+`publish` is the last step of the build. It reads the output directory from the build, adds the fallback rule when the fallback is on, uploads the files, and prints what it did in the build log:
+
+```text
+==> Reading the build output from <the build>
+==> Paths without a file will serve index.html
+==> Uploading 42 files (1.9 MB, 512.3 KB compressed) to <the release>
+==> Published <the release>: 42 files, 1992294 bytes, 524595 bytes compressed, in 1.84s, 0 warnings
+```
+
+| Line | What it means |
+|---|---|
+| `Paths without a file will serve <file>` | The fallback is on and its rule was added. |
+| `Note: the output's _redirects file already has a rule for every path, so no fallback to <file> was added` | Your own `_redirects` has a rule for `/*`, so yours is used. |
+| `Warning: the fallback file <file> is not in the output directory` | The fallback names a file the build didn't write. Paths with no file will not find it. |
+| `Warning: the output directory has no index.html at its root; the site will have no home page` | The output directory is probably one level off, or the build wrote no home page. |
+| `Skipped <file>` | An entry that can't be published, such as a link that points outside the output directory. |
+| `Warning: …` after the upload | A rule in `_redirects` or a header in `_headers` was left out. The line says which one and why. |
+| `Published …, 0 warnings` | The release is stored. The site switches to it. |
+
+The step fails, and the deploy with it, when:
+
+- the output directory doesn't exist: `Output directory "dist" was not found in the build (looked at /app/dist). Top-level entries in /app: build, package.json, public, src`;
+- the output directory has no files;
+- a file or the whole release is over a [limit](/build-deploy/static-sites#limits), or `_redirects` has more than 2,048 rules.
+
+When it fails, the previous release keeps serving. What you see, and how to fix each case, is in [Troubleshooting](/build-deploy/static-sites/troubleshooting).
+
+The build log, with the `publish` step, is on the **Logs** tab and under **Inspect Deployment** in a deploy's menu on the **Deployment** tab.

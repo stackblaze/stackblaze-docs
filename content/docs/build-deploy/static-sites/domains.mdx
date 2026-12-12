@@ -1,0 +1,43 @@
+---
+title: Custom domains
+description: Serve a static site on your own hostname, and what each step of the domain check means.
+---
+
+A static site has a URL on `stackblaze.app` with HTTPS from its first deploy. To serve it on your own hostname, add a custom domain. The flow is the same as for an app, and [Custom domains](/networking/custom-domains) describes every dialog, message and limit. This page is the short version for a static site.
+
+## Add the domain
+
+1. Open the site's **Settings** → **Custom domains** and click **+ Custom Domain**.
+2. Enter the hostname, such as `www.example.com`.
+3. Create the two DNS records the dialog shows at your DNS provider: a **CNAME** to a hostname under `edge.stackblaze.cloud`, and a **TXT** record that proves the domain is yours.
+4. Apply the change with **Commit changes**.
+5. Wait for the records to be found, or click **Verify now**. The HTTPS certificate is then issued for you. Nothing else is needed.
+
+For a root domain such as `example.com`, which can't have a CNAME record, see [Root domains](/networking/custom-domains#root-domains). To serve both `example.com` and `www.example.com`, add both.
+
+## Check a domain
+
+**Check**, next to the domain, runs every step between a visitor and your files and shows the result of each:
+
+<Screenshot id="static-sites/4-domain-check" alt="The check of a custom domain: Ownership Found, DNS, Edge, Certificate valid, Ingress, and Release Published" />
+
+| Step | What it checks |
+|---|---|
+| **Ownership** | The TXT record that proves the domain is yours was found. |
+| **DNS** | The hostname's CNAME points to the edge hostname shown. |
+| **Edge** | The edge network answers for the hostname. |
+| **Certificate** | The HTTPS certificate, with the date it is valid until. |
+| **Ingress** | The hostname is routed to the site. |
+| **Release** | **Published**: the site has a stored release to serve. |
+
+If **Ownership** or **DNS** fails, fix the records: see [When verification doesn't go through](/networking/custom-domains#when-verification-doesnt-go-through). If **Release** isn't **Published**, the site has no release yet: [deploy it](/build-deploy/static-sites/deploys).
+
+A static site's check has no **Service** or **Instances** step, because nothing runs.
+
+## Redirects
+
+Redirects between paths of the site belong in its [`_redirects` file](/build-deploy/static-sites/redirects).
+
+## From the CLI
+
+`stackblaze domain` adds, lists and verifies domains for a static site as for an app: see [`stackblaze domain`](/cli/reference/domain).

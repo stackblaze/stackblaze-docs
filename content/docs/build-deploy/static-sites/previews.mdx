@@ -1,0 +1,24 @@
+---
+title: Preview environments
+description: Every pull request gets its own copy of the static site, at its own address, removed when the pull request is closed.
+---
+
+With preview environments on, a pull request into the branch a static site builds from gets the site in its own `pr-<number>` environment, in the same way as an app. You can open the change at its own address before you merge it.
+
+## Turn it on
+
+Previews are a setting of the project: **Project settings → General → Preview environments**, **Create previews for pull requests**. They need the StackBlaze GitHub App on the repository. The options are in [Preview environments](/build-deploy/preview-environments).
+
+## What happens for a pull request
+
+1. Open a pull request into the branch the static site follows.
+2. StackBlaze makes the `pr-<number>` environment with a copy of the site that builds the pull request's branch. When we tried it, the preview was built in about 26 seconds.
+3. The pull request gets a comment with the preview's address, and a check that passes when the preview is deployed.
+4. Each push to the pull request builds the preview again.
+5. When the pull request is closed or merged, the preview is removed. Ours was gone within seconds.
+
+## What is different in a preview
+
+- A preview has its own address.
+- A preview has no **Instant Rollback**. Push a fix to the pull request instead.
+- The `_redirects` and `_headers` files come from the pull request's branch, so you can try a rule in a preview before it reaches production.

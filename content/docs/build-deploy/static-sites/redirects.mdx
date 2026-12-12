@@ -1,0 +1,143 @@
+---
+title: Redirects and routing
+description: How a request finds a file on a static site, the _redirects file, the single-page app fallback and the 404 page.
+---
+
+This page describes what a static site answers for a path: which file it serves, where it redirects, and how you change that with a `_redirects` file.
+
+## How a request is answered
+
+For each request, in this order:
+
+1. A rule in `_redirects` that is **forced** (its status ends in `!`) and matches the path is applied.
+2. If a file exists at the path, it is served. A folder serves its `index.html`.
+3. Otherwise the first rule in `_redirects` that matches is applied. The [single-page app fallback](#single-page-app-fallback) is the last of these rules.
+4. Otherwise the site's `404.html` is served with status `404`. Without one, the answer is a plain `404`.
+
+### Index pages and trailing slashes
+
+- `/docs/` serves `docs/index.html`.
+- `/docs`, when `docs` is a folder, redirects to `/docs/` with `302`. This keeps relative links in the page working.
+- `/about.html` serves that file. `/about` does not find `about.html`: write a rule for it, or build the page as `about/index.html`.
+
+### The 404 page
+
+Put a `404.html` at the root of the output directory. It is served, with status `404`, for every path that matches no file and no rule.
+
+With the single-page app fallback on, every path matches the fallback rule, so `404.html` is not used: your app shows its own "not found" page.
+
+## The _redirects file
+
+Put a file named `_redirects` at the root of the output directory. It uses the common `_redirects` file format: one rule per line.
+
+```text
+<from> <to> [<status>][!]
+```
+
+```text title="_redirects"
+# Lines that start with # are comments.
+/old-page    /new-page
+/blog/*      /posts/:splat     301
+/u/:id       /users/:id        301
+/docs/*      https://docs.example.com/:splat  302
+/legacy      /                 302!
+/app/*       /app/index.html   200
+```
+
+The file itself is not served.
+
+<Callout type="info">
+Many build tools copy the files of a `public` or `static` folder into the output as they are. Put `_redirects` there so it ends up at the root of the output directory.
+</Callout>
+
+### From
+
+`<from>` is a path that starts with `/`.
+
+| In `<from>` | Matches | Example |
+|---|---|---|
+| A plain path | That path only | `/old-page` |
+| `:name` as a whole segment | Exactly one segment of the path | `/u/:id` matches `/u/42`, not `/u/42/edit` |
+| `/*` at the end | The rest of the path, including nothing | `/blog/*` matches `/blog`, `/blog/a` and `/blog/a/b` |
+
+A `*` has to be the whole last segment, and a placeholder has to be a whole segment: `/files/*.pdf` and `/u/user-:id` are not accepted. The same placeholder name can be used once per rule.
+
+### To
+
+`<to>` is a path that starts with `/`, or a full URL.
+
+- `:name` is replaced by what the placeholder matched.
+- `:splat` is replaced by what `/*` matched.
+- A placeholder in `<to>` has to exist in `<from>`.
+- The query string of the request is kept.
+
+### Status
+
+| Status | What it does |
+|---|---|
+| none | `301`, a permanent redirect. |
+| `301`, `302`, `303`, `307`, `308` | Redirects the visitor to `<to>`. `<to>` can be a path on this site or a URL on another site. |
+| `200` | A rewrite: the visitor stays on the same URL and gets the content of `<to>`. `<to>` has to be a path on this site. |
+| `403`, `404`, `410`, `418`, `451` | Serves the content of `<to>` with that status. `<to>` has to be a path on this site. |
+
+### Order, and files that exist
+
+- Rules are tried from the top. The first one that matches wins, so put specific rules above general ones.
+- A file wins over a rule. If `/old-page.html` exists, a rule for `/old-page.html` is not used.
+- Add `!` after the status to force the rule, so it applies even when a file exists: `/legacy / 302!`. Write the status out, because `!` goes after it.
+
+### What is not supported
+
+| Rule | Why it is skipped |
+|---|---|
+| `/store id=:id /products/:id` | Conditions on the query string are not supported. |
+| `/ /uk 302 Country=gb` | Conditions after the status (country, language, role) are not supported. |
+| `/api/* https://api.example.com/:splat 200` | A rewrite can't point to another site. Use a redirect (`3xx`), or call the other site from the browser. |
+| `/files/*.pdf /docs 301` | `*` has to be the whole last segment. |
+
+A rule that isn't supported, or isn't written correctly, is skipped. The other rules still apply. Each skipped rule is listed as a warning at the end of the build log, in the `publish` step:
+
+```text
+==> Warning: _redirects: rule #2 "/ /uk 302 Country=gb" ignored: conditions (Country=gb) are not supported; a rule is only <from> <to> [<status>[!]]
+```
+
+The build log also warns when a rule can never apply because a file sits at its exact path, and tells you to remove the file or force the rule.
+
+### Limit
+
+A site can have up to 2,048 rules. With more, the release is refused and the deploy fails.
+
+## Single-page app fallback
+
+A single-page app handles its routes in the browser, so a deep link such as `/settings/profile` has no file. Turn on **Single-page app fallback** in the site's [Build settings](/build-deploy/static-sites/build) to serve `index.html`, or the file you name, for those paths.
+
+The fallback is a rule that StackBlaze adds for you:
+
+```text
+/* /index.html 200
+```
+
+- It is added **after** the rules of your own `_redirects`, so your rules are tried first.
+- If your `_redirects` already has a rule for `/*`, nothing is added and yours is used. The build log says so.
+- Files still win: `/assets/app.js` serves the file, and `/settings/profile` serves `index.html`.
+- A path with no file gets `index.html` with status `200`, including a mistyped asset path. Keep that in mind when you look for a missing file.
+
+To do the same without the setting, write the rule yourself as the last line of `_redirects`.
+
+## Examples
+
+A single-page app with an old URL to keep and a docs site on another host:
+
+```text title="_redirects"
+/pricing-2023   /pricing                         301
+/docs/*         https://docs.example.com/:splat  302
+```
+
+With the fallback on, any other path with no file serves `index.html`.
+
+A site without a fallback that moved a section:
+
+```text title="_redirects"
+/blog/*   /articles/:splat   301
+/feed     /articles/feed.xml 200
+```

@@ -24,3 +24,16 @@ stackblaze inspect https://github.com/stackblaze/react-vite-starter
 Repo type: git-only
 No Dockerfile or compose file — deploys as one app built from source (git mode, railpack by default).
 ```
+
+A project that builds a static site is reported too. This folder is a Vite and React app:
+
+```sh
+cd my-site
+stackblaze inspect
+```
+
+```text
+Repo type: git-only
+static site: yes (Vite, output directory dist, fallback index.html)
+No Dockerfile or compose file — deploys as one app built from source (git mode, railpack by default).
+```
