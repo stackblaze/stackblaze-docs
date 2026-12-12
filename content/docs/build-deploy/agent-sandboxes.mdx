@@ -37,7 +37,7 @@ The **Agent sandboxes** sheet opens on its **Sandboxes** tab. Nothing is deploye
 
 ### Create a sandbox
 
-Click **New sandbox**. Pick a **Size** and a **Timeout**, then click **Create sandbox**.
+Click **New sandbox**. Pick a **Size** and a **Timeout**, then click **Add sandbox**.
 
 | Size | vCPU | Memory |
 |---|---|---|
@@ -48,9 +48,17 @@ Click **New sandbox**. Pick a **Size** and a **Timeout**, then click **Create sa
 
 The **Timeout** choices are 10 minutes, 30 minutes, 1 hour, 4 hours and 24 hours. The sandbox deletes itself when the time is up.
 
-<Screenshot id="agent-sandboxes/3-new" alt="New sandbox: Size Small, Timeout 30 minutes, Create sandbox" />
+<Screenshot id="agent-sandboxes/3-new" alt="New sandbox: Size Small, Timeout 30 minutes, Add sandbox" />
 
-The dialog says it: the sandbox "starts now and deletes itself at the timeout". It shows in the table with its **Status**, **Size**, **Start** and when it **Expires**. The line above the table counts how many are running out of how many the environment may hold.
+This stages the sandbox, like every other change on the canvas. Its row reads **Created on apply** with a **staged** tag, and nothing exists yet. The trash button on that row takes it back.
+
+<Screenshot id="agent-sandboxes/3b-staged" alt="The Sandboxes tab with one staged new sandbox: Created on apply, and the line Staged: create 1. Nothing changes until you apply." />
+
+Click **Apply changes** at the top of the canvas, check the planned change and apply it. The sandbox starts then, and its timeout runs from that moment.
+
+<Screenshot id="agent-sandboxes/3c-apply" alt="Apply changes: Agent sandbox, Small, deleted after 30 min, Create" />
+
+It shows in the table with its **Status**, **Size**, **Start** and when it **Expires**. The line above the table counts how many are running out of how many the environment may hold.
 
 <Screenshot id="agent-sandboxes/4-list" alt="The Sandboxes tab with one running sandbox: Small, cold start, expires in 30 min" />
 
@@ -70,9 +78,15 @@ On a running sandbox, click **Run a command** (the terminal button on its row). 
 
 ### Delete it
 
-Click **Delete sandbox** (the trash button on its row) and confirm. **Delete all** removes every sandbox of the environment. Deleting is optional: a sandbox deletes itself at its timeout.
+Click **Delete sandbox** (the trash button on its row). The delete is staged: the row reads **Deleted on apply** and the sandbox keeps running. Click the same button again to keep it. **Delete all** stages a delete for every sandbox of the environment.
 
-<Screenshot id="agent-sandboxes/11-delete" alt="Delete sandbox? Stops it now. Anything running in it is lost." />
+<Screenshot id="agent-sandboxes/11-delete" alt="The Sandboxes tab with one sandbox staged for deletion: Deleted on apply, and the line Staged: delete 1. Nothing changes until you apply." />
+
+Click **Apply changes**. A delete asks you to type the confirmation it shows, then the sandbox is stopped and anything running in it is lost.
+
+<Screenshot id="agent-sandboxes/12-apply-delete" alt="Apply changes: the sandbox under Agent sandboxes with Delete, a Permanent deletion warning and the confirmation to type" />
+
+Deleting is optional: a sandbox deletes itself at its timeout.
 
 </Step>
 
