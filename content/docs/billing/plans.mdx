@@ -10,7 +10,7 @@ This page covers the three ways to pay for StackBlaze: what each one includes, w
 | How you start | Sign up; no credit card | Add a payment method |
 | Price | $0 | $0 base; you pay for what you use |
 | Usage | $5 of usage every month | Billed from the first cent at the [usage rates](/billing/usage#usage-by-resource) |
-| Web apps | [Sleep](/billing/sleeping-apps) after 10 minutes without a request | Always on |
+| Apps and databases | [Sleep](/billing/sleeping-apps) after 10 minutes without a request | Always on |
 | Limits | [Fixed](#free) | By [account level](/billing/account-levels) |
 
 [Enterprise](#enterprise) is agreed with sales: contract and invoice, single sign-on and custom limits.
@@ -26,7 +26,7 @@ Each month the organization gets $5 of usage. Your usage is counted against it a
 | Limit | Free |
 | --- | --- |
 | Projects | 1 |
-| Services | 12. No maximum size: a catalog template's services run at the size the template sets, any other service at 1 vCPU and 1 GB RAM |
+| Services | 12. A service runs at its own size, up to 2 vCPU and 4 GB RAM: a catalog template's services at the size the template sets, any other service at 1 vCPU and 1 GB RAM |
 | Instances per service | 1 |
 | Volumes | 2, up to 20 GB each |
 | Databases | 2: each a single node with 0.5 GB of memory and 0.5 GB of storage |
@@ -36,9 +36,9 @@ Each month the organization gets $5 of usage. Your usage is counted against it a
 | Build timeout | 10 minutes |
 | Log retention | 1 day |
 
-### Web apps sleep
+### Projects sleep
 
-A web app on Free sleeps after 10 minutes without a request and wakes on the next one. The first request after a sleep takes a few seconds. Databases stay on. See [Sleeping apps on Free](/billing/sleeping-apps).
+A project on Free sleeps after 10 minutes without a request to any of its web apps, and wakes on the next one. Its web apps, workers, internal services and its PostgreSQL, MariaDB and Valkey databases stop together. While it sleeps it uses none of your $5 for CPU and memory; storage still counts. The first request after a sleep can take up to a minute and a half, because the databases start first. See [Sleeping apps on Free](/billing/sleeping-apps).
 
 ### What isn't included
 
