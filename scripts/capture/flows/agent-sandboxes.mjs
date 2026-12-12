@@ -122,7 +122,7 @@ if (POOL) {
     await sheet.waitFor({ state: 'visible', timeout: 15000 });
   }
   await tab('Settings').click();
-  await page.getByTestId('agent-sandbox-pool-ready').waitFor({ state: 'visible', timeout: 60000 });
+  await page.getByTestId('agent-sandbox-pool-ready').waitFor({ state: 'visible', timeout: 180000 });
   for (let i = 0; i < 30 && !/2 of 2 ready/.test(await text(page.getByTestId('agent-sandbox-pool-ready'))); i++) await page.waitForTimeout(3000);
   console.log('   ', await text(page.getByTestId('agent-sandbox-pool-ready')));
   await c.shot('agent-sandboxes/9-pool-ready');
