@@ -46,12 +46,15 @@ On Free, **Included usage** under them shows what is left of the $5 included thi
 | **Storage (provisioned)** | $0.15 per GB-month | GB of volumes |
 | **Database backups** | First 10 GB free, then $0.15 per GB-month | GB of backups |
 | **Outbound bandwidth** | $0.05 per GB | GB transferred |
+| **Static site bandwidth** | First 100 GB a month free, then $0.05 per GB | GB transferred |
 | **AI assistant** | $1 per 1M tokens | tokens |
 | **Email** | $1 per 1,000 emails | emails |
 | **AI models, 16 GB GPU** (one row per GPU size used) | Billed at each machine's own price | GPU-hours |
 | **AI models, asleep** | Billed at each stopped machine's own price | GPU-hours |
 
 A month here is 730 hours, so 730 vCPU-hours is one vCPU-month. When AI models transferred data, the bandwidth row says how much of it was theirs. When the AI assistant has a lower price for cached tokens, the rate shows it too.
+
+**Static site bandwidth** appears when a [static site](/build-deploy/static-sites) served something this month; **Outbound bandwidth** is then the rest. The 100 GB is for all of the organization's static sites together.
 
 Builds and inbound bandwidth to your apps are free. An AI model's data transfer (its model download, requests and answers) is billed as bandwidth.
 

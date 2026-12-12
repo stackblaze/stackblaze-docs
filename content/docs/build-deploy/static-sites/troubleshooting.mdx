@@ -145,7 +145,12 @@ Creating a static site answers `409` with `STATIC_SITES_UNSUPPORTED_CLUSTER`: "S
 
 ### What does a static site cost?
 
-Pricing for static sites is not announced yet.
+The first 100 GB of static site bandwidth each month is free, for each organization. A static site uses no CPU or memory, and builds are free, so a site under that is free to run.
+
+- **Under 100 GB:** that bandwidth is not counted against Free's $5 of usage and is not billed on pay as you go.
+- **Past 100 GB:** the rest is billed at the [bandwidth rate](/billing/usage#usage-by-resource), $0.05 per GB. On Free it is counted against the $5. When the $5 is used, the organization's services stop and its static sites show a "This site is paused" page until you [add a payment method](/billing/plans#pay-as-you-go) or the next month starts. On pay as you go it is billed with the rest of your usage.
+
+The 100 GB counts every static site of the organization together, in every project and environment, including preview environments. [Usage](/billing/usage) shows it as **Static site bandwidth**. A static site still counts as one service toward the organization's limits.
 
 ### Can I run server code?
 
