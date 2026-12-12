@@ -1,0 +1,16 @@
+{
+  "title": "Static sites",
+  "pages": [
+    "frameworks",
+    "build",
+    "redirects",
+    "headers",
+    "caching",
+    "deploys",
+    "domains",
+    "previews",
+    "config-as-code",
+    "production-checklist",
+    "troubleshooting"
+  ]
+}

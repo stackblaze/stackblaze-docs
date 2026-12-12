@@ -1,0 +1,177 @@
+---
+title: Troubleshooting
+description: Every failure a static site can hit, with its message and its fix, and answers to common questions.
+---
+
+A failed deploy never takes a static site down: the previous release keeps serving until a new one is published. Start with the newest row on the **Deployment** tab, which gives the reason, and the end of the build log, where the `publish` step prints its warnings.
+
+## At a glance
+
+| What you see | Cause | Fix |
+|---|---|---|
+| **Deploy failed**: `Output directory "…" was not found in the build` | The **Output directory** is not where the build writes the site. | [Set the right directory](#the-output-directory-was-not-found). |
+| **Deploy failed**: `Output directory "…" contains no files` | The build wrote nothing there. | [Check the build command](#the-output-directory-is-empty). |
+| "Site not found" on the site's address | No release is stored for it. | [Deploy the site](#site-not-found). |
+| The home page works, a deep link or a reload gives `404` | A single-page app with no fallback. | [Turn on the fallback](#deep-links-give-404). |
+| Every missing file returns the home page with `200` | The fallback is on. | [Expected](#a-missing-file-returns-the-home-page). |
+| A header is not sent | It isn't in the allowed list, or an earlier rule matched. | [Check the warnings](#a-header-is-not-sent). |
+| A redirect does not apply | The rule was skipped, a file exists at the path, or an earlier rule matched. | [Check the warnings](#a-redirect-does-not-apply). |
+| **Deploy failed**: a file is over the limit for a single file | A file is larger than 25 MiB. | [Move the file out](#a-file-is-too-large). |
+| **Deploy failed**: the release is over its size limit | The output is larger than 1 GiB. | [Make the output smaller](#the-release-is-too-large). |
+| **Deploy failed**: `_redirects` has more than 2048 rules | Too many rules. | [Use placeholders](#too-many-redirect-rules). |
+| Rollback refused: "That release is no longer stored…" | The release is older than the newest 10. | [Redeploy the commit](#a-rollback-is-refused). |
+| `STATIC_NOT_CONVERTIBLE`, or "cannot be turned into a static site" | Converting a service to a static site, or back. | [Create a new one](#a-service-cant-be-converted). |
+| "Static sites are not available on this platform yet." (`FEATURE_DISABLED`) | Static sites are switched off. | [Nothing to change](#static-sites-are-not-enabled). |
+| "Static sites are not available on this cluster yet." (`STATIC_SITES_UNSUPPORTED_CLUSTER`) | The project's cluster can't serve them yet. | [Nothing to change](#the-cluster-is-not-supported). |
+| A new release is live but a file looks old | The file is cached for a year under the same name. | [See Caching](/build-deploy/static-sites/caching#how-a-new-release-reaches-visitors). |
+
+## Failed deploys
+
+### The output directory was not found
+
+The card and the newest row on the **Deployment** tab read **Deploy failed**, with:
+
+```text
+The publish step failed: Output directory "nope" was not found in the build (looked at /app/nope). Top-level entries in /app: dist. The deploy was aborted and the previous version keeps running.
+```
+
+The message names the folder it looked for and the folders the build did write. Here the site is in `dist`.
+
+1. Open **Settings** → **Build** and set **Output directory** to the folder from the message (see [Framework guides](/build-deploy/static-sites/frameworks) for the usual one).
+2. Apply it with **Commit changes**. The save starts a build.
+
+If the folder you expect is not in the list at all, the output directory is relative to the **Build path**: check that too.
+
+### The output directory is empty
+
+```text
+Output directory "dist" (/app/dist) contains no files.
+```
+
+The folder exists but the build wrote nothing into it. Check that the **Build command** is the one that builds the site, and that the build doesn't write to another folder.
+
+### A file is too large
+
+The `publish` step fails and names the file, saying it is over the limit for a single file. One file can be up to 25 MiB. Take the file out of the site, for example by hosting large downloads elsewhere and linking to them.
+
+### The release is too large
+
+The `publish` step fails because the output is over the limit for one release, 1 GiB. Remove what the site doesn't serve from the output directory, such as source maps you don't need or unused media.
+
+### Too many redirect rules
+
+A `_redirects` file can have 2,048 rules. Replace groups of similar rules with one rule that uses a [placeholder or a splat](/build-deploy/static-sites/redirects#from), such as `/blog/* /posts/:splat 301`.
+
+## The site
+
+### Site not found
+
+The site's address answers "site not found" when no release is stored for it. That happens when the first deploy has not finished or failed, so nothing was ever published. Open the **Deployment** tab, fix what the newest row reports, and deploy again.
+
+For a custom domain, run **Check** on the domain: the **Release** step says whether a release is published. See [Custom domains](/build-deploy/static-sites/domains#check-a-domain).
+
+### Deep links give 404
+
+The home page works, but opening `/some/route` directly, or reloading on it, gives `404`. The site is a single-page app: its routes exist only in the browser, so there is no file at that path.
+
+Turn on **Single-page app fallback** in **Settings** → **Build** and apply it with **Commit changes**. See [Single-page app fallback](/build-deploy/static-sites/redirects#single-page-app-fallback).
+
+### A missing file returns the home page
+
+With the fallback on, every path with no file serves `index.html` with status `200`, including a mistyped asset path. A script that fails to load with a syntax error on `<` is usually this: the browser asked for a file that doesn't exist and got HTML. Check the path of the file in your build output.
+
+### A header is not sent
+
+Look at the end of the build log for a line such as:
+
+```text
+==> Warning: _headers: rule #1 "/*": header "X-Powered-By" ignored (not in the list of allowed headers)
+```
+
+- The header isn't one you can set. The list is in [Headers](/build-deploy/static-sites/headers#headers-you-can-set).
+- Only the first rule that matches a path applies. If a more specific rule matches first, the headers of `/*` are not added: repeat them in that rule.
+- The `_headers` file isn't at the root of the output directory. Check that your build copies it there.
+
+### A redirect does not apply
+
+Look at the end of the build log for a line such as:
+
+```text
+==> Warning: _redirects: rule #2 "/ /uk 302 Country=gb" ignored: conditions (Country=gb) are not supported; a rule is only <from> <to> [<status>[!]]
+```
+
+- The rule isn't supported. See [What is not supported](/build-deploy/static-sites/redirects#what-is-not-supported).
+- A file exists at the path. A file wins over a rule: remove the file, or force the rule with `!` after its status.
+- An earlier rule matches the path. The first match wins: move the specific rule up.
+- The `_redirects` file isn't at the root of the output directory.
+
+## Rollback and changes
+
+### A rollback is refused
+
+```text
+That release is no longer stored (only the newest releases of a static site are kept); redeploy the commit instead.
+```
+
+The newest 10 releases of a site are kept. To go back further, use **Redeploy** on that row, or **Manual Deploy** → **Deploy a specific commit…**, which builds the commit again.
+
+### Pushes are not deployed after a rollback
+
+A rollback turns **Autodeploy** off, so the next push doesn't undo it. Click **Turn on auto-deploy** on the **Deployment** tab when you are ready.
+
+### A service can't be converted
+
+A service can't be turned into a static site, and a static site can't be turned into a service. The API answers `409` with `STATIC_NOT_CONVERTIBLE`, and the CLI says the service "cannot be turned into a static site. Deploy the site under another --name."
+
+Create a new static site from the same repository, check it, move the custom domain to it, then delete the old service. See [Move a site from a container](#how-do-i-move-a-site-that-a-web-server-container-serves-today).
+
+### Static sites are not enabled
+
+Creating a static site answers `403` with `FEATURE_DISABLED` and `feature: "staticSites"`: "Static sites are not available on this platform yet." The CLI says "Static sites are not enabled on this StackBlaze server." **Static site** is then also missing from the **+ Service** menu. There is nothing to change on your side.
+
+### The cluster is not supported
+
+Creating a static site answers `409` with `STATIC_SITES_UNSUPPORTED_CLUSTER`: "Static sites are not available on this cluster yet." The cluster your project runs on can't serve static sites yet.
+
+### The output directory or fallback is refused
+
+`STATIC_INVALID` (`400`) means the value isn't usable:
+
+- "The output directory must be a path inside the build, for example "dist" (or "." for the build root)." Don't start it with `/` and don't use `..`.
+- "The fallback must be a file in the output directory, for example "index.html"."
+- "A static site is built from a repository or an uploaded folder, not from an image."
+
+## Questions
+
+### What does a static site cost?
+
+Pricing for static sites is not announced yet.
+
+### Can I run server code?
+
+No. A static site serves files and runs nothing: no API routes, no server-side rendering, no scheduled tasks. Deploy the part that has to run as a [service](/build-deploy/deploy-from-github) or a [function](/build-deploy/functions), and call it from the site.
+
+### Can I turn an existing service into a static site?
+
+No. Create a new static site. See the next question.
+
+### How do I move a site that a web-server container serves today?
+
+1. Find the folder your build writes the site to (see [Framework guides](/build-deploy/static-sites/frameworks)).
+2. Create a static site from the same repository and branch, with that **Output directory**. The existing service keeps running.
+3. Move what the web server's configuration did into files in the output directory: redirects and rewrites into [`_redirects`](/build-deploy/static-sites/redirects), response headers into [`_headers`](/build-deploy/static-sites/headers). The fallback to `index.html` is the **Single-page app fallback** setting.
+4. Open the static site on its own URL and check the pages, a deep link, a missing path and the headers.
+5. Move the custom domain: remove it from the old service and add it to the static site (see [Custom domains](/build-deploy/static-sites/domains)).
+6. Delete the old service when the domain's **Check** is green.
+
+### Can I use both a static site and a service in one project?
+
+Yes. They are separate services on the same canvas, each with its own URL and domains.
+
+### Where are the logs and metrics?
+
+A static site has build logs only, on the **Logs** tab and under **Inspect Deployment**. Nothing runs, so there are no runtime logs or metrics.
+
+### Does it sleep?
+
+No. A static site never sleeps.

@@ -10,10 +10,11 @@ const OUT = path.resolve(import.meta.dirname, '../content/docs/cli/reference');
 // Help text never depends on the account; run it signed out and offline-safe.
 const HOME = fs.mkdtempSync('/tmp/sbhelp-');
 // The CLI hides the `functions` and `sandboxes` groups from `--help` until it has
-// fetched the platform's feature flags (GET /api/features) and cached them. Both
+// fetched the platform's feature flags (GET /api/features) and cached them, and the
+// static-site flags of `up` (--static, --spa, --fallback) the same way. All three
 // are on in production, so seed that cache for the public API (the URL a signed-out
 // CLI uses) instead of signing in. Drop a key here if production switches it off.
-const LISTED_FEATURES = { functions: true, sandboxes: true };
+const LISTED_FEATURES = { functions: true, sandboxes: true, staticSites: true };
 const FEATURES_CACHE = path.join(HOME, 'features.json');
 fs.writeFileSync(
   FEATURES_CACHE,

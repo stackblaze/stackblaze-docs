@@ -1,0 +1,120 @@
+---
+title: Production checklist
+description: What to check, in order, before you send visitors to a static site.
+---
+
+Work through this list before you point your domain at the site.
+
+<Steps>
+
+<Step>
+
+### The output directory is right
+
+Open the site's URL and check that the home page is your site. In the build log, the `publish` step should end with `Published … 0 warnings` and should not warn that there is no `index.html`. See [Framework guides](/build-deploy/static-sites/frameworks) and [the publish step](/build-deploy/static-sites/build#the-publish-step).
+
+</Step>
+
+<Step>
+
+### Unknown paths do the right thing
+
+- A **single-page app**: turn on **Single-page app fallback**, then open a deep link and reload it.
+- **Any other site**: add a `404.html` at the root of the output directory, then open a path that doesn't exist. It should show your page with status `404`.
+
+See [Redirects and routing](/build-deploy/static-sites/redirects).
+
+</Step>
+
+<Step>
+
+### Old URLs redirect
+
+If the site replaces an older one, list the old addresses in `_redirects` and try each one. Check the end of the build log for rules that were skipped.
+
+</Step>
+
+<Step>
+
+### Security headers are set
+
+Add a `_headers` file with at least the [security headers](/build-deploy/static-sites/headers#security-headers), and confirm them:
+
+```sh
+curl -sI https://<your-site>/ | grep -i -E "x-frame-options|x-content-type-options|referrer-policy"
+```
+
+Check the end of the build log for headers that were ignored.
+
+</Step>
+
+<Step>
+
+### Assets are cached and pages are fresh
+
+Check that your hashed assets are sent with `immutable` and your HTML with `max-age=0`. Make sure no file that you change under the same name sits in a folder that is cached for a year. See [Caching](/build-deploy/static-sites/caching).
+
+</Step>
+
+<Step>
+
+### No secret is in the build
+
+Every variable your framework copies into the page (those with a public prefix such as `VITE_` or `NEXT_PUBLIC_`) can be read by anyone. Check that none of them holds a secret. See [Variables](/build-deploy/static-sites/build#variables).
+
+</Step>
+
+<Step>
+
+### The custom domain is live
+
+Add the domain, create its records, and run **Check**: every step, including **Certificate** and **Release**, should be green. Add both the root domain and `www` if visitors use both. See [Custom domains](/build-deploy/static-sites/domains).
+
+</Step>
+
+<Step>
+
+### The right branch deploys
+
+In **Settings** → **Source**, confirm the branch. Confirm that **Autodeploy** is on if pushes should go live by themselves, or off if you want to deploy by hand.
+
+</Step>
+
+<Step>
+
+### Pull requests get a preview
+
+Turn on [preview environments](/build-deploy/static-sites/previews) for the project, so a change can be opened before it is merged.
+
+</Step>
+
+<Step>
+
+### You have tried a rollback
+
+Deploy twice, then use **Instant Rollback** on the earlier deploy and watch the site switch back. Turn **Autodeploy** on again afterwards. Remember that only the newest 10 releases can be rolled back to. See [Deploys and rollback](/build-deploy/static-sites/deploys#roll-back).
+
+</Step>
+
+<Step>
+
+### You know what to watch
+
+A static site has no runtime logs or metrics. What tells you something is wrong:
+
+- **Deploy failed** on the card or the **Deployment** tab. The previous release keeps serving, so a failed deploy doesn't take the site down, but your change is not live.
+- Warnings at the end of the build log: a skipped redirect or an ignored header.
+- The domain **Check**, for the certificate's date and the DNS records.
+
+</Step>
+
+</Steps>
+
+## Stay inside the limits
+
+| Limit | Value |
+|---|---|
+| Size of one file | 25 MiB |
+| Size of one release | 1 GiB |
+| Redirect and rewrite rules | 2,048 |
+| Releases kept for rollback | The newest 10 |
