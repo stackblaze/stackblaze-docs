@@ -67,6 +67,10 @@ On the canvas the card is labelled **static site**. It goes through the same sta
 
 ## Use it from the CLI
 
+<Callout type="info" title="Coming soon">
+The `--static`, `--spa` and `--fallback` flags, and the static site line in `stackblaze inspect`, ship in the next CLI release. They are not in CLI 1.1.25. Until then, create a static site from the dashboard, an AI tool or the API.
+</Callout>
+
 `stackblaze up --static` deploys the folder you are in as a static site. In a git checkout with a remote, StackBlaze builds the repository. With `--local`, or in a folder with no git remote, the CLI uploads the folder and StackBlaze builds that.
 
 ```sh
@@ -101,7 +105,6 @@ stackblaze up ./site --static . --local         # upload a folder of plain HTML,
 - Running `up` again on a static site keeps it a static site. `--static <dir>`, `--spa` and `--fallback` change its settings, and the change starts a build.
 - To go back to an earlier release: [`stackblaze deployments rollback`](/cli/reference/deployments).
 
-Every option: [`stackblaze up`](/cli/reference/up) and [`stackblaze inspect`](/cli/reference/inspect).
 
 ## Use it from an AI tool
 

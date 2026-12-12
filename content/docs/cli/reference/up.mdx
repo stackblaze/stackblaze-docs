@@ -34,11 +34,6 @@ Options:
                             EXPOSE port, else 3000)
   --worker                  Background worker: no port, no public URL (default:
                             false)
-  --static [dir]            Deploy as a static site: publish the build output
-                            directory, run no containers (default: detected)
-  --spa                     Static site: serve index.html for unknown paths
-                            (single-page app)
-  --fallback <file>         Static site: file served for unknown paths
   --replicas <n>            Web/worker instances
   --domain <host>           Custom domain
   --env <pair>              KEY=value (repeatable)
@@ -104,24 +99,6 @@ GITHUB_EVENT_PATH), else GITHUB_SHA; CI_MERGE_REQUEST_SOURCE_BRANCH_SHA or
 CI_COMMIT_SHA on GitLab; BUILDKITE_COMMIT; otherwise git rev-parse HEAD
 unless that commit is not pushed. Not pinned when --branch / --repository
 point elsewhere; a new app's first build uses the branch head.
-
-Static sites: --static [dir] deploys the folder or repository as a static
-site: the platform builds it, publishes the build's output directory and
-serves the files. Nothing runs, so there is no port, instance count or
-size (--static cannot be combined with --image, --worker, --port or
---replicas). [dir] is the output directory inside the project (dist,
-build, out, public, _site, or . for plain HTML with no build step).
-Without it up reads package.json and the framework's config files, picks
-the directory (and index.html as the fallback of a single-page app) and
-prints the choice; `stackblaze inspect` shows the same reading. --spa
-serves index.html for unknown paths; --fallback <file> names another file.
-Re-running up on a static site keeps it one: --static <dir>, --spa and
---fallback change its settings, and a service is never turned into a
-static site (use another --name).
-
-  stackblaze up --static              # detect the output directory
-  stackblaze up --static dist --spa   # single-page app built into dist
-  stackblaze up ./site --static . --local   # upload a folder of plain HTML
 
 Examples:
   stackblaze up                     # git checkout → build; else upload cwd

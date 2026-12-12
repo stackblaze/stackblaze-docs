@@ -36,6 +36,8 @@ The output directory is relative to the **Build path**. If the site lives in `ap
 - **Fallback**: `index.html` when the project uses a client framework (React, Vue, Svelte, Solid or Preact), because its routes exist only in the browser.
 - A Vite project with several HTML entry pages, or one that prerenders a page per route, has a file for each page. Leave the fallback off for those. The CLI leaves it off for you.
 
+The CLI flags below are [coming soon](/build-deploy/static-sites#use-it-from-the-cli); they are not in CLI 1.1.25.
+
 ```sh
 stackblaze up --static dist --spa
 ```
