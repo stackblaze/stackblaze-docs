@@ -1,3 +1,12 @@
+agent-sandboxes list
+agent-sandboxes sizes
+agent-sandboxes create
+agent-sandboxes get
+agent-sandboxes run
+agent-sandboxes delete
+agent-sandboxes pool get
+agent-sandboxes pool set
+agent-sandboxes pool off
 cdn purge
 destroy
 env pull
