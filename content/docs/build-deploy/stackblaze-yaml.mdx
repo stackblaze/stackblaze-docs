@@ -65,7 +65,7 @@ Each entry needs a `name` (lowercase letters, digits and `-`, up to 53 character
 
 | Key | What it does |
 | --- | --- |
-| `type` | `web` (the default), `worker`, `cron`, `job`, `function` or `static`. |
+| `type` | `web` (the default), `worker`, `cron`, `job`, `function` or `static` (coming soon). |
 | `internal` | `true` makes a web service [Internal](/networking/visibility): no public URL. |
 | `runtime` | How it's built. `docker` builds the repository's Dockerfile. `image` runs a prebuilt image (set `image`). `node`, `python`, `go`, `ruby`, `rust` or `elixir`, or no `runtime` at all, build with Railpack. |
 | `image` | `url` and optional `tag` of the image, for `runtime: image` (and for a `cron` or `job` that runs its own image). |
@@ -99,7 +99,7 @@ Each entry needs a `name` (lowercase letters, digits and `-`, up to 53 character
 - **`cron`** runs `startCommand` on `schedule`, from `image` or, without one, from the image built from the repository.
 - **`job`** runs once after every successful deploy, for example to seed data.
 - **`function`** is one TypeScript file in `code`. With a `schedule` it runs on that schedule and has no URL; without one it's a web service.
-- **`static`** is a [static site](/build-deploy/static-sites): the repository is built and `publishDir` is served as files, with no container running. It takes `rootDir`, `domains`, `envVars`, `buildFilter` and `autoDeploy`. The keys that describe a running service are refused: `image`, `startCommand`, `preDeployCommand`, `internal`, `healthCheckPath`, `numInstances`, `scaling`, `disk`, `schedule`, `port` and `plan`. See [Config as code](/build-deploy/static-sites/config-as-code).
+- **`static`** (coming soon) is a [static site](/build-deploy/static-sites): the repository is built and `publishDir` is served as files, with no container running. It takes `rootDir`, `domains`, `envVars`, `buildFilter` and `autoDeploy`. The keys that describe a running service are refused: `image`, `startCommand`, `preDeployCommand`, `internal`, `healthCheckPath`, `numInstances`, `scaling`, `disk`, `schedule`, `port` and `plan`. See [Config as code](/build-deploy/static-sites/config-as-code).
 
 ```yaml
 services:
