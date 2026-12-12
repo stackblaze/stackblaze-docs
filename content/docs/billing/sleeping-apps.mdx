@@ -1,30 +1,44 @@
 ---
 title: Sleeping apps on Free
-description: Which services sleep on Free, when they sleep, how long the first request takes afterwards, what keeps running, and how to keep an app always on.
+description: What sleeps on Free (web apps, workers, internal services and databases), when, how long the first request takes afterwards, what keeps running, and how to keep an app always on.
 ---
 
 This page covers sleep on [Free](/billing/plans#free): what sleeps, when, what a visitor sees, and how to avoid it.
 
 ## What sleeps, and when
 
-A web app on Free sleeps after 10 minutes without a request. It wakes on the next request.
+A project environment on Free sleeps as a whole. When none of its web apps has had a request for 10 minutes, everything in it stops:
+
+- its web apps
+- its workers and internal services (services with no public URL)
+- its PostgreSQL, MariaDB and Valkey databases
+
+The next request to the public URL of any of its web apps wakes all of it. While it sleeps, nothing in it runs, so it uses none of your $5 for CPU and memory. Volumes and database data are kept, and their storage still counts as usage.
+
+Two exceptions:
+
+- A project environment with no web app that has a public URL never sleeps, because there is no request that could wake it.
+- A database isn't stopped during its first 10 minutes, or while it is not healthy.
 
 ## The first request after a sleep
 
-The request that wakes the app takes a few seconds, because the app has to start first. A browser sees a "Waking up" page during that time. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
+The request that wakes the project takes longer than a normal one, because the databases start first and the app starts after them: usually 40 seconds to about a minute, and longer when the app's image first has to be downloaded to the server it starts on. A browser sees a "Waking up" page during that time. A request that isn't from a browser, such as a webhook or an API call, gets a 503 response while the project wakes and is not held or replayed, so the sender has to retry. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
 
 ## Services in the same project wake together
 
-When a project environment has more than one web service that sleeps, they wake and sleep as a group. A request to the public URL of any of them wakes all of them, and none goes back to sleep while another is still getting requests. So when a visitor opens the frontend, the backend wakes with it, and the frontend's calls to the backend's private name (for example `http://backend:8000`) find it running. A call to a private name does not wake a sleeping service by itself.
+The web services of a project environment wake and sleep as a group, and its workers, internal services and databases follow them. A request to the public URL of any web service wakes all of them, and none goes back to sleep while another is still getting requests. So when a visitor opens the frontend, the backend wakes with it, and the frontend's calls to the backend's private name (for example `http://backend:8000`) find it running. A call to a private name does not wake a sleeping service by itself.
 
 Two things to know:
 
 - The "Waking up" page stays until the service you opened is up. It also waits for the others of the group, so the app opens with its backend ready, but only until 90 seconds have passed since the page opened. If one of the others still isn't up by then (for example a service that crashes on start), the page opens the app anyway.
-- A service with no public URL (Internal or a worker) does not sleep, so it is always running and is not part of the group.
+
+## Valkey is empty after a sleep
+
+A Valkey database on Free keeps its data in memory only. When the project sleeps, Valkey stops, and it is empty when the project wakes: cached values, sessions stored there and queued jobs are gone. PostgreSQL and MariaDB keep their data.
 
 ## What keeps running
 
-Databases stay on. They don't sleep.
+MongoDB, MySQL, Redis, FerretDB, OpenSearch and ClickHouse databases don't sleep. They keep running, and using your $5, while the rest of the project sleeps.
 
 ## How to avoid it
 
