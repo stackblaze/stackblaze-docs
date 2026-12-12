@@ -106,6 +106,12 @@ The checkpoint is listed with its label and time. **Fork** becomes available onc
 
 <Screenshot id="sandbox/m-asleep" alt="A sleeping sandbox: Sleeping, asleep since…, with Wake" />
 
+### What it costs
+
+A sandbox is a VM, so it holds its whole size for as long as it is awake. It is billed for that size, its vCPU and its memory, for the time it is awake, at your CPU and memory rates. The time shows on the **CPU** and **Memory** lines of [Usage](/billing/usage).
+
+Asleep, it uses no CPU and no memory: only its disk and its checkpoints are billed. Sleep a sandbox you are not using. It also goes to sleep on its own after sitting idle.
+
 ### Change the machine
 
 Pick another size under **Machine**. **Resize to …?** explains what happens: the VM restarts with the new size, and open shells and running processes stop. The workspace disk is kept. It grows with a bigger machine and never shrinks. Click **Resize** to confirm.
