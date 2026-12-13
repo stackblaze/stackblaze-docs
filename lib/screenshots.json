@@ -1319,8 +1319,8 @@
     "src": "/screenshots/canvas/3-group-menu.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-11-24T13:04:09.655Z",
-    "source": "/pipeline/import-demo-brkm/apps"
+    "capturedAt": "2026-12-13T22:31:25.626Z",
+    "source": "/pipeline/cg-e2e-3229/apps"
   },
   "canvas/4-volume": {
     "src": "/screenshots/canvas/4-volume.png",
@@ -1359,10 +1359,10 @@
   },
   "canvas/d-3-collapsed": {
     "src": "/screenshots/canvas/d-3-collapsed.png",
-    "width": 995,
-    "height": 763,
-    "capturedAt": "2026-11-25T07:51:28.134Z",
-    "source": "/pipeline/github-demo-gv35/apps"
+    "width": 904,
+    "height": 226,
+    "capturedAt": "2026-12-13T22:31:32.945Z",
+    "source": "/pipeline/cg-e2e-3229/apps"
   },
   "canvas/d-4-ghost-menu": {
     "src": "/screenshots/canvas/d-4-ghost-menu.png",
@@ -1370,6 +1370,13 @@
     "height": 169,
     "capturedAt": "2026-11-25T07:55:03.334Z",
     "source": "/pipeline/github-demo-gv35/apps"
+  },
+  "canvas/d-5-group-services": {
+    "src": "/screenshots/canvas/d-5-group-services.png",
+    "width": 769,
+    "height": 531,
+    "capturedAt": "2026-12-13T22:31:27.180Z",
+    "source": "/pipeline/cg-e2e-3229/apps"
   },
   "canvas/d-menu-1": {
     "src": "/screenshots/canvas/d-menu-1.png",
