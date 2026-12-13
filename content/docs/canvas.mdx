@@ -29,7 +29,7 @@ Cards sit in groups. Here the **NGINX** group holds the nginx service and its Em
 
 A group's header shows how its services are doing, in the same words as the cards: **2 running**, **1/2 running**, or a word such as **Deploy failed** when something needs you.
 
-An AI model sits in the group of the app that calls it. When several apps call the same model, it joins the group of the first one by name, and the lines to the others stay.
+An AI model sits in the group of the app that calls it. When several apps call the same model, it joins the group of the first one by name, and the lines to the others stay. Deleting the model also takes it out of its group, and a group left with nothing in it goes away.
 
 A service on its own, with no add-ons, is not drawn inside a box. Its group's **…** menu shows when you point at the space just above the card.
 
@@ -93,7 +93,7 @@ Something you add with **+ Service** first appears as a dashed card marked **rea
 
 **Tidy up** lays the groups out again in three columns, left to right: apps that only call other services, then services that other apps call, then AI models and what serves them. The columns come from the lines, not from names, and a group that another group calls is placed on the same row as its caller. Tall columns wrap into a new column.
 
-The new layout is saved for everyone who opens the environment. A **Layout tidied** message offers **Undo**, which puts every group and card back where it was. Only people who can change the project see **Tidy up**.
+The new layout is saved for everyone who opens the environment. Only people who can change the project see **Tidy up**.
 
 ### Card status
 
