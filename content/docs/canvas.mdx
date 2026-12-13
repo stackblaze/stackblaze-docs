@@ -19,21 +19,54 @@ Each card shows the service's name, its address and its status (**Running**, **R
 
 <Screenshot id="canvas/2-designer" alt="Designer: the WEB group with web, Valkey and PostgreSQL, linked" />
 
-A group's **…** menu has **Rename**, **Hide contents**, **Colour**, **Remove group**, **Save as stack…** and **Delete stack…**.
+A group's **…** menu has **Rename**, **Hide contents**, **Icon**, **Colour**, **Services**, **Copy to environment**, **Remove group**, **Save as stack…** and **Delete stack…**.
 
-<Screenshot id="canvas/3-group-menu" alt="A group's menu: Rename, Hide contents, Colour, Remove group, Save as stack…, Delete stack…" />
+<Screenshot id="canvas/3-group-menu" alt="The MEMOS group's menu: Rename, Hide contents, Icon, Colour, Services, Copy to environment, Remove group, Save as stack…, Delete stack…" />
 
 ### Groups
 
 Cards sit in groups. Here the **NGINX** group holds the nginx service and its Email (SMTP) add-on, and PostgreSQL, Memcached, Kafka and the scheduled tasks each have a group of their own.
 
-**Hide contents** in a group's **…** menu folds it into one card that counts what's inside, here "1 service · 1 add-on · 3 connections", with **contents hidden**. Its lines stay, drawn from the folded card. **Show contents** in the same menu opens it again.
+A group's header shows how its services are doing, in the same words as the cards: **2 running**, **1/2 running**, or a word such as **Deploy failed** when something needs you.
 
-<Screenshot id="canvas/d-3-collapsed" alt="The NGINX group folded: one card reading 1 service · 1 add-on · 3 connections, contents hidden" />
+An AI model sits in the group of the app that calls it. When several apps call the same model, it joins the group of the first one by name, and the lines to the others stay.
+
+A service on its own, with no add-ons, is not drawn inside a box. Its group's **…** menu shows when you point at the space just above the card.
+
+**Hide contents** in a group's **…** menu folds it into one card that counts what's inside and shows the group's health, here "1 service · 2 add-ons · 1 connection" and **1/2 running** (the group's AI model is asleep). Its lines stay, drawn from the folded card. **Show contents** in the same menu, or a double-click on the folded card, opens it again.
+
+<Screenshot id="canvas/d-3-collapsed" alt="The MEMOS group folded: one card reading 1 service · 2 add-ons · 1 connection, 1/2 running, beside the whoami service" />
+
+### Act on a whole group
+
+**Services** in a group's **…** menu runs one action on every service in the group:
+
+| Action | What it does |
+| --- | --- |
+| **Restart all** | Restarts each service with its current release. |
+| **Redeploy all** | Git services rebuild the latest commit of their branch; image services restart. |
+| **Pause all** | Stops each running service until you resume it. Services already paused are skipped. |
+| **Resume all** | Starts each paused service again. |
+
+<Screenshot id="canvas/d-5-group-services" alt="The MEMOS group's Services submenu: Restart all, Redeploy all, Pause all, Resume all" />
+
+You confirm once, and the dialog names the services. Like **Restart** and **Pause** on a single card, these run right away and are not staged.
+
+### Copy a group to another environment
+
+**Copy to environment** lists the project's other environments (preview environments are not offered). Pick one and confirm: the group's services and add-ons are created there with empty data and auto-deploy off, in a group with the same name, colour and icon. Nothing in the current environment changes.
+
+AI models are not copied, because a model belongs to one environment. If a service or add-on with the same name is already in the other environment, nothing is copied and the message names what clashes.
+
+### Group icon
+
+**Icon** puts a small icon before the group's name: **Layers**, **Globe**, **Database**, **Bot**, **Server**, **Workflow**, **Box** or **Shield**. **No icon** removes it.
 
 ### Lines
 
 A line joins a service to each database and add-on it's connected to. A line from a Kafka add-on is labelled with what it does, such as **publish**.
+
+A line between two groups, or between a group and a card on its own, is drawn faint. Point at or select either end, or its group, and the line is drawn in full.
 
 ### Card menus
 
@@ -58,7 +91,9 @@ Something you add with **+ Service** first appears as a dashed card marked **rea
 
 ### Tidy up
 
-**Tidy up** lays the groups out again in three columns, left to right: apps that only call other services, then services that other apps call, then AI models and what serves them. The columns come from the lines, not from names. Tall columns wrap into a new column.
+**Tidy up** lays the groups out again in three columns, left to right: apps that only call other services, then services that other apps call, then AI models and what serves them. The columns come from the lines, not from names, and a group that another group calls is placed on the same row as its caller. Tall columns wrap into a new column.
+
+The new layout is saved for everyone who opens the environment. A **Layout tidied** message offers **Undo**, which puts every group and card back where it was. Only people who can change the project see **Tidy up**.
 
 ### Card status
 
