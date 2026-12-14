@@ -1,7 +1,7 @@
 // Designer groups (kubero-server #3229): the group menu, its Services
 // submenu, and a folded group whose card shows the group's health.
 // Needs a project whose PHASE has a group with a service, add-ons and an AI
-// model, and a lone service beside it (cg-e2e-3229 on dashboard-dev).
+// model, and a lone service beside it (on dashboard-dev; pass PROJECT).
 import { open } from '../lib.mjs';
 const PROJECT = process.env.PROJECT ?? 'cg-e2e-3229';
 const PHASE = process.env.PHASE ?? 'production';
@@ -31,7 +31,7 @@ await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); await 
 
 await band.locator('button[aria-label="Group actions"]').click({ force: true }); await page.waitForTimeout(800);
 await page.getByRole('menuitem', { name: 'Hide contents' }).click(); await page.waitForTimeout(3500);
-const card = page.locator('.vue-flow__node', { hasText: /1 service/ }).first();
+const card = page.locator('.vue-flow__node', { hasText: /\d+ services?/ }).first();
 const lone = page.locator('.vue-flow__node', { hasText: new RegExp(process.env.LONE ?? 'whoami', 'i') }).first();
 console.log('  folded card:', await text(card));
 await c.shot('canvas/d-3-collapsed', { around: [card, lone], pad: 48 });
