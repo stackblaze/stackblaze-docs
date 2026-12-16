@@ -25,7 +25,7 @@ On the project canvas, click **+ Service**, then **Backups**. The **Backups** ta
 
 ### Back up now
 
-Click **Back up now**. Like other changes on the canvas, it is staged: click **Commit 1 change**. The dialog lists **Create a recovery point — backs up volumes and databases**. Click **Deploy 1 change**.
+Click **Back up now**. Like other changes on the canvas, it is staged: click **Apply 1 change**. The dialog lists **Create a recovery point — backs up volumes and databases**. Click **Apply 1 change**.
 
 <Screenshot id="backups/2-commit" alt="1 change to apply: Create a recovery point" />
 
@@ -53,7 +53,7 @@ The new point appears under **Recovery points**, with its time and what it holds
 
 <Screenshot id="backups/x-focus-sheet" alt="Backup and restore opened from a database: Back up postgresql-7ytg and Recovery points with postgresql-7ytg" />
 
-- **Select cards on the canvas** (Shift-click) and click **Backup** in the selection bar. It backs up only the selected services and databases: the toast says "Backup of … staged. Commit to start it.", and the commit dialog lists **Create a recovery point**. The point is marked **Partial** and holds only what you selected.
+- **Select cards on the canvas** (Shift-click) and click **Backup** in the selection bar. It backs up only the selected services and databases: the toast says "Backup of … staged. Apply changes to start it.", and the **Apply changes** dialog lists **Create a recovery point**. The point is marked **Partial** and holds only what you selected.
 
 <Screenshot id="backups/x-cmdbar-commit" alt="1 change to apply: Create a recovery point, after Backup in the selection bar" />
 
@@ -92,7 +92,7 @@ The panel says what will be added: a copy next to what is running. The copy gets
 
 ### Stage and deploy the restore
 
-Click **Stage restore**, then **Commit 1 change**. The dialog explains that this "creates new databases and volumes from the recovery point, next to the ones running now" and that copies "are billed like any other database or volume". Type **copy** to confirm, then click **Deploy 1 change**.
+Click **Stage restore**, then **Apply 1 change**. The dialog explains that this "creates new databases and volumes from the recovery point, next to the ones running now" and that copies "are billed like any other database or volume". Type **copy** to confirm, then click **Apply 1 change**.
 
 <Screenshot id="backups/7-restore-commit-typed" alt="Restore as copy: the warning and copy typed to confirm" />
 
@@ -146,7 +146,7 @@ A recovery point taken before the deletion also still offers the database, marke
 
 ### Restore as new database
 
-Click **Restore as new database** and pick the **Dump to start from**. Click **Stage restore**. The toast names the new database ("Restore staged. Commit to create postgresql-2-1apc-restored.").
+Click **Restore as new database** and pick the **Dump to start from**. Click **Stage restore**. The toast names the new database ("Restore staged. Apply changes to create postgresql-2-1apc-restored.").
 
 <Screenshot id="backups/x-orphan-restore" alt="Restore postgresql-2-1apc as a new database: pick the dump to start from, then Stage restore" />
 
@@ -154,9 +154,9 @@ Click **Restore as new database** and pick the **Dump to start from**. Click **S
 
 <Step>
 
-### Commit and deploy
+### Apply the change
 
-Click **Commit 1 change**. The row reads **Restore … as a new database** ("creates … from the dump of …; nothing running changes"). Type **copy** to confirm and click **Deploy 1 change**.
+Click **Apply 1 change**. The row reads **Restore … as a new database** ("creates … from the dump of …; nothing running changes"). Type **copy** to confirm and click **Apply 1 change**.
 
 <Screenshot id="backups/x-orphan-commit" alt="1 change to apply: Restore postgresql-2-1apc as a new database, type copy to confirm" />
 
@@ -170,7 +170,7 @@ The bin icon on the row deletes all the kept dumps of that database. They count 
 
 ## Delete a recovery point
 
-Open the point and click **Delete recovery point**. The deletion is staged: **Commit 1 change** shows **Delete backup** with the point's time, and warns that "This removes 1 recovery point from the backup store. This cannot be undone." Type the environment's name (for example **dev**) to confirm and click **Deploy 1 change**.
+Open the point and click **Delete recovery point**. The deletion is staged: **Apply 1 change** shows **Delete backup** with the point's time, and warns that "This removes 1 recovery point from the backup store. This cannot be undone." Type the environment's name (for example **dev**) to confirm and click **Apply 1 change**.
 
 <Screenshot id="backups/13-delete-commit" alt="Delete backup: cannot be undone, type dev to confirm" />
 

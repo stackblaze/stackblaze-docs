@@ -87,7 +87,7 @@ A Docker image service skips the detect and build steps: StackBlaze pulls the im
 ## What starts a deploy
 
 - **A push** to the branch a service deploys, while **Autodeploy** is on. It's on by default.
-- **A commit on the canvas**: staged changes are applied with **Deploy N change(s)**. See [The canvas](/canvas#staged-changes).
+- **Applying changes on the canvas**: staged changes are applied with **Apply N change(s)**. See [The canvas](/canvas#staged-changes).
 - **Manual Deploy**, **Redeploy** or a rollback on the [Deployment tab](/build-deploy/deployments).
 - **`stackblaze up`** or **`stackblaze redeploy`** from the CLI. See [Deploy a folder](/cli/deploy-a-folder) and [Deploy from CI](/cli/ci).
 - **The build API**, `POST /api/deployments/build/{project}/{environment}/{service}`, with an API token.

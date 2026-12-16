@@ -80,9 +80,9 @@ Deleting a service is a staged change, like any other change on the canvas. It i
 
 ### Stage the delete
 
-Click **Delete**. There is no dialog yet. The card turns red and says **Removes on commit**, and **Commit 1 change** appears in the toolbar.
+Click **Delete**. There is no dialog yet. The card turns red and says **Removes on apply**, and **Apply 1 change** appears in the toolbar.
 
-<Screenshot id="actions/7-delete-staged" alt="The nginx-unprivileged card in red with Removes on commit, and Commit 1 change in the toolbar" />
+<Screenshot id="actions/7-delete-staged" alt="The nginx-unprivileged card in red with Removes on apply, and Apply 1 change in the toolbar" />
 
 If the service was the last one using a database, that database is staged for removal too.
 
@@ -92,7 +92,7 @@ If the service was the last one using a database, that database is staged for re
 
 ### Review it
 
-Click **Commit 1 change**. The dialog lists the service under **Services** with **delete**, and warns that it "is deleted permanently, with any data it holds".
+Click **Apply 1 change**. The dialog lists the service under **Services** with **delete**, and warns that it "is deleted permanently, with any data it holds".
 
 To go ahead, type the phrase it shows (`sudo delete nginx-unprivileged` here) and click **Delete 1 resource**. That button stays disabled until the phrase matches.
 

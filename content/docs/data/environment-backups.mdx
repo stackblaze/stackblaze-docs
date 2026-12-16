@@ -47,7 +47,7 @@ Your account level caps how long recovery points are kept: on pay as you go, 14 
 
 ### Save and deploy
 
-Click **Save**. Like other canvas changes, the schedule is staged ("Schedule staged. Commit to apply."). Click **Commit 1 change**; the dialog lists **Save backup schedule — when recovery points run and what they cover**. Click **Deploy 1 change**.
+Click **Save**. Like other canvas changes, the schedule is staged ("Schedule staged. Apply changes to finish."). Click **Apply 1 change**; the dialog lists **Save backup schedule — when recovery points run and what they cover**. Click **Apply 1 change**.
 
 <Screenshot id="env-backups/13-schedule-commit" alt="1 change to apply: Save backup schedule" />
 
@@ -69,11 +69,11 @@ While your workspace is at its disk cap, scheduled backups pause. The sheet says
 
 ### Turn it off
 
-To turn the schedule off, click **Edit**, untick every cadence and click **Save**. The commit dialog lists **Save backup schedule — turns volume backups off**; deploy it and the schedule reads **Off — back up on demand** again. Existing recovery points stay.
+To turn the schedule off, click **Edit**, untick every cadence and click **Save**. The **Apply changes** dialog lists **Save backup schedule — turns volume backups off**; apply it and the schedule reads **Off — back up on demand** again. Existing recovery points stay.
 
 ## Back up now
 
-Click **Back up now**. It is staged too: click **Commit 1 change**, check **Create a recovery point — backs up volumes and databases**, and click **Deploy 1 change**. The new point shows **Backing up…** ("usually a minute or two") until it is done.
+Click **Back up now**. It is staged too: click **Apply 1 change**, check **Create a recovery point — backs up volumes and databases**, and click **Apply 1 change**. The new point shows **Backing up…** ("usually a minute or two") until it is done.
 
 A point taken with **Back up now** is kept for 7 days, or less if your account keeps backups for less. To back up only some services or databases, select their cards and use **Backup** in the selection bar (see [Other ways to back up](/data/databases/backups#other-ways-to-back-up)).
 
@@ -101,7 +101,7 @@ Open the **Restore** tab. Pick the recovery point under **From**. Under **What**
 
 ### Stage and deploy
 
-Click **Stage restore**, then **Commit 1 change**. Type **copy** to confirm and click **Deploy 1 change**.
+Click **Stage restore**, then **Apply 1 change**. Type **copy** to confirm and click **Apply 1 change**.
 
 <Screenshot id="env-backups/19-restore-commit" alt="1 change to apply: Copy from the recovery point, with copy typed to confirm" />
 

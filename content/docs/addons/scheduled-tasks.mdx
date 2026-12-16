@@ -44,7 +44,7 @@ Fill in:
 
 ### Deploy
 
-Click **Commit 2 changes**. Running the task in a service also connects the two (**nginx ⇄ scheduled-tasks off → on**). Click **Deploy 2 changes**.
+Click **Apply 2 changes**. Running the task in a service also connects the two (**nginx ⇄ scheduled-tasks off → on**). Click **Apply 2 changes**.
 
 The task now shows its schedule, where it runs and when it fires next, for example **hello · \*/30 \* \* \* \* in nginx-9agm · next run in 21m · never ran yet**.
 
@@ -70,9 +70,9 @@ The task's menu (next to **Run now**) has **View logs**, **Edit**, **Pause** and
 
 ## Pause, edit or remove a task
 
-Each of these is a canvas change: it is staged until you click **Commit** and **Deploy**.
+Each of these is a canvas change: it is staged until you apply it.
 
-- **Pause** stops the task from firing. Once deployed, the task shows **paused** instead of its next run, and the menu offers **Resume** in place of **Pause**. Ours, paused at 23:17, skipped its 23:30 run. **Run now** still works on a paused task. **Resume**, committed and deployed, brings the schedule back ("next run in 25m").
+- **Pause** stops the task from firing. Once deployed, the task shows **paused** instead of its next run, and the menu offers **Resume** in place of **Pause**. Ours, paused at 23:17, skipped its 23:30 run. **Run now** still works on a paused task. **Resume**, once applied, brings the schedule back ("next run in 25m").
 - **Edit** reopens the task editor with every task, to change a name, schedule, where it runs or its command. Click **Stage** when you're done.
 - **Remove** takes the task out. Removing the last task that runs in a service also disconnects that service: the review lists **Scheduled tasks** with **0 tasks** and **nginx ⇄ scheduled-tasks on → off**.
 
