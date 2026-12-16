@@ -59,7 +59,7 @@ The file can be up to 96 KB.
 
 ## Variables
 
-A function reads environment variables like any app, through `process.env`. **Variables** already has `PORT`, which the starter code listens on. To add your own, click **Add variable**, type a **KEY** and a **value**, then **Commit 1 change** → **Deploy 1 change** (see [Environment variables](/configure/environment-variables)).
+A function reads environment variables like any app, through `process.env`. **Variables** already has `PORT`, which the starter code listens on. To add your own, click **Add variable**, type a **KEY** and a **value**, then **Apply 1 change** in the toolbar and **Apply 1 change** in the dialog (see [Environment variables](/configure/environment-variables)).
 
 <Screenshot id="functions/6-variable" alt="Variables: PORT and a new GREETING variable" />
 
@@ -83,7 +83,7 @@ With `GREETING` set to `hello from a variable`, a function that returns `process
 
 <Screenshot id="functions/7-schedule-custom" alt="Custom, with a cron expression" />
 
-Changing the schedule is a staged change: **Commit 1 change**, then **Deploy 1 change**. Once a schedule is set, the URL stops answering.
+Changing the schedule is a staged change: **Apply 1 change** in the toolbar, then **Apply 1 change** in the dialog. Once a schedule is set, the URL stops answering.
 
 Each run executes the file once with `bun run`. With the starter's `Bun.serve` code, the runs printed nothing. A scheduled function should do its work, print what it needs to, and exit. For example:
 

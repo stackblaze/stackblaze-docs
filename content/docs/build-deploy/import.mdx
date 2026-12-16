@@ -3,7 +3,7 @@ title: Import a stack
 description: Bring services and databases in from a docker-compose file, render.yaml, fly.toml or stackblaze.yaml.
 ---
 
-**Import** reads a file that describes your stack and adds its services and databases to the canvas, staged. Nothing is created until you commit. It reads `docker-compose` files, `render.yaml`, `fly.toml` and `stackblaze.yaml`.
+**Import** reads a file that describes your stack and adds its services and databases to the canvas, staged. Nothing is created until you apply. It reads `docker-compose` files, `render.yaml`, `fly.toml` and `stackblaze.yaml`.
 
 <Steps>
 
@@ -77,13 +77,13 @@ A value the file doesn't contain, such as `${GREETING}` here, is listed under **
 
 ### Add to canvas, then commit
 
-Click **Add to canvas**. The service and both databases appear as **Staged**, and **Commit 3 changes** shows in the toolbar.
+Click **Add to canvas**. The service and both databases appear as **Staged**, and **Apply 3 changes** shows in the toolbar.
 
-<Screenshot id="import/4-staged" alt="The canvas: web, db and cache staged; Commit 3 changes" />
+<Screenshot id="import/4-staged" alt="The canvas: web, db and cache staged; Apply 3 changes" />
 
-Click **Commit 3 changes** to review what will be applied (one service, two add-ons). Add a **Commit message** if you like, then click **Deploy 3 changes**. **Discard all** drops the import instead.
+Click **Apply 3 changes** to review what will be applied (one service, two add-ons). Add a **Release message** if you like, then click **Apply 3 changes**. **Discard all** drops the import instead.
 
-<Screenshot id="import/5-commit" alt="3 changes to apply: web, db, cache; Discard all; Deploy 3 changes" />
+<Screenshot id="import/5-commit" alt="3 changes to apply: web, db, cache; Discard all; Apply 3 changes" />
 
 </Step>
 

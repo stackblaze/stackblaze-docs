@@ -13,7 +13,7 @@ description: The HTTP check a new version of a web service must pass before it g
 | --- | --- | --- |
 | On / Off switch | **On** | Whether rollouts wait for the check. |
 | **Path** | `/` | The path that is requested. The text above it reads "New version takes traffic only after `GET /` passes." |
-| **Startup** | `90` | Seconds a new instance has to start answering. The commit dialog calls it **Startup grace (s)**. |
+| **Startup** | `90` | Seconds a new instance has to start answering. The **Apply changes** dialog calls it **Startup grace (s)**. |
 | **Timeout** | `3` | Seconds each request may take. |
 | **Interval** | `10` | Seconds between two checks. |
 
@@ -35,9 +35,9 @@ Type the new path in **Path**, here `/index.html`. The text above changes to "Ne
 
 <Step>
 
-### Commit and deploy
+### Apply the change
 
-Click **Commit 1 change**. The dialog lists **Health check path** `/` → `/index.html`. Click **Deploy 1 change**.
+Click **Apply 1 change**. The dialog lists **Health check path** `/` → `/index.html`. Click **Apply 1 change**.
 
 <Screenshot id="settings/health-commit" alt="1 change to apply: Health check path / → /index.html" />
 
@@ -49,7 +49,7 @@ The new version passes the check on `/index.html` and takes over.
 
 ## When the check fails
 
-To see what happens, we deployed a path the app doesn't serve, `/does-not-exist`, with **Startup** at `30`. The commit dialog listed **Health check path** `/index.html` → `/does-not-exist` and **Startup grace (s)** `90` → `30`.
+To see what happens, we deployed a path the app doesn't serve, `/does-not-exist`, with **Startup** at `30`. The **Apply changes** dialog listed **Health check path** `/index.html` → `/does-not-exist` and **Startup grace (s)** `90` → `30`.
 
 - The new instance started but never became ready. After the startup time it was restarted, again and again.
 - The old instance kept serving: the site answered `200` the whole time.

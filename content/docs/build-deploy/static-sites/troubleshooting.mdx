@@ -38,7 +38,7 @@ The publish step failed: Output directory "nope" was not found in the build (loo
 The message names the folder it looked for and the folders the build did write. Here the site is in `dist`.
 
 1. Open **Settings** → **Build** and set **Output directory** to the folder from the message (see [Framework guides](/build-deploy/static-sites/frameworks) for the usual one).
-2. Apply it with **Commit changes**. The save starts a build.
+2. Apply it with **Apply changes**. The save starts a build.
 
 If the folder you expect is not in the list at all, the output directory is relative to the **Build path**: check that too.
 
@@ -74,7 +74,7 @@ For a custom domain, run **Check** on the domain: the **Release** step says whet
 
 The home page works, but opening `/some/route` directly, or reloading on it, gives `404`. The site is a single-page app: its routes exist only in the browser, so there is no file at that path.
 
-Turn on **Single-page app fallback** in **Settings** → **Build** and apply it with **Commit changes**. See [Single-page app fallback](/build-deploy/static-sites/redirects#single-page-app-fallback).
+Turn on **Single-page app fallback** in **Settings** → **Build** and apply it with **Apply changes**. See [Single-page app fallback](/build-deploy/static-sites/redirects#single-page-app-fallback).
 
 ### A missing file returns the home page
 

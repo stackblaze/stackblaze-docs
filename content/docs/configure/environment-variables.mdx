@@ -1,9 +1,9 @@
 ---
 title: Environment variables
-description: Add a variable to a service, commit the change and deploy it.
+description: Add a variable to a service and apply the change.
 ---
 
-Variables are key/value pairs that StackBlaze injects into the service's container when it starts. Changing them is a staged change: nothing reaches the running service until you commit and deploy it.
+Variables are key/value pairs that StackBlaze injects into the service's container when it starts. Changing them is a staged change: nothing reaches the running service until you apply it.
 
 <Steps>
 
@@ -23,7 +23,7 @@ On the project canvas, click the service's name on its card. The service panel o
 
 Open **Variables**, click **Add variable**, and type a **KEY** and a **value**.
 
-As soon as you change anything, **Commit 1 change** appears in the canvas toolbar.
+As soon as you change anything, **Apply 1 change** appears in the canvas toolbar.
 
 <Screenshot id="variables/1-add" alt="Environment Variables with a new GREETING variable" />
 
@@ -31,11 +31,11 @@ As soon as you change anything, **Commit 1 change** appears in the canvas toolba
 
 <Step>
 
-### Commit and deploy
+### Apply the change
 
-Click **Commit 1 change**. The dialog lists what will be applied to the environment. Add a **Commit message** if you want one (it is optional and shows in the deploy history), then click **Deploy 1 change**.
+Click **Apply 1 change**. The dialog lists what will be applied to the environment. Add a **Release message** if you want one (it is optional and shows in the deploy history), then click **Apply 1 change**.
 
-<Screenshot id="variables/2-commit" alt="1 change to apply: GREETING, with the commit message and Deploy 1 change" />
+<Screenshot id="variables/2-commit" alt="1 change to apply: GREETING, with the release message and Apply 1 change" />
 
 </Step>
 
@@ -108,7 +108,7 @@ Click **JSON** to switch to a `{ "NAME": "value" }` object. **Copy ENV** / **Cop
 
 ### Update variables
 
-Click **Update variables** to put the text back into the Variables tab. Variables you removed in the text are removed from the service. As with any edit, nothing is applied until you commit and deploy. **Cancel** closes the editor without changes.
+Click **Update variables** to put the text back into the Variables tab. Variables you removed in the text are removed from the service. As with any edit, nothing changes until you apply it. **Cancel** closes the editor without changes.
 
 If the text doesn't parse, the editor says why and keeps the dialog open:
 
@@ -124,7 +124,7 @@ If the text doesn't parse, the editor says why and keeps the dialog open:
 
 ## Import a .env file
 
-Drop a `.env` file on **Drop or select a .env file**, or click it to choose one. The picker also takes `.txt` files. Its variables are added to the tab as staged changes. Commit and deploy to apply them.
+Drop a `.env` file on **Drop or select a .env file**, or click it to choose one. The picker also takes `.txt` files. Its variables are added to the tab as staged changes. Apply them to the service.
 
 <Screenshot id="variables/app-8-imported" alt="IMPORTED_FLAG and IMPORTED_NAME added from a .env file" />
 
