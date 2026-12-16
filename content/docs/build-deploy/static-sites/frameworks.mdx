@@ -20,7 +20,7 @@ StackBlaze fills both in when it recognises the project. The dashboard does it w
 | [VitePress](#vitepress) | `docs/.vitepress/dist` | | Dashboard, CLI |
 | [Hugo](#hugo) | `public` | | Dashboard, CLI |
 | [Jekyll](#jekyll) | `_site` | | Dashboard, CLI |
-| [Plain HTML](#plain-html) | `.` | | Dashboard, CLI |
+| [Plain HTML](#plain-html) | `.`, or `public` | | Dashboard, CLI |
 | [Next.js static export](#nextjs) | `out` | | CLI |
 | [Nuxt generate](#nuxt) | `.output/public` | | CLI |
 | [SvelteKit static adapter](#sveltekit) | `build` | The adapter's `fallback`, when set | CLI |
@@ -85,9 +85,9 @@ stackblaze up --static dist --spa
 
 ### Plain HTML
 
-A folder with an `index.html` and no build step.
+A folder of HTML files and no build step.
 
-- **Output directory**: `.` (the folder itself).
+- **Output directory**: `.` (the folder itself) when `index.html` is at its root, or `public` when the files are in a `public/` folder. Keeping them in `public/` leaves files such as `README.md` out of the site.
 - **Fallback**: none.
 
 ```sh
