@@ -58,9 +58,9 @@ Click **Apply changes** at the top of the canvas, check the planned change and a
 
 <Screenshot id="agent-sandboxes/3c-apply" alt="Apply changes: Agent sandbox, Small, deleted after 30 min, Create" />
 
-It shows in the table with its **Status**, **Size**, **Start** and when it **Expires**. The line above the table counts how many are running out of how many the environment may hold.
+It shows in the table with its **Status**, **Size** and when it **Expires**. The line above the table counts how many are running out of how many the environment may hold.
 
-<Screenshot id="agent-sandboxes/4-list" alt="The Sandboxes tab with one running sandbox: Small, cold start, expires in 30 min" />
+<Screenshot id="agent-sandboxes/4-list" alt="The Sandboxes tab with one running sandbox: Small, expires in 30 min" />
 
 </Step>
 
@@ -94,9 +94,9 @@ Deleting is optional: a sandbox deletes itself at its timeout.
 
 ## The card on the canvas
 
-Once the environment has a sandbox or a warm pool, the canvas shows one **Agent sandboxes** card for all of them, not one card per sandbox. It shows how many are running and the warm pool, and reads **Running**, **Starting** or **Stopped**. Click it to open the sheet. Its right-click menu has **Open**, **New sandbox** and **Delete all**.
+Once the environment has a sandbox, the canvas shows one **Agent sandboxes** card for all of them, not one card per sandbox. It shows how many are running, and reads **Running**, **Starting** or **Stopped**. Click it to open the sheet. Its right-click menu has **Open**, **New sandbox** and **Delete all**.
 
-<Screenshot id="agent-sandboxes/10-card" alt="The canvas with the Agent sandboxes card: 1 running, pool 2 × Small, Running" />
+<Screenshot id="agent-sandboxes/10-card" alt="The canvas with the Agent sandboxes card: 1 running, Running" />
 
 ## Use it from your code
 
@@ -117,8 +117,8 @@ curl -X POST https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<environ
 
 | Field | Meaning |
 |---|---|
-| `size` | `small`, `medium`, `large` or `xlarge`. Default `small`. |
-| `timeoutMinutes` | A whole number from 1 to 1440. Default 30. |
+| `size` | `small`, `medium`, `large` or `xlarge`. Left out, the environment's [default](#defaults) is used. |
+| `timeoutMinutes` | A whole number from 1 to 1440. Left out, the environment's [default](#defaults) is used. |
 | `env` | Optional environment variables, as an object of `NAME: "value"`. At most 50. |
 
 The answer is the sandbox:
@@ -129,8 +129,7 @@ The answer is the sandbox:
   "status": "running",
   "size": "small",
   "createdAt": "2026-12-11T17:58:57Z",
-  "expiresAt": "2026-12-11T18:28:57.377Z",
-  "start": "cold"
+  "expiresAt": "2026-12-11T18:28:57.377Z"
 }
 ```
 
@@ -181,7 +180,7 @@ curl -X DELETE https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<envir
   -H "Authorization: Bearer $STACKBLAZE_TOKEN"
 ```
 
-`GET /api/agent-sandboxes/capabilities` returns the sizes, the default and longest timeout, the largest warm pool and how many sandboxes one environment may hold.
+`GET /api/agent-sandboxes/capabilities` returns the sizes, the default and longest timeout and how many sandboxes one environment may hold.
 
 ### Errors
 
@@ -189,7 +188,7 @@ curl -X DELETE https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<envir
 |---|---|
 | `400` | An unknown size, a timeout out of range, or a bad `env`. |
 | `401` | No token, or a token that is not valid. |
-| `402` | On Free: a second sandbox, a size other than `small`, or a warm pool. On pay as you go: a size above your account level's largest service. |
+| `402` | On Free: a second sandbox, or a size other than `small` (also as the environment's default). On pay as you go: a size above your account level's largest service. |
 | `403` | Agent sandboxes are switched off, or the organization is suspended. |
 | `404` | The project, environment or sandbox does not exist. A sandbox is gone after its timeout. |
 | `409` | Create: the environment already holds as many sandboxes as it may (`code: AGENT_SANDBOX_LIMIT`, with `limit` and `current`). Run: the sandbox is still starting. |
@@ -213,7 +212,6 @@ stackblaze agent-sandboxes delete <name> -p <project> -e <environment> -y
 | `run <name> -- <command>` | Runs a command, prints its output and exits with the command's exit code. `-c "<shell command>"` runs a string through a shell. `--timeout <seconds>`. |
 | `delete <name>` | Deletes one sandbox. `--all` deletes every sandbox of the environment. `-y` skips the question. |
 | `sizes` | Shows the sizes, timeouts and limits. |
-| `pool get`, `pool set`, `pool off` | Shows, sets and removes the warm pool. |
 
 Add `--json` to get the API's answer as JSON. Because `run` exits with the command's exit code, it works in scripts:
 
@@ -227,34 +225,38 @@ The [StackBlaze MCP server](/ai/coding-tools) has the same steps as tools, so a 
 
 | Tool | What it does |
 |---|---|
-| `list_agent_sandboxes` | The environment's sandboxes, its warm pool and the limits. |
+| `list_agent_sandboxes` | The environment's sandboxes and the limits. |
 | `create_agent_sandbox` | Creates a sandbox. |
 | `run_in_agent_sandbox` | Runs a command and returns its output and exit code. |
 | `delete_agent_sandbox` | Deletes a sandbox. |
-| `set_agent_sandbox_pool` | Sets or removes the warm pool. |
 
 [Ask Agent](/ai/ask-agent) in the dashboard uses the same tools: ask it to create a sandbox, run a command in it and delete it. It asks you to approve the delete.
 
-## Warm pool
+## Defaults
 
-A new sandbox takes a few seconds to boot. A warm pool keeps sandboxes started so that a create hands one over in under a second.
+Each environment has a default size and timeout for its sandboxes. A create that leaves `size` or `timeoutMinutes` out uses them. Until you save your own, they are Small and 30 minutes.
 
-On the **Settings** tab, under **Warm pool**, pick how many **Ready sandboxes** to keep and their **Size**. The change is staged: nothing changes until you apply it.
+### In the dashboard
 
-<Screenshot id="agent-sandboxes/7-warm-pool" alt="Settings: Warm pool with 2 ready sandboxes of size Small, staged" />
+Click **+ Service**, choose **Agent sandboxes** and open the **Configuration** tab. Pick a **Sandbox size** and a **Timeout**, from 5 minutes to 24 hours. The footer shows the price per hour of the size you picked, billed per second.
 
-Click **Apply 1 change** in the toolbar. **Apply changes** lists it as **Warm pool of agent sandboxes**; click **Apply 1 change** there.
+Click **Save configuration**. This stages the change. Click **Commit changes** to apply it.
 
-<Screenshot id="agent-sandboxes/8-apply" alt="Apply changes: Warm pool of agent sandboxes, off to 2 × Small, billed while ready" />
+### From the API
 
-Open the sheet again from the **Agent sandboxes** card. **Settings** shows how many of the pool are ready.
+```bash
+# read the defaults
+curl https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<environment>/defaults \
+  -H "Authorization: Bearer $STACKBLAZE_TOKEN"
 
-<Screenshot id="agent-sandboxes/9-pool-ready" alt="Warm pool: 2 of 2 ready" />
+# save new ones
+curl -X PUT https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<environment>/defaults \
+  -H "Authorization: Bearer $STACKBLAZE_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"size":"medium","timeoutMinutes":60}'
+```
 
-- A create uses the pool only when it asks for the pool's size and sends no `env`. The sandbox then shows **Start** `warm`; otherwise `cold`.
-- The pool refills by itself after a sandbox is taken from it.
-- Each ready sandbox is billed for its size while the pool is set (see [Pricing](#pricing)). Set **Ready sandboxes** to **None** to remove the pool.
-- You can keep up to 5 ready sandboxes.
+Both answer with the defaults, for example `{"size":"medium","timeoutMinutes":60}`. On Free, the only size you can save is `small`.
 
 ## Pricing
 
@@ -270,10 +272,9 @@ A sandbox has one price per size, per hour. Memory is included. You pay for the 
 That is $0.018 per hour for each vCPU, with its 2 GB of memory. There is no monthly fee and no minimum.
 
 - The time runs from the create to the delete, or to the timeout if you never delete it. Delete a sandbox when you are done with it to stop the clock early.
-- A warm pool is billed the same way for every sandbox it keeps ready, for as long as the pool is set.
-- Nothing is billed while the workspace is paused (spend limit reached or billing paused). Billing restarts when the pause lifts, for the warm pool and for sandboxes still inside their timeout.
+- Nothing is billed while the workspace is paused (spend limit reached or billing paused). Billing restarts when the pause lifts, for sandboxes still inside their timeout.
 - Sandboxes have their own line on the [Usage](/billing/usage) page, **Agent sandboxes**, apart from CPU and memory. The monthly invoice's description lists usage by category, with agent sandboxes on their own.
-- On [Free](/billing/plans#free) you can run one Small sandbox at a time; its usage counts toward Free's monthly usage. More at once, the bigger sizes and the warm pool need [pay as you go](/billing/plans#pay-as-you-go): add a payment method.
+- On [Free](/billing/plans#free) you can run one Small sandbox at a time; its usage counts toward Free's monthly usage. More at once and the bigger sizes need [pay as you go](/billing/plans#pay-as-you-go): add a payment method.
 
 For example, a Small sandbox that lives 30 minutes costs $0.009, and 1,000 of them cost $9.
 
@@ -287,7 +288,7 @@ Pass what the code needs as `env` when you create the sandbox. Do not put long-l
 
 ## Limits
 
-- On Free, one Small sandbox at a time and no warm pool.
+- On Free, one Small sandbox at a time.
 - On pay as you go, an environment holds up to 100 sandboxes at once. The **Sandboxes** tab shows the count and the limit, and a create past it is refused until a sandbox is deleted or expires.
 - A size above your [account level](/billing/account-levels)'s largest service is refused; the error names the largest size that fits.
 - A sandbox lives 24 hours at most.

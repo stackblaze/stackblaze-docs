@@ -17,10 +17,9 @@ Commands:
   list|ls [options]                       List the agent sandboxes of a project environment
   sizes|capabilities [options]            Sizes (vCPU / memory), default and maximum timeout, and the limits per environment
   create [options]                        Create an agent sandbox. It is deleted when its timeout ends
-  get [options] <name>                    Show an agent sandbox: status, size, start (warm or cold), expiry
+  get [options] <name>                    Show an agent sandbox: status, size, expiry
   run|exec [options] <name> [command...]  Run one command in an agent sandbox and exit with its exit code
   delete|rm [options] [name]              Delete an agent sandbox (confirm by typing its name), or all of them with --all
-  pool [options]                          Warm pool: sandboxes kept ready so a create starts fast
   help [command]                          Print this message or the help of the given subcommand(s)
 ```
 
@@ -91,7 +90,7 @@ May be disabled by your platform admin.
 ```text
 Usage: stackblaze agent-sandboxes get [options] <name>
 
-Show an agent sandbox: status, size, start (warm or cold), expiry
+Show an agent sandbox: status, size, expiry
 
 Options:
   --api-url <url>        StackBlaze API base URL (env STACKBLAZE_API_URL)
@@ -157,83 +156,4 @@ Options:
 Examples:
   $ stackblaze agent-sandboxes delete sbx-0e180f93c5 -y
   $ stackblaze agent-sandboxes delete --all -y
-```
-
-## agent-sandboxes pool
-
-```text
-Usage: stackblaze agent-sandboxes pool [options] [command]
-
-Warm pool: sandboxes kept ready so a create starts fast
-
-Options:
-  -h, --help      Print help
-
-Commands:
-  get [options]   Show the warm pool: replicas, ready, size
-  set [options]   Set the warm pool size (0 removes the pool)
-  off [options]   Remove the warm pool (same as `pool set --replicas 0`; works
-                  when the feature is off)
-  help [command]  Print this message or the help of the given subcommand(s)
-```
-
-### agent-sandboxes pool get
-
-```text
-Usage: stackblaze agent-sandboxes pool get [options]
-
-Show the warm pool: replicas, ready, size
-
-Options:
-  --api-url <url>        StackBlaze API base URL (env STACKBLAZE_API_URL)
-  --token <token>        API token, sb_pat_... (env STACKBLAZE_TOKEN)
-  -p, --project <name>   Project name
-  -e, --env <name>       Environment name (default: production)
-  --json                 Output JSON (same as -o json) (default: false)
-  -o, --output <format>  Output format: text or json (choices: "text", "json")
-  -h, --help             Print help
-```
-
-### agent-sandboxes pool set
-
-```text
-Usage: stackblaze agent-sandboxes pool set [options]
-
-Set the warm pool size (0 removes the pool)
-
-Options:
-  --api-url <url>        StackBlaze API base URL (env STACKBLAZE_API_URL)
-  --token <token>        API token, sb_pat_... (env STACKBLAZE_TOKEN)
-  -p, --project <name>   Project name
-  -e, --env <name>       Environment name (default: production)
-  --json                 Output JSON (same as -o json) (default: false)
-  --replicas <n>         Sandboxes to keep ready (max: see `agent-sandboxes
-                         sizes`)
-  --size <id>            Size of the pooled sandboxes, from `agent-sandboxes
-                         sizes`
-  -o, --output <format>  Output format: text or json (choices: "text", "json")
-  -h, --help             Print help
-
-Examples:
-  $ stackblaze agent-sandboxes pool set --replicas 2
-  $ stackblaze agent-sandboxes pool set --replicas 3 --size medium
-May be disabled by your platform admin.
-```
-
-### agent-sandboxes pool off
-
-```text
-Usage: stackblaze agent-sandboxes pool off [options]
-
-Remove the warm pool (same as `pool set --replicas 0`; works when the feature
-is off)
-
-Options:
-  --api-url <url>        StackBlaze API base URL (env STACKBLAZE_API_URL)
-  --token <token>        API token, sb_pat_... (env STACKBLAZE_TOKEN)
-  -p, --project <name>   Project name
-  -e, --env <name>       Environment name (default: production)
-  --json                 Output JSON (same as -o json) (default: false)
-  -o, --output <format>  Output format: text or json (choices: "text", "json")
-  -h, --help             Print help
 ```
