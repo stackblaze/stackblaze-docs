@@ -28,7 +28,7 @@ A volume over the limit is refused when you deploy. Volumes you already have are
 
 Click **Add volume**. Each volume has:
 
-- **Name**, for example `data`;
+- **Name**, for example `data`: lowercase letters, numbers and hyphens, starting and ending with a letter or number, at most 63 characters (the dashboard saves `App1` as `app1`; the API and `stackblaze.yaml` refuse `App1`);
 - **Size**, **5 GB** by default;
 - **Mount Path**, the folder inside the service where it appears, `/data` by default.
 
