@@ -10,7 +10,7 @@ A static site has a URL on `stackblaze.app` with HTTPS from its first deploy. To
 1. Open the site's **Settings** → **Custom domains** and click **+ Custom Domain**.
 2. Enter the hostname, such as `www.example.com`.
 3. Create the two DNS records the dialog shows at your DNS provider: a **CNAME** to a hostname under `edge.stackblaze.cloud`, and a **TXT** record that proves the domain is yours.
-4. Apply the change with **Commit changes**.
+4. Apply the change with **Apply changes**.
 5. Wait for the records to be found, or click **Verify now**. The HTTPS certificate is then issued for you. Nothing else is needed.
 
 For a root domain such as `example.com`, which can't have a CNAME record, see [Root domains](/networking/custom-domains#root-domains). To serve both `example.com` and `www.example.com`, add both.

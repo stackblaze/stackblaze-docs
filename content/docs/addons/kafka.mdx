@@ -41,9 +41,9 @@ Click the Kafka card, open **Settings** and go to **Connections**. Turn on the s
 
 <Screenshot id="kafka/6-connect" alt="Connections: nginx, staged, switch on" />
 
-Click **Commit 1 change**. The dialog lists **nginx ⇄ kafka off → on**. Click **Deploy 1 change**.
+Click **Apply 1 change**. The dialog lists **nginx ⇄ kafka off → on**. Click **Apply 1 change**.
 
-<Screenshot id="kafka/6b-commit" alt="1 change to apply: Connections, nginx ⇄ kafka off → on, Deploy 1 change" />
+<Screenshot id="kafka/6b-commit" alt="1 change to apply: Connections, nginx ⇄ kafka off → on, Apply 1 change" />
 
 The service gets three variables, all set to the same broker address on port `9092`:
 
@@ -242,7 +242,7 @@ Each address has a copy button. Below them are **Brokers**, **Topics**, **Mode**
 
 ## Delete Kafka
 
-**Delete add-on** needs every service disconnected first ("Disconnect all apps first."). In **Connections**, turn off each service, then commit and deploy (**kafka-client ⇄ kafka on → off**, **nginx ⇄ kafka on → off**). The `KAFKA_` variables are removed from those services.
+**Delete add-on** needs every service disconnected first ("Disconnect all apps first."). In **Connections**, turn off each service, then apply the change (**kafka-client ⇄ kafka on → off**, **nginx ⇄ kafka on → off**). The `KAFKA_` variables are removed from those services.
 
 <Screenshot id="kafka/12-disconnect" alt="2 changes to apply: kafka-client ⇄ kafka on → off and nginx ⇄ kafka on → off" />
 
@@ -250,4 +250,4 @@ Then click **Delete** under **Delete add-on** ("Deletes kafka and its data."). T
 
 <Screenshot id="kafka/14-delete-confirm" alt="Remove add-on? Its resources and data will be deleted. Cancel, Remove" />
 
-The removal is staged: the card now shows **Removes on commit**. Click **Commit 1 change**. The dialog lists **Add-ons** · **kafka** · **delete** and warns "kafka is deleted permanently, with any data it holds." Type **sudo delete kafka** to confirm, then click **Delete 1 resource**.
+The removal is staged: the card now shows **Removes on apply**. Click **Apply 1 change**. The dialog lists **Add-ons** · **kafka** · **delete** and warns "kafka is deleted permanently, with any data it holds." Type **sudo delete kafka** to confirm, then click **Delete 1 resource**.

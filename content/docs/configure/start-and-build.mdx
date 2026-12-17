@@ -11,7 +11,7 @@ description: Override the command a Docker image service starts with, and go bac
 | --- | --- | --- |
 | **Start command** | "Optional override for the image's default process. Leave empty to use the image default." | `e.g. node server.js` |
 
-It is staged like any setting: **Commit 1 change**, then **Deploy 1 change**.
+It is staged like any setting: **Apply 1 change** in the toolbar, then **Apply 1 change** in the dialog.
 
 ## Set a start command
 
@@ -33,7 +33,7 @@ sh -c "echo started by the start command; exec nginx -g 'daemon off;'"
 
 <Step>
 
-### Commit and deploy
+### Apply the change
 
 The dialog lists **Start command** with the new value. StackBlaze runs the command through a shell: it was saved as `/bin/sh -c` followed by what you typed, and the dialog shows it that way.
 
@@ -70,7 +70,7 @@ When it runs depends on how the service is built. The card says which:
 
 ### When it fails
 
-We set **Pre-deploy** on a Docker image service to `echo "migration failed"; exit 1`. The commit dialog listed **Pre-deploy command** with the new value.
+We set **Pre-deploy** on a Docker image service to `echo "migration failed"; exit 1`. The **Apply changes** dialog listed **Pre-deploy command** with the new value.
 
 <Screenshot id="net/predeploy-commit" alt="1 change to apply: Pre-deploy command echo migration failed; exit 1" />
 

@@ -79,7 +79,7 @@ If the project has no groups, the pane says "No shared groups in this project ye
 
 ### Tick the group
 
-Tick the group. **Linked values** lists each variable the service now gets, with the group it comes from. **Shared** shows how many groups are linked, and **Commit 1 change** appears in the toolbar.
+Tick the group. **Linked values** lists each variable the service now gets, with the group it comes from. **Shared** shows how many groups are linked, and **Apply 1 change** appears in the toolbar.
 
 <Screenshot id="variables/shared-6-linked" alt="docs-shared ticked, with Linked values LOG_LEVEL and FEATURE_BANNER from docs-shared" />
 
@@ -87,11 +87,11 @@ Tick the group. **Linked values** lists each variable the service now gets, with
 
 <Step>
 
-### Commit and deploy
+### Apply the change
 
-Click **Commit 1 change**. The dialog lists the change under **Configuration · nginx** as **envGroups docs-shared**. Click **Deploy 1 change**. The service restarts with the group's variables.
+Click **Apply 1 change**. The dialog lists the change under **Configuration · nginx** as **envGroups docs-shared**. Click **Apply 1 change**. The service restarts with the group's variables.
 
-<Screenshot id="variables/shared-7-commit" alt="1 change to apply: Configuration · nginx, envGroups docs-shared, Deploy 1 change" />
+<Screenshot id="variables/shared-7-commit" alt="1 change to apply: Configuration · nginx, envGroups docs-shared, Apply 1 change" />
 
 </Step>
 
@@ -104,7 +104,7 @@ Click **Commit 1 change**. The dialog lists the change under **Configuration · 
 
 ## Unlink or delete a group
 
-To unlink a group from a service, untick it in **Variables → Shared**, then commit and deploy.
+To unlink a group from a service, untick it in **Variables → Shared**, then apply the change.
 
 Unlink it from every service first: a service that still links a deleted group loses its variables.
 

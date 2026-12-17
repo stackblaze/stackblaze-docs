@@ -59,7 +59,7 @@ Open **Agent** → **General** and change **Instructions**. A dot next to **Gene
 
 We replaced the empty instructions of our **Blank** agent with: *You are Bean, the assistant of Night Owl Coffee. Answer in at most two short sentences. End every answer with: Happy brewing!*
 
-Click **Stage changes**. The toast says **Agent settings staged** and **Commit the changes to release them.** The section shows **staged: instructions**.
+Click **Stage changes**. The toast says **Agent settings staged** and **Apply the changes to release them.** The section shows **staged: instructions**.
 
 <Screenshot id="ai-agent/st-ins-staged" alt="staged: instructions, the new instructions, and the toast Agent settings staged" />
 
@@ -69,9 +69,9 @@ Click **Stage changes**. The toast says **Agent settings staged** and **Commit t
 
 ### Deploy
 
-Close the panel and click **Commit 1 change** on the canvas. The dialog lists the agent with **settings** and **changes instructions; a new release**. Click **Deploy 1 change**.
+Close the panel and click **Apply 1 change** on the canvas. The dialog lists the agent with **settings** and **changes instructions; a new release**. Click **Apply 1 change**.
 
-<Screenshot id="ai-agent/st-ins-commit" alt="1 change to apply: ai-agent-5m73 settings, changes instructions; a new release, and Deploy 1 change" />
+<Screenshot id="ai-agent/st-ins-commit" alt="1 change to apply: ai-agent-5m73 settings, changes instructions; a new release, and Apply 1 change" />
 
 The agent restarts with the change. Ours was back to **Running** after about a minute and a half.
 
@@ -93,7 +93,7 @@ After it, asked **Hi! Who are you?**, it said **I am Bean, the assistant of Nigh
 
 ## Turn its tools off
 
-**Tools** in **General** works the same way: change it, **Stage changes**, commit and deploy. The commit dialog says **changes tools**.
+**Tools** in **General** works the same way: change it, **Stage changes**, then apply. The **Apply changes** dialog says **changes tools**.
 
 We uploaded a small FAQ to **Knowledge**. It says the Night Owl blend is decaf. Then we asked twice: **Read faq.md in your knowledge folder, then tell me: do you sell decaf?**
 
@@ -188,7 +188,7 @@ The chat page lists the agent under its new name, for example **Val renamed · A
 
 ### Stage the delete
 
-Right-click the card and choose **Delete**. The card says **removes on commit**. The agent's own PostgreSQL is staged for deletion with it.
+Right-click the card and choose **Delete**. The card says **Removes on apply**. The agent's own PostgreSQL is staged for deletion with it.
 
 </Step>
 
@@ -196,7 +196,7 @@ Right-click the card and choose **Delete**. The card says **removes on commit**.
 
 ### Commit
 
-Click **Commit 2 changes**. The dialog lists the agent under **Services** and its database under **Add-ons**, and warns: **bean and ai-agent-5m73-db are deleted permanently, with any data they hold.** Type the phrase it asks for, here `sudo delete bean ai-agent-5m73-db`, and click **Delete 2 resources**.
+Click **Apply 2 changes**. The dialog lists the agent under **Services** and its database under **Add-ons**, and warns: **bean and ai-agent-5m73-db are deleted permanently, with any data they hold.** Type the phrase it asks for, here `sudo delete bean ai-agent-5m73-db`, and click **Delete 2 resources**.
 
 <Screenshot id="ai-agent/lc-del1-delete-commit" alt="2 changes to apply: bean (delete) and ai-agent-5m73-db (delete), with the confirmation to type and Delete 2 resources" />
 

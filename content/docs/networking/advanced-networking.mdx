@@ -3,7 +3,7 @@ title: Advanced networking
 description: Answer cross-origin requests with CORS, and allow or block visitor IP ranges before they reach a service.
 ---
 
-**Advanced networking** ("CORS, ingress tuning, and inbound IP rules — only needed for special setups.") is in a web service's **Settings** → **Network**, below [Basic Auth](/networking/basic-auth). Switch on **Enable advanced networking** to see its settings. Like other settings, every change is staged: commit and deploy it.
+**Advanced networking** ("CORS, ingress tuning, and inbound IP rules — only needed for special setups.") is in a web service's **Settings** → **Network**, below [Basic Auth](/networking/basic-auth). Switch on **Enable advanced networking** to see its settings. Like other settings, every change is staged: apply it.
 
 ## CORS
 
@@ -19,7 +19,7 @@ Here only `https://app.example.com` may call the service, with `GET, POST, OPTIO
 
 <Screenshot id="settings/cors" alt="Advanced networking on, CORS on, Allow Origin https://app.example.com, Allow Methods GET, POST, OPTIONS" />
 
-The commit dialog lists **CORS** going from **off** to **on**.
+The **Apply changes** dialog lists **CORS** going from **off** to **on**.
 
 <Screenshot id="settings/cors-commit" alt="2 settings to apply: Basic auth on → off and CORS off → on" />
 
@@ -36,7 +36,7 @@ An address that isn't a valid range is flagged before you commit, for example "N
 
 <Screenshot id="settings/ip-rules-warning" alt="Inbound IP rules with the warning: Not valid IPv4 CIDR notation: 198.51.100" />
 
-To block a single address, add `/32`. The commit dialog lists **Blocked IP ranges** with the new value:
+To block a single address, add `/32`. The **Apply changes** dialog lists **Blocked IP ranges** with the new value:
 
 <Screenshot id="settings/ip-rules-commit" alt="1 setting to apply: Blocked IP ranges 203.0.113.10/32" />
 
@@ -52,7 +52,7 @@ The rules apply to the service's public traffic, on its default URL and on its [
 | WebSocket (`wss://`) | Refused |
 | `http://` | `308` redirect to `https://`, which is then refused |
 
-They don't cover anything else. From the blocked address we kept using the dashboard, the API and the CLI, and committed the change that removed the rule. Calls between your own services over the [private network](/networking/private-networking) don't go through these rules either.
+They don't cover anything else. From the blocked address we kept using the dashboard, the API and the CLI, and applied the change that removed the rule. Calls between your own services over the [private network](/networking/private-networking) don't go through these rules either.
 
 If your team works through a VPN, put the VPN's outgoing address range in **Allowed IP ranges**, not each person's own address.
 
@@ -62,7 +62,7 @@ In some regions, **Advanced networking** also has a **Proxy Buffer Size** field,
 
 ## Turn it off
 
-Switch off **Enable advanced networking**, then commit and deploy. The dialog lists each setting being removed, here **Blocked IP ranges** and **CORS** going **on** → **off**. Our service answered `200` again from the address we had blocked.
+Switch off **Enable advanced networking**, then apply the change. The dialog lists each setting being removed, here **Blocked IP ranges** and **CORS** going **on** → **off**. Our service answered `200` again from the address we had blocked.
 
 <Screenshot id="settings/advanced-off-commit" alt="2 settings to apply: Blocked IP ranges removed and CORS on → off" />
 

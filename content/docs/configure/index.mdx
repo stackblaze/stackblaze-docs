@@ -7,7 +7,7 @@ Open a service (click its name on the canvas card), then **Settings**. The setti
 
 <Screenshot id="settings/0-overview" alt="The Settings tab of a web service, with the rail: Access, Domains, Deploy, Health, Network, Scale, Storage, Scans, Tracing, Logs" />
 
-Every change here is staged, like a variable: nothing reaches the running service until you click **Commit N changes** in the canvas toolbar and then **Deploy N changes**. **Discard all** in the same dialog drops what you staged.
+Every change here is staged, like a variable: nothing reaches the running service until you click **Apply N changes** in the canvas toolbar and then **Apply N changes** in the dialog. **Discard all** in the same dialog drops what you staged.
 
 ## Which sections a service has
 
@@ -44,7 +44,7 @@ A [function](/build-deploy/functions) has a much shorter Settings tab: **Schedul
 ## In this section
 
 <SectionCards>
-  <SectionCard icon="Variable" title="Environment variables" href="/configure/environment-variables" description="Add a variable to a service, commit the change and deploy it." />
+  <SectionCard icon="Variable" title="Environment variables" href="/configure/environment-variables" description="Add a variable to a service and apply the change." />
   <SectionCard icon="Link" title="Shared variables" href="/configure/shared-variables" description="Keep variables that several services need in one group, and link the group to each service." />
   <SectionCard icon="Play" title="Start command" href="/configure/start-and-build" description="Override the command a Docker image service starts with, and go back to the image default." />
   <SectionCard icon="Hammer" title="Source and build" href="/configure/source-and-build" description="For a service built from a git repository, pick its repository and branch, how it's built, and a custom build command." />

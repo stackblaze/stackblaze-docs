@@ -15,7 +15,7 @@ description: Make a service public, internal to the project, or a background wor
 | **Internal** | "HTTP service reachable only inside the project — no public URL or domain." | The service keeps running, but has no public URL. |
 | **Worker** | "Background process — no HTTP port, no domain." | A process with no port at all, for queue consumers and other background work. |
 
-Like every setting, a change of visibility is staged. Click **Commit 1 change** in the canvas toolbar, check the change, and click **Deploy 1 change**. See [Environment variables](/configure/environment-variables) for the commit dialog.
+Like every setting, a change of visibility is staged. Click **Apply 1 change** in the canvas toolbar, check the change, and click **Apply 1 change**. See [Environment variables](/configure/environment-variables) for the **Apply changes** dialog.
 
 ## Make a service internal
 
@@ -33,9 +33,9 @@ Click **Internal**. The text under **Visibility** changes to "HTTP service reach
 
 <Step>
 
-### Commit and deploy
+### Apply the change
 
-Click **Commit 1 change**. The dialog lists one setting: **Public exposure** `on` → `off`. Click **Deploy 1 change**.
+Click **Apply 1 change**. The dialog lists one setting: **Public exposure** `on` → `off`. Click **Apply 1 change**.
 
 <Screenshot id="settings/access-commit" alt="1 change to apply: Public exposure on → off" />
 
@@ -47,7 +47,7 @@ Once it is live, the public URL stops answering: a request to `https://nginx-unp
 
 </Steps>
 
-To make it public again, choose **Public** and deploy. The commit dialog lists **Public exposure** `off` → `on`, and the same URL answers again.
+To make it public again, choose **Public** and apply the change. The **Apply changes** dialog lists **Public exposure** `off` → `on`, and the same URL answers again.
 
 ## Make a service a worker
 
@@ -55,7 +55,7 @@ Choose **Worker**. A worker has no HTTP port, so its Settings no longer have **D
 
 <Screenshot id="settings/access-worker-live" alt="Settings of a worker: Visibility Worker, and no Domains or Health in the rail" />
 
-The commit dialog shows what the switch does to the processes: **Web instances** `1` → `0` and **Worker instances** `0` → `1`. After the deploy, the service runs one worker process and no web process, and its URL answers `404`.
+The **Apply changes** dialog shows what the switch does to the processes: **Web instances** `1` → `0` and **Worker instances** `0` → `1`. After the deploy, the service runs one worker process and no web process, and its URL answers `404`.
 
 Switching a worker back to **Public** lists three settings: **Public exposure** `off` → `on`, **Web instances** `0` → `1` and **Worker instances** `1` → `0`.
 

@@ -272,27 +272,6 @@
     "capturedAt": "2026-12-12T19:37:41.099Z",
     "source": "/pipeline/sleek-glacier-hjd3/apps"
   },
-  "agent-sandboxes/7-warm-pool": {
-    "src": "/screenshots/agent-sandboxes/7-warm-pool.png",
-    "width": 1440,
-    "height": 900,
-    "capturedAt": "2026-12-12T19:37:43.108Z",
-    "source": "/pipeline/sleek-glacier-hjd3/apps"
-  },
-  "agent-sandboxes/8-apply": {
-    "src": "/screenshots/agent-sandboxes/8-apply.png",
-    "width": 592,
-    "height": 483,
-    "capturedAt": "2026-12-12T19:37:44.833Z",
-    "source": "/pipeline/sleek-glacier-hjd3/apps"
-  },
-  "agent-sandboxes/9-pool-ready": {
-    "src": "/screenshots/agent-sandboxes/9-pool-ready.png",
-    "width": 1440,
-    "height": 900,
-    "capturedAt": "2026-12-12T19:37:53.811Z",
-    "source": "/pipeline/sleek-glacier-hjd3/apps"
-  },
   "ai-agent/1-open": {
     "src": "/screenshots/ai-agent/1-open.png",
     "width": 1440,
