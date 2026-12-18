@@ -6,7 +6,7 @@ description: Give Cursor, Claude Code, Codex, VS Code (Copilot), Windsurf or Ope
 The StackBlaze CLI can set up your AI coding tool in one command. It installs:
 
 - **The StackBlaze skill**: instructions that teach the agent how to use the `stackblaze` CLI and MCP tools (deploying apps, linking a project, reading logs, managing add-ons).
-- **The StackBlaze MCP server**: `https://mcp.stackblaze.cloud/mcp`, which the agent calls with your API token.
+- **The StackBlaze MCP server**: `https://mcp.stackblaze.cloud/mcp`, which the agent calls with your API token, or with a token it gets by signing in through your browser.
 
 Any MCP client that speaks streamable HTTP can use the server, not only the tools below. Its tools act as you: they can see and change only what your role allows.
 
@@ -29,6 +29,23 @@ OK Agent setup complete. Restart the editor if MCP was already loaded.
 ```
 
 The MCP entry it writes uses the API token your CLI signed in with. Restart the editor if it was already running.
+
+## Sign in from your browser (no token to paste)
+
+MCP clients that support OAuth sign-in, such as Claude Code, need only the address. Add the server without a token:
+
+```sh
+claude mcp add --transport http stackblaze https://mcp.stackblaze.cloud/mcp
+```
+
+The first time the client connects, it opens your browser at **Authorize app** on the StackBlaze dashboard (sign in first if you aren't). The page shows the app's name, the address it returns to, and the IP address and time the sign-in started from. Choose **Approve** only if you just connected the app; the browser then hands you back to it, and it is connected.
+
+- The app gets the same access as you in the organization the dashboard has open. To connect it to another organization, switch to that organization first.
+- Approving needs two-factor authentication set up on your account.
+- The app's token appears in [API tokens](/security/api-tokens) as **MCP · _app name_ · _date_**. It lasts 30 days and the app renews it on its own; after a year, you approve again.
+- To disconnect the app, delete that token. The app can't renew it after that.
+
+If your client has no OAuth sign-in, set it up with an API token as below.
 
 ## Set up the MCP server for one tool
 
@@ -130,7 +147,7 @@ The token is printed once. A token from the CLI expires after 30 days unless you
 The token can do whatever your account can. Keep it out of your repositories and shared config, give it an expiry, and revoke it in [API tokens](/security/api-tokens) once a tool no longer uses it.
 </Callout>
 
-The MCP server rejects requests without a token: it answers `401`.
+The MCP server rejects requests without a token: it answers `401`, which tells an OAuth-capable client where to sign in.
 
 ## Install only the skill
 
