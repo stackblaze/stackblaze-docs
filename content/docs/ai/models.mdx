@@ -19,7 +19,7 @@ In your project, click **+ Service** and choose **AI model (GPU)** (**Run an ope
 
 <Screenshot id="ai-model/2-form" alt="New AI model: Hugging Face account, model, GPU type, price, Region, GPUs and How it runs" />
 
-The line under the pickers shows what it costs: the hourly range **On demand**, the price while **asleep**, the monthly range **Always on**, and your **GPU credit**. GPU prices follow the market, so the range can change.
+The line under the pickers shows what it costs: the hourly range **On demand**, the price while **asleep**, the monthly range **Always on**, and your **GPU credit** (on a hosting plan, the funds you can spend on extras). GPU prices follow the market, so the range can change.
 
 </Step>
 
@@ -152,17 +152,17 @@ The same goes for a model StackBlaze put to sleep because it couldn't start (see
 
 ## Limits and GPU credit
 
-AI models are not included on Free. Your account sets how many you can have per workspace, how many copies (**GPUs**) each can run, and how big a machine it can rent.
+AI models are not included on Core Free, Core Micro or the older Free plan. Your plan sets how many you can have per workspace (1 on Core Medium 8, up to 20 on Max 32), how many copies (**GPUs**) each can run, and how big a machine it can rent.
 
 A model too big for one GPU runs on a machine with 2, 4 or 8 GPUs. Over your account's limits, the deploy is refused with the reason. `stackblaze models sizes` shows your limits.
 
-GPU time is paid from prepaid [GPU credit](/billing#credit), billed per second:
+GPU time is paid in advance, billed per second. On a hosting plan it comes from your [funds for extras](/billing/plans#extras-and-funds), together with any GPU credit the workspace already had; the messages below still call it GPU credit:
 
 - **Deploying** needs credit for one hour at the model's highest price. Otherwise it's refused: **AI models run on prepaid GPU credit. Add GPU credit in Billing to deploy one.**, or with some credit, **This model can cost up to $… an hour and your GPU credit is $…. Add GPU credit in Billing to deploy it.**
 - **When the credit runs out**, every model of the workspace is paused: no GPU runs, and requests get `503` with **This AI model is paused.** and the reason. The card says **Paused: your GPU credit is used up. Add GPU credit in Billing to start it again.** Once you add credit, each model starts again, or goes back to sleep if it was asleep.
 - **Asleep**, a model is billed for its stored disk only. `stackblaze models sizes` gives the price: on our account, up to $0.02 an hour.
 
-Models are also paused while the workspace has an unpaid invoice, has used up its usage credit, or is on Free, which has no AI models. The card then says why.
+Models are also paused while the workspace has an unpaid invoice, has used up its usage credit (older Free plan), or is on a plan with no AI models. The card then says why.
 
 ## Where it runs
 

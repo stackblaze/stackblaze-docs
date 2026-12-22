@@ -176,8 +176,8 @@ Open the point and click **Delete recovery point**. The deletion is staged: **Ap
 
 ## Account limits
 
-- **Your account level caps how long backups are kept**: on pay as you go, 14 days on levels 1 and 2, and 30 days on levels 3, 4 and 5 (see [Account levels and limits](/billing/account-levels)). A longer retention you choose is saved as your account's maximum.
-- **Free has no database backups.** They are included on pay as you go.
+- **Your plan caps how long backups are kept**: 14 days on every hosting plan. A longer retention you choose is saved as your plan's maximum. Workspaces that kept pay as you go follow their [account level](/billing/account-levels#the-levels); the older Free plan has no database backups.
+- **On a hosting plan, backups are an extra** paid from your [funds](/billing/plans#extras-and-funds). With no funds left, new backups are refused and stored backups are kept (see [When the funds reach $0](/billing/plans#when-the-funds-reach-0)).
 - Backups are never turned on for you. Nothing is backed up until you turn on a [schedule](/data/environment-backups#turn-on-a-schedule) or click **Back up now**.
 
 Restores from the dashboard and the CLI always create a copy. They never write over a running database.
@@ -218,7 +218,7 @@ stackblaze addons backups restore postgresql-u0kr --backup <name> --wait -p shop
 
 Point-in-time recovery restores one PostgreSQL database as it was at a moment you choose, into a **new** database. It is turned on per database, and today only through the API, with [`stackblaze api`](/cli/api) or an [API token](/security/api-tokens). There is no dashboard control. It isn't available in preview environments or for MariaDB and Valkey.
 
-Once it is on, the database's changes are archived continuously, with a full base backup every day at 02:00 UTC. You choose how long the archive is kept: 7, 14 or 28 days, capped by your account level's backup retention.
+Once it is on, the database's changes are archived continuously, with a full base backup every day at 02:00 UTC. You choose how long the archive is kept: 7, 14 or 28 days, capped by your plan's backup retention.
 
 Read the state of a database (a read; it changes nothing). The answer below is trimmed:
 
