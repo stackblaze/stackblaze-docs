@@ -1217,6 +1217,62 @@
     "capturedAt": "2026-11-24T18:33:20.116Z",
     "source": "/billing"
   },
+  "billing/plan-1-current": {
+    "src": "/screenshots/billing/plan-1-current.png",
+    "width": 952,
+    "height": 409,
+    "capturedAt": "2026-12-22T00:23:48.644Z",
+    "source": "/billing"
+  },
+  "billing/plan-2-choose-core": {
+    "src": "/screenshots/billing/plan-2-choose-core.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-22T00:23:51.376Z",
+    "source": "/billing"
+  },
+  "billing/plan-3-choose-max": {
+    "src": "/screenshots/billing/plan-3-choose-max.png",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-22T00:23:52.763Z",
+    "source": "/billing"
+  },
+  "billing/plan-4-24-months": {
+    "src": "/screenshots/billing/plan-4-24-months.png",
+    "width": 1136,
+    "height": 630,
+    "capturedAt": "2026-12-22T00:23:54.129Z",
+    "source": "/billing"
+  },
+  "billing/plan-5-confirm-upgrade": {
+    "src": "/screenshots/billing/plan-5-confirm-upgrade.png",
+    "width": 1184,
+    "height": 764,
+    "capturedAt": "2026-12-22T00:23:57.709Z",
+    "source": "/billing"
+  },
+  "billing/plan-6-confirm-cycle": {
+    "src": "/screenshots/billing/plan-6-confirm-cycle.png",
+    "width": 1184,
+    "height": 764,
+    "capturedAt": "2026-12-22T00:24:01.622Z",
+    "source": "/billing"
+  },
+  "billing/plan-7-add-funds": {
+    "src": "/screenshots/billing/plan-7-add-funds.png",
+    "width": 512,
+    "height": 546,
+    "capturedAt": "2026-12-22T00:24:05.289Z",
+    "source": "/billing"
+  },
+  "billing/plan-8-tax-refused": {
+    "src": "/screenshots/billing/plan-8-tax-refused.png",
+    "width": 608,
+    "height": 111,
+    "capturedAt": "2026-12-22T00:24:25.757Z",
+    "source": "/billing"
+  },
   "billing/usage-1-stats": {
     "src": "/screenshots/billing/usage-1-stats.png",
     "width": 979,
@@ -1264,6 +1320,20 @@
     "width": 448,
     "height": 266,
     "capturedAt": "2026-12-10T03:56:30.172Z",
+    "source": "/usage"
+  },
+  "billing/usage-6-summary-plan": {
+    "src": "/screenshots/billing/usage-6-summary-plan.png",
+    "width": 579,
+    "height": 353,
+    "capturedAt": "2026-12-22T00:24:09.279Z",
+    "source": "/usage"
+  },
+  "billing/usage-7-limits-plan": {
+    "src": "/screenshots/billing/usage-7-limits-plan.png",
+    "width": 944,
+    "height": 625,
+    "capturedAt": "2026-12-22T00:24:12.724Z",
     "source": "/usage"
   },
   "canvas/1-apps": {

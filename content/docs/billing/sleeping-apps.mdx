@@ -1,37 +1,51 @@
 ---
-title: Sleeping apps on Free
-description: Which services sleep on Free, when they sleep, how long the first request takes afterwards, what keeps running, and how to keep an app always on.
+title: Sleeping apps on Core Free
+description: What sleeps on Core Free and the older Free plan (web apps, workers, internal services and databases), when, how long the first request takes afterwards, what keeps running, and how to keep an app always on.
 ---
 
-This page covers sleep on [Free](/billing/plans#free): what sleeps, when, what a visitor sees, and how to avoid it.
+This page covers sleep on [Core Free](/billing/plans#core-free), and on the [older Free plan](/billing/account-levels#the-older-free-plan) that some existing workspaces keep: what sleeps, when, what a visitor sees, and how to avoid it. Paid hosting plans never sleep.
 
 ## What sleeps, and when
 
-A web app on Free sleeps after 10 minutes without a request. It wakes on the next request.
+A project environment on Core Free (or the older Free plan) sleeps as a whole. When none of its web apps has had a request for 15 minutes, everything in it stops:
+
+- its web apps
+- its workers and internal services (services with no public URL)
+- its PostgreSQL, MariaDB and Valkey databases
+
+The next request to the public URL of any of its web apps wakes all of it. While it sleeps, nothing in it runs. Volumes and database data are kept. (On the older Free plan, a sleeping project uses none of the $5 for CPU and memory; its storage still counts.)
+
+Two exceptions:
+
+- A project environment with no web app that has a public URL never sleeps, because there is no request that could wake it.
+- A database isn't stopped during its first 10 minutes, or while it is not healthy.
 
 ## The first request after a sleep
 
-The request that wakes the app takes a few seconds, because the app has to start first. A browser sees a "Waking up" page during that time. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
+The request that wakes the project takes longer than a normal one, because the databases start first and the app starts after them: usually 40 seconds to about a minute, and longer when the app's image first has to be downloaded to the server it starts on. A browser sees a "Waking up" page during that time. A request that isn't from a browser, such as a webhook or an API call, gets a 503 response while the project wakes and is not held or replayed, so the sender has to retry. Once the app is awake, requests are answered as usual until it has gone 10 minutes without one again.
 
 ## Services in the same project wake together
 
-When a project environment has more than one web service that sleeps, they wake and sleep as a group. A request to the public URL of any of them wakes all of them, and none goes back to sleep while another is still getting requests. So when a visitor opens the frontend, the backend wakes with it, and the frontend's calls to the backend's private name (for example `http://backend:8000`) find it running. A call to a private name does not wake a sleeping service by itself.
+The web services of a project environment wake and sleep as a group, and its workers, internal services and databases follow them. A request to the public URL of any web service wakes all of them, and none goes back to sleep while another is still getting requests. So when a visitor opens the frontend, the backend wakes with it, and the frontend's calls to the backend's private name (for example `http://backend:8000`) find it running. A call to a private name does not wake a sleeping service by itself.
 
 Two things to know:
 
 - The "Waking up" page stays until the service you opened is up. It also waits for the others of the group, so the app opens with its backend ready, but only until 90 seconds have passed since the page opened. If one of the others still isn't up by then (for example a service that crashes on start), the page opens the app anyway.
-- A service with no public URL (Internal or a worker) does not sleep, so it is always running and is not part of the group.
+
+## Valkey is empty after a sleep
+
+A Valkey database on the older Free plan keeps its data in memory only. When the project sleeps, Valkey stops, and it is empty when the project wakes: cached values, sessions stored there and queued jobs are gone. PostgreSQL and MariaDB keep their data.
 
 ## What keeps running
 
-Databases stay on. They don't sleep.
+MongoDB, MySQL, Redis, FerretDB, OpenSearch and ClickHouse databases don't sleep. They keep running while the rest of the project sleeps (on the older Free plan, using the $5).
 
 ## How to avoid it
 
-Add a card. That moves the organization to [pay as you go](/billing/plans#pay-as-you-go), where apps are always on. Pay as you go has no free allowance: usage is billed from the first cent (see [How you're charged](/billing/plans#how-youre-charged)).
+Choose a paid [hosting plan](/billing/plans#choose-and-buy-a-plan): every paid plan is always on. Adding a card alone doesn't change the plan, so it doesn't stop the sleep.
 
 Keeping a Free app awake with automated requests, such as a pinger that calls it every few minutes, isn't allowed: the [Terms of Service](https://www.stackblaze.com/terms) say automated requests or other means must not be used to keep a Free service awake.
 
 ## Sleeping is not the same as stopped
 
-Sleep is about requests: an app that sleeps wakes on the next one. When the month's $5 of usage is used, services stop instead, and a request doesn't wake them. They start again the next month or when a card is added (see [When the $5 is used](/billing/plans#when-the-5-is-used)).
+Sleep is about requests: an app that sleeps wakes on the next one. On the older Free plan, when the month's $5 of usage is used, services stop instead, and a request doesn't wake them until the next month (see [The older Free plan](/billing/account-levels#the-older-free-plan)).

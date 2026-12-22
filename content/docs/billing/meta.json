@@ -2,9 +2,9 @@
   "title": "Billing",
   "pages": [
     "plans",
-    "account-levels",
+    "usage",
     "sleeping-apps",
-    "usage"
+    "account-levels"
   ],
   "icon": "CreditCard"
 }

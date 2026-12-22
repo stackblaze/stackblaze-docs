@@ -1,79 +1,151 @@
 ---
 title: Billing
-description: How your organization pays, its credit, its payment method and billing address, and every invoice.
+description: Your workspace's hosting plan, the funds that pay for extras, the payment method, billing details and invoices, and every plan compared.
 ---
 
-The **Billing** page: "Manage your account, payment methods and invoices." It shows how your organization pays, any credit it has, the payment method you pay with, the address printed on your invoices, and every invoice. What your apps used is on [Usage](/billing/usage): **View usage** at the top of the page opens it.
+The **Billing** page shows how your workspace pays: its hosting plan, the funds that pay for extras, the payment method, the details printed on your invoices, and every invoice. What your services used is on [Usage](/billing/usage): **View usage** at the top of the page opens it.
+
+A workspace pays for one **hosting plan**: a pool of CPU, memory and disk that all its services share, plus counts such as apps and databases. New workspaces start on **Core Free**, which costs nothing and needs no card. See [Hosting plans](/billing/plans) for how to choose, buy, change and renew a plan, and [Plans](#plans) below for every plan compared.
 
 ## Open Billing
 
 In the sidebar, under **Administration**, click **Billing**.
 
-## Your account
+## Current plan
 
-The first card, **Your account**, says whether the organization is on **Free** or **Pay as you go**, and what to do next. See [Free, pay as you go and Enterprise](/billing/plans) for what each includes.
+On a hosting plan, the first card is **Current plan**: the plan's name, **Shared CPU** (Core) or **Reserved CPU** (Max), and its pool, for example "4 vCPU · 8 GB memory · 100 GB disk".
 
-**Free** has **Add payment method** (see [Add a payment method](#add-a-payment-method)). Under it:
+<Screenshot id="billing/plan-1-current" alt="Current plan: Core Micro, Shared CPU, 4 vCPU · 8 GB memory · 100 GB disk, Renews on Jan 21, 2027 at $8.00 per month, plus tax, charged to your card on file, with Change plan and Turn renewal off; below it Funds for extras at $0.00 with Add funds" />
 
-- **Included on Free**: "$5 of monthly usage", "Apps sleep after 10 minutes of inactivity" and "Services pause when included usage runs out".
-- **Unlock pay as you go**: "Always-on applications", "Higher resource limits" and "Usage-based billing".
+Under the pool, one line says where the plan's billing stands:
 
-<Screenshot id="billing/1-account-free" alt="Your account on Free with Add payment method, Included on Free and Unlock pay as you go, and GPU credit beside No payment method" />
+| The line | What it means |
+| --- | --- |
+| "Renews on … at … per month (or year, or 24 months), plus tax, charged to your card on file." | The plan renews by itself on that date. See [Renewals](/billing/plans#renewals). |
+| "… billing starts on …" with **Remove** | A change of billing cycle is waiting for the renewal. **Remove** cancels it. See [Change the billing cycle](/billing/plans#change-the-billing-cycle). |
+| "Ends on …. Renewal is off: nothing is charged and the workspace then moves to Free." | You turned renewal off. See [Turn renewal off](/billing/plans#turn-renewal-off). |
+| "The renewal payment did not go through. Your plan keeps running until …" with **Pay invoice** | A renewal payment failed and the plan is in its 72-hour grace. See [A renewal that isn't paid](/billing/plans#a-renewal-that-isnt-paid). |
+| "Account credit: …. It comes off your next charge." | Credit the workspace has, for example from a downgrade. |
 
-**Pay as you go** has **Add funds**, which pays ahead (see [Add funds](/billing/account-levels#add-funds)). Under it:
+**Change plan** opens the plan window (see [Change plan](/billing/plans#change-plan)). **Turn renewal off** (or **Turn renewal back on**) is next to it.
 
-- **How you are charged**: "Your payment method is charged when the balance reaches $25, and at the end of the period." The amount is higher once your limits have risen (see [How charging works](/billing/account-levels#how-charging-works)). "Apps stay on; you pay only for what you use."
-- **Your account**: "Paid to date", what the organization has paid so far, and **See limits**, which opens [Usage → Limits](/billing/usage#limits).
+On Core Free, the card shows Core Free and its pool, with **Change plan**. Nothing renews, because nothing is charged.
 
-<Screenshot id="billing/3-account-payg" alt="Your account on pay as you go with Add funds, How you are charged, and Paid to date with See limits" />
+When a plan has ended because its renewal wasn't paid, a **Plan ended** card comes first, with **Choose a plan** (see [When the plan ends](/billing/plans#when-the-plan-ends)).
 
-## Credit
+## Funds for extras
 
-Beside the payment method are the cards for money the organization already has:
-
-- **GPU credit**: the "Available prepaid GPU balance" for AI model GPU time. "AI models pause when your GPU credit runs out." **Add credit** opens the amounts ($10, $25, $50 or $100, or **Other amount**, from $10 to $2,000) and its recent top-ups; **Buy credit** goes on to checkout, where you pay.
-- **Account credit**, when the organization has some: credit "granted by StackBlaze, used before your payment method is charged", with when it expires, and funds you [added](/billing/account-levels#add-funds), "used before your payment method is charged".
-
-GPU time for [AI models](/ai/models) is paid only from GPU credit, never from your usage.
+On a hosting plan, **Funds for extras** shows the balance that pays for extras: "AI, GPU compute, agent sandboxes, object storage and backups are paid from these funds, not from your plan." **Add funds** adds to it. Extras stop when the funds reach $0, and the plan keeps running. See [Extras and funds](/billing/plans#extras-and-funds).
 
 ## Payment method
 
-**Payment method** shows how you pay and your billing address.
-
-- With none: "No payment method" and "Add a payment method to enable pay-as-you-go billing." Add one with **Add payment method** in [Your account](#your-account).
-- With one: its brand and last four digits, when it expires, and **Default**. The **⋯** menu next to it has **Update payment method** (opens the billing portal) and **Remove payment method** (see [Removing the payment method](/billing/plans#removing-the-payment-method)).
-- **Billing address**: the company, address and tax ID printed on your invoices. **Add billing details** (or **Edit billing details**) opens **Billing details**: "Company, address and tax ID printed on your invoices." The tax ID field is named for the country, for example **GST/HST number** for Canada, and is optional. Only workspace owners and billing admins can see the billing address.
+**Payment method** shows the card the workspace pays with: its brand, its last four digits, when it expires, and **Default**. The **⋯** menu next to it has **Update payment method** and, when the workspace is not on a paid plan, **Remove payment method**. A paid hosting plan renews to this card, so it can't be removed while the plan runs; update it instead.
 
 <Screenshot id="billing/4-payment-methods" alt="Payment method: a Mastercard with its number and expiry hidden, Default, the menu with Update payment method and Remove payment method, and the billing address with Edit billing details" />
 
+A paid hosting plan and Add funds are charged to this card. On a Free workspace, saving a card "does not change your plan or charge anything. It is used when you add funds or choose a plan." You can also add a card in the plan window, at the **Payment method** row of the confirmation.
+
 When a card has expired or expires soon, a warning asks you to update it "so charges don't fail."
 
-### Add a payment method
+## Billing details
 
-On Free, **Add payment method** opens the form: "Adding a payment method moves your workspace to pay as you go: apps stay on and you pay only for usage." It asks for the card and, under **Billing address**, the address. Click **Save card**; **Cancel** closes it.
+**Billing details** is the company, address and tax ID printed on your invoices. **Add** (or **Edit**) opens it: "Company, address and tax ID printed on your invoices." The tax ID field is named for the country, for example **GST/HST number** for Canada, and is optional. Only workspace owners and billing admins can see it.
 
-<Screenshot id="billing/2-add-card" alt="Add payment method: the card number, expiry and security code, and the billing address with name, country and address, then Cancel and Save card" />
-
-The address is your tax location, so it is saved first; then the card is saved. When it is saved, the form says "Card added" and "Your workspace is now on pay as you go. Apps stay on and you pay only for what you use." Click **Done**.
-
-If the card can't move the organization off Free (for example, it is already used by another workspace), the form says "Your workspace stays on Free." and why.
+The address is also where tax is calculated. When tax can't be calculated for it, the page says "We can't calculate tax for this billing address. Adding funds and buying a plan wait until it is corrected, and usage is invoiced once it is. Your services keep running." with **Update billing address**.
 
 ## Invoices
 
-**Invoices**: "View and download your billing history." It lists every invoice for this organization, newest first, 10 to a page (change it with **10 / page**). Each row has the **Date** (click it to sort), the **Invoice** number, the **Amount**, the **Status** (for example **Paid** or **Void**) and a **PDF** link. The footer counts the invoices in the workspace.
+**Invoices**: "View and download your billing history." It lists every invoice for the workspace, newest first, 10 to a page (change it with **10 / page**). Each row has the **Date** (click it to sort), the **Invoice** number, the **Amount**, the **Status** (for example **Paid** or **Void**) and a **PDF** link. The footer counts the invoices in the workspace.
 
 - **All statuses** filters the list by status.
 - **Hide zero-value invoices** leaves out invoices of $0.
 
 <Screenshot id="billing/5-invoices" alt="Invoices: the All statuses filter, Hide zero-value invoices, the Date, Invoice, Amount, Status and PDF columns, and 10 / page" />
 
-With none yet, it says "No invoices yet" and "Your first invoice appears here after your first billing period." Only workspace owners and billing admins can see invoices.
+With none yet, it says "No invoices yet". Only workspace owners and billing admins can see invoices.
 
-## If a payment fails
+A plan purchase, each renewal, each plan change that charges something, and each Add funds has its own invoice. A renewal that wasn't paid stays in the list as **Void**: nothing is owed for it.
 
-An alert at the top of Billing says so: "A payment failed. Your running apps are not affected, but you cannot deploy or create anything until the invoice is paid." **Pay invoice** opens the unpaid invoice. When there is no invoice link, update your payment method and the invoice is charged again.
+## Plans
 
-If the invoice stays unpaid, the apps are paused and the alert says "Payment failed and your apps are paused. Pay the open invoice to resume.", with the date after which the organization will be deleted if no payment is received. You can't delete your account while a balance is unpaid. See [If a charge fails](/billing/account-levels#if-a-charge-fails).
+Every hosting plan, compared. **Core** plans run on shared CPU: your services can use up to the plan's vCPU, on machines shared with other workspaces. **Max** plans have reserved CPU: the plan's vCPU are kept for your services alone. On every plan, everything you run shares the plan's CPU, memory and disk.
+
+### Prices
+
+Prices are in US dollars, before tax. A yearly plan is paid for the year up front and costs 20% less than monthly; a 24-month plan is paid for the 24 months up front and costs 30% less. Core Free is free and is not sold by the year.
+
+| Plan | Monthly | Yearly, per month | Yearly, billed | 24 months, per month | 24 months, billed |
+| --- | --- | --- | --- | --- | --- |
+| Core Free | $0 | – | – | – | – |
+| Core Micro | $8 | $6.40 | $76.80 a year | $5.60 | $134.40 |
+| Core Medium 8 | $28 | $22.40 | $268.80 a year | $19.60 | $470.40 |
+| Core Medium 12 | $42 | $33.60 | $403.20 a year | $29.40 | $705.60 |
+| Core Medium 16 | $56 | $44.80 | $537.60 a year | $39.20 | $940.80 |
+| Max 8 | $80 | $64 | $768 a year | $56 | $1,344 |
+| Max 12 | $120 | $96 | $1,152 a year | $84 | $2,016 |
+| Max 16 | $160 | $128 | $1,536 a year | $112 | $2,688 |
+| Max 24 | $240 | $192 | $2,304 a year | $168 | $4,032 |
+| Max 32 | $320 | $256 | $3,072 a year | $224 | $5,376 |
+
+### Core plans
+
+| | Core Free | Core Micro | Core Medium 8 | Core Medium 12 | Core Medium 16 |
+| --- | --- | --- | --- | --- | --- |
+| CPU (shared) | 2 vCPU | 4 vCPU | 8 vCPU | 12 vCPU | 16 vCPU |
+| Memory | 2 GB | 8 GB | 24 GB | 48 GB | 64 GB |
+| Disk | 10 GB | 100 GB | 300 GB | 400 GB | 500 GB |
+| Projects | 1 | 1 | 3 | 4 | 5 |
+| Apps | 3 | 4 | 8 | 12 | 16 |
+| Databases | 1 | 1 | 3 | 4 | 5 |
+| Workers | Not included | 1 | 2 | 3 | 4 |
+| Cron jobs | Not included | 1 | 8 | 12 | 16 |
+| Functions | 2 | 2 | 12 | 18 | 24 |
+| Volumes | 1 | 2 | 6 | 9 | 12 |
+| Snapshots kept per volume | Not included | 1 | 2 | 3 | 4 |
+| Custom domains | Not included | 1 | 6 | 9 | 12 |
+| AI agents | Not included | 1 | 2 | 3 | 4 |
+| Developer sandboxes | Not included | Not included | 2 | 3 | 4 |
+| Members | 1 | 1 | 3 | 4 | 5 |
+| Build minutes a month | 100 | 100 | 600 | 900 | 1,200 |
+| Concurrent builds | 1 | 1 | 2 | 3 | 4 |
+| Log retention | 1 day | 1 day | 7 days | 14 days | 21 days |
+| Outbound transfer | 50 GB a month | Included | Included | Included | Included |
+| Sleeps when idle | After 15 minutes | No | No | No | No |
+| Card needed | No | Yes | Yes | Yes | Yes |
+
+### Max plans
+
+| | Max 8 | Max 12 | Max 16 | Max 24 | Max 32 |
+| --- | --- | --- | --- | --- | --- |
+| CPU (reserved) | 8 vCPU | 12 vCPU | 16 vCPU | 24 vCPU | 32 vCPU |
+| Memory | 32 GB | 48 GB | 64 GB | 96 GB | 128 GB |
+| Disk | 240 GB | 360 GB | 480 GB | 720 GB | 960 GB |
+| Projects | 6 | 10 | 14 | 22 | 32 |
+| Apps | 16 | 24 | 32 | 48 | 64 |
+| Databases | 6 | 10 | 14 | 22 | 32 |
+| Workers | 8 | 12 | 18 | 28 | 40 |
+| Cron jobs | 20 | 30 | 45 | 70 | 100 |
+| Functions | 30 | 50 | 80 | 120 | 170 |
+| Volumes | 14 | 21 | 30 | 46 | 64 |
+| Custom domains | 16 | 24 | 34 | 52 | 72 |
+| AI agents | 6 | 9 | 13 | 20 | 28 |
+| Developer sandboxes | 5 | 8 | 11 | 17 | 24 |
+| Members | 6 | 10 | 14 | 22 | 32 |
+| Build minutes a month | 1,500 | 2,250 | 3,200 | 5,000 | 7,000 |
+| Concurrent builds | 5 | 8 | 11 | 17 | 24 |
+| Log retention | 30 days | 30 days | 30 days | 30 days | 30 days |
+
+Max plans set no limit on snapshots per volume. Every Max plan includes outbound transfer, is always on and needs a card.
+
+### On every plan
+
+- Apps, databases and the rest are counted across the whole workspace, not per project.
+- A project can have 5 environments, and projects can run in up to 3 regions.
+- A single service can be as large as the whole plan, and its number of instances is limited by the pool, not by a count.
+- A database runs one instance on Core plans. A high-availability (3-node) database needs a Max plan.
+- Extras (AI, GPU compute, agent sandboxes, object storage and backups) are not part of any plan. They are paid from [funds you add](/billing/plans#extras-and-funds).
+
+[Enterprise](/billing/plans#enterprise) is agreed with sales.
 
 ## Support plans
 

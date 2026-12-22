@@ -1,20 +1,51 @@
 ---
-title: Account levels and limits
-description: The limits of each pay-as-you-go account level, how an organization moves up, when the payment method is charged, what happens when a charge fails, and how to raise limits sooner.
+title: Pay as you go and the older Free plan
+description: For workspaces that were on pay as you go or on the older Free plan before hosting plans. What they keep, account levels and limits, how charging works, Add funds, and how to move to a hosting plan.
 ---
 
-This page covers account levels: the limits each level sets on a pay-as-you-go organization, how it moves to the next level, when its payment method is charged and what happens when a charge fails.
+New workspaces start on [Core Free](/billing/plans#core-free) and move up by buying a [hosting plan](/billing/plans). **Pay as you go is closed to new workspaces.** A workspace that was already on pay as you go, or on the older Free plan, keeps that plan and the rules on this page until it chooses a hosting plan.
 
-Account levels limit how much an organization can run until it has a payment history. The dashboard shows your current limits on [Usage → Limits](/billing/usage#limits), not the level number. They apply to [pay as you go](/billing/plans#pay-as-you-go) only. Free has its own fixed limits (see [Free](/billing/plans#free)), and Enterprise has custom limits.
+Adding a card never changes the plan. On the older Free plan, saving a card "does not change your plan or charge anything. It is used when you add funds or choose a plan."
+
+To move to a hosting plan, click **Choose a plan** on the **Free** card of [Billing](/billing), or **See plans** at the top of the page, and follow [Choose and buy a plan](/billing/plans#choose-and-buy-a-plan).
+
+## The older Free plan
+
+A workspace on the older Free plan gets $5 of usage every month, counted at the [usage rates](/billing/usage#usage-by-resource). The $5 starts again every month, and what isn't used doesn't roll over. Billing shows it on the **Free** card under **Included on Free**: "$5 of monthly usage", "Apps sleep after 15 minutes of inactivity" and "Services pause when included usage runs out".
+
+| Limit | Older Free |
+| --- | --- |
+| Projects | 1 |
+| Services | 12. Each service can use up to 2 vCPU and 4 GB RAM |
+| Instances per service | 1 |
+| Volumes | 2, up to 20 GB each |
+| Databases | 2: each a single node with 0.5 GB of memory and 0.5 GB of storage |
+| Members | 1 |
+| Regions | 1 |
+| Builds at the same time | 1 |
+| Build timeout | 10 minutes |
+| Log retention | 1 day |
+
+A project on the older Free plan [sleeps](/billing/sleeping-apps) after 15 minutes without a request. When the $5 is used, its services stop and its [static sites](/build-deploy/static-sites) show a "This site is paused" page until the next month starts. Volumes, database data and the sites' files are kept.
+
+## Pay as you go
+
+A pay-as-you-go workspace has no base fee and no free allowance: its usage is billed from the first cent, at the [usage rates](/billing/usage#usage-by-resource). Apps are always on.
+
+Billing shows the **Pay as you go** card: the **Prepaid balance**, **Add funds**, progress toward the next level ("… of … paid · Pay … more"), and when the card is charged, for example "We charge your card when you owe $25 or the billing period ends." **See limits** opens [Usage → Limits](/billing/usage#limits).
+
+<Screenshot id="billing/usage-4-limits-payg" alt="Workspace limits on pay as you go with Request an increase, Set spend limit and Add funds, Resource allocation, Deployment capabilities, and how limits rise" />
 
 ## The levels
+
+How much a pay-as-you-go workspace can run depends on its account level. It moves up by itself as the total it has paid grows, and never moves down. The total is the sum of its paid invoices and the funds it has added; credit granted by StackBlaze doesn't count.
 
 | | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 |
 | --- | --- | --- | --- | --- | --- |
 | Reached at total paid | Payment method added | $50 | $250 | $1,000 | $4,000 |
 | Payment method charged when the unpaid balance reaches | $25 | $50 | $250 | $1,000 | $4,000 |
 | Projects | 5 | 10 | 25 | 50 | 100 |
-| Services per project | 10 | 20 | 50 | 100 | 200 |
+| Services per project | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited |
 | Databases | 2 | 4 | 10 | 20 | 30 |
 | Largest service | 2 vCPU · 4 GB | 4 vCPU · 8 GB | 4 vCPU · 16 GB | 8 vCPU · 32 GB | 8 vCPU · 32 GB |
 | Instances per service | 2 | 3 | 3 | 5 | 10 |
@@ -24,49 +55,32 @@ Account levels limit how much an organization can run until it has a payment his
 
 On every level, members are unlimited and a project can have 5 environments. [Static sites](/build-deploy/static-sites) don't count toward **Services per project**.
 
-**Largest service** is the most one service can use in total. A service with more than one instance splits it: each instance gets an equal share. A helper container that runs inside an instance, such as the private-network proxy, takes its part from that instance's share, and the app container always keeps at least 60% of it. Each run of a scheduled task gets the size of one instance, and runs of the same task never overlap.
-
-A database's memory is capped at 24 GiB, the most one node holds, so on levels 4 and 5 a database gets 24 GiB, not 32 GB.
+**Largest service** is the most one service can use in total. A service with more than one instance splits it: each instance gets an equal share. A database's memory is capped at 24 GiB, so on levels 4 and 5 a database gets 24 GiB, not 32 GB.
 
 A build over **Builds at the same time** isn't queued: it's refused, and you can start it again once a build finishes (see [Deploy from CI](/cli/ci#build-limits)).
 
-## Moving up
-
-An organization starts on level 1 when a payment method is added. It moves to the next level by itself when the total it has paid reaches that level's amount.
-
-- The total is the sum of its paid invoices and the funds it has added. Credit granted by StackBlaze doesn't count.
-- An organization never moves down a level.
-
 ## How charging works
 
-Usage adds up during the billing month, at the [usage rates](/billing/usage#usage-by-resource). The billing month starts on the day the payment method was added.
+Usage adds up during the billing month, which starts on the day the payment method was added. The card is charged:
 
-Your payment method is charged at two moments:
+- **when the unpaid balance reaches your level's amount**, for the whole balance at that moment ($25 on level 1);
+- **at the end of the billing month**, for whatever hasn't been charged yet.
 
-- **When the unpaid balance reaches your level's amount.** The whole balance at that moment is charged. On level 1 that is every time the balance reaches $25.
-- **At the end of the billing month**, for whatever hasn't been charged yet.
+So a level 1 workspace that uses $40 in a billing month is charged $25 during the month and $15 at the end of it. Funds you added are used first.
 
-So a level 1 organization that uses $40 in a billing month is charged $25 during the month, and $15 at the end of it.
-
-To cap what a month can cost, set a monthly spending limit on [Usage → Limits](/billing/usage#spend-limit): when it is reached, your services stop until the next billing period or until you raise the limit.
+To cap what a month can cost, set a [spend limit](/billing/usage#spend-limit).
 
 ## If a charge fails
 
-1. New deploys and new resources are refused until the invoice is paid. Apps that are running keep running.
-2. The payment is tried again. If the invoice is still unpaid after the retries, the organization's apps are paused until it is paid.
+1. New deploys and new resources are refused until the invoice is paid. Apps that are running keep running. Billing has **Pay invoice**.
+2. The payment is tried again. If the invoice is still unpaid after the retries, the apps are paused, and Billing says "Payment failed and your apps are paused. Pay the open invoice to resume.", with the date after which the organization will be deleted if no payment is received. You can't delete your account while a balance is unpaid.
 
-Your invoices and their status are listed on [Billing](/billing#invoices).
+## Add funds
 
-## Raising limits sooner
+On the **Pay as you go** card (or on [Usage → Limits](/billing/usage#limits)), click **Add funds**: "Prepay for infrastructure, AI Assistant and GPU compute." The amounts offered are what the next levels need, and **What … unlocks** lists the limits that amount raises; **Custom** takes your own amount. **Pay …** charges your card at once, and the limits rise straight away.
 
-There are two ways to get higher limits before your payments add up to the next level.
+The rules under the amount: "Charged now. Non-refundable. Funds expire after 18 months. Infrastructure uses funds first, then your card. AI Assistant and GPU compute require prepaid funds. Storage may be invoiced separately."
 
-### Add funds
+## Request a limit increase
 
-On [Usage → Limits](/billing/usage#limits) (or **Your account** on [Billing](/billing#your-account)), click **Add funds**: "Pay ahead with your payment method. Your usage draws the credit down first." The amounts offered are what the next levels need, for example "$720 raises your limits to 50 projects, 100 services per project, 20 databases, services up to 8 vCPU · 32 GB", or type your own. **Pay** charges your payment method at once, and the limits rise straight away.
-
-Added funds become credit your usage draws down first. They are non-refundable and valid for 18 months.
-
-### Request a limit increase
-
-On [Usage → Limits](/billing/usage#limits), click **Request an increase**. Choose the **Limit**, type the **New limit** and the **Reason**, and click **Send request**. The StackBlaze team reviews each request and answers by email; your requests and their status are listed in the same window. An approved request raises that one limit, up to level 5's.
+On [Usage → Limits](/billing/usage#limits), click **Request an increase**. Choose the **Limit**, type the **New limit** and the **Reason**, and click **Send request**. The StackBlaze team answers by email; your requests and their status are listed in the same window. An approved request raises that one limit, up to level 5's.
