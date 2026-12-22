@@ -3737,6 +3737,83 @@
     "capturedAt": "2026-11-23T14:40:48.066Z",
     "source": "https://nginx-w29b.cloud-dev-central-1.stackblaze.app"
   },
+  "registry-creds/1-empty": {
+    "src": "/screenshots/registry-creds/1-empty.png",
+    "width": 976,
+    "height": 302,
+    "capturedAt": "2026-12-22T21:08:39.577Z",
+    "source": "/settings/registry"
+  },
+  "registry-creds/10-configure": {
+    "src": "/screenshots/registry-creds/10-configure.png",
+    "width": 1024,
+    "height": 792,
+    "capturedAt": "2026-12-22T21:09:16.179Z",
+    "source": "/pipeline/sturdy-canyon-g5sq/apps"
+  },
+  "registry-creds/11-delete-confirm": {
+    "src": "/screenshots/registry-creds/11-delete-confirm.png",
+    "width": 448,
+    "height": 180,
+    "capturedAt": "2026-12-22T21:09:35.116Z",
+    "source": "/settings/registry"
+  },
+  "registry-creds/2-form-errors": {
+    "src": "/screenshots/registry-creds/2-form-errors.png",
+    "width": 976,
+    "height": 696,
+    "capturedAt": "2026-12-22T21:08:40.929Z",
+    "source": "/settings/registry"
+  },
+  "registry-creds/3-form-ghcr": {
+    "src": "/screenshots/registry-creds/3-form-ghcr.png",
+    "width": 976,
+    "height": 632,
+    "capturedAt": "2026-12-22T21:08:41.558Z",
+    "source": "/settings/registry"
+  },
+  "registry-creds/4-registry-menu": {
+    "src": "/screenshots/registry-creds/4-registry-menu.png",
+    "width": 920,
+    "height": 305,
+    "capturedAt": "2026-12-22T21:08:42.996Z",
+    "source": "/settings/registry"
+  },
+  "registry-creds/5-list": {
+    "src": "/screenshots/registry-creds/5-list.png",
+    "width": 976,
+    "height": 404,
+    "capturedAt": "2026-12-22T21:08:46.140Z",
+    "source": "/settings/registry"
+  },
+  "registry-creds/6-private-tab": {
+    "src": "/screenshots/registry-creds/6-private-tab.png",
+    "width": 1024,
+    "height": 792,
+    "capturedAt": "2026-12-22T21:09:07.436Z",
+    "source": "/pipeline/sturdy-canyon-g5sq/apps"
+  },
+  "registry-creds/7-refused": {
+    "src": "/screenshots/registry-creds/7-refused.png",
+    "width": 1024,
+    "height": 792,
+    "capturedAt": "2026-12-22T21:09:09.031Z",
+    "source": "/pipeline/sturdy-canyon-g5sq/apps"
+  },
+  "registry-creds/8-not-found": {
+    "src": "/screenshots/registry-creds/8-not-found.png",
+    "width": 1024,
+    "height": 792,
+    "capturedAt": "2026-12-22T21:09:10.946Z",
+    "source": "/pipeline/sturdy-canyon-g5sq/apps"
+  },
+  "registry-creds/9-add-in-place": {
+    "src": "/screenshots/registry-creds/9-add-in-place.png",
+    "width": 1024,
+    "height": 792,
+    "capturedAt": "2026-12-22T21:09:11.732Z",
+    "source": "/pipeline/sturdy-canyon-g5sq/apps"
+  },
   "registry/1-empty": {
     "src": "/screenshots/registry/1-empty.png",
     "width": 1002,
