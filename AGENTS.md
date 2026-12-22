@@ -24,6 +24,17 @@ www.stackblaze.com/docs. The app runs under `basePath: '/docs'`; the website on 
 CAPTURE_MASK=<account email> node scripts/capture/flows/quickstart.mjs
 ```
 
+Or sign in with a QA fixture instead of a running Chrome: the flow launches its own Chromium
+(site isolation off) and masks the fixture's email. Use the QA fixtures only, never a personal login.
+
+```sh
+CAPTURE_FIXTURE=~/.stackblaze-qa/dev-qa-payg.json \
+CAPTURE_CHROMIUM="<path to Chrome for Testing>" node scripts/capture/flows/quickstart.mjs
+```
+
+`billing-plans.mjs` uses three accounts: `CAPTURE_PLAN_FIXTURE` (dev-qa-corefree:
+witty-river-rslp), `CAPTURE_SAVED_FIXTURE` (dev-qa-payg) and `CAPTURE_NEW_FIXTURE` (dev-qa-developer).
+
 Flows with Stripe fields (`billing-index.mjs`) need that Chrome started with
 `--disable-site-isolation-trials --disable-features=IsolateOrigins,site-per-process`, or the
 card and address iframes come out half painted.

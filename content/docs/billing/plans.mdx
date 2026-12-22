@@ -41,7 +41,7 @@ Only workspace owners and billing admins can buy or change the plan.
 
 On [Billing](/billing), click **Change plan** on the **Current plan** card. A workspace that has never had a hosting plan has **See plans** at the top of Billing, or **Choose a plan**. **Raise limits** on [Usage → Limits](/billing/usage#limits) opens the same window, and so does an action your plan's limits refuse. A plan link from the [pricing page](https://www.stackblaze.com/pricing) opens it on that plan and billing cycle.
 
-The window covers the page. At the top it shows the workspace and its plan today. Its steps are **Plan**, then **Payment** for a first purchase (**Confirm** for a change). The bar at the bottom always shows the plan and cycle you picked, the amount, and the buttons.
+The window covers the page. At the top it shows the workspace and its plan today. Its steps are **Plan**, then **Payment** for a first purchase (**Confirm** for a change). The bar at the bottom always shows the plan and cycle you picked and the buttons. While you choose, it also shows the amount; from **Review and pay** on, the total is shown once, in the order summary.
 
 </Step>
 
@@ -49,7 +49,7 @@ The window covers the page. At the top it shows the workspace and its plan today
 
 ### Choose Core or Max, and the billing cycle
 
-At the top, choose **Core** (**Shared CPU**) or **Max** (**Reserved CPU**). On the right, choose the billing cycle: **Monthly**, **Yearly** (−20%) or **24 months** (−30%). A first purchase starts on **24 months**; when you change a plan you already pay for, the window starts on the cycle you're on and says when your plan renews.
+At the top, choose **Core** (**Shared CPU**) or **Max** (**Reserved CPU**). On the right, choose the billing cycle: **Monthly**, **Yearly** (−20%) or **24 months** (−30%). A first purchase starts on **24 months**; when you change a plan you already pay for, the window starts on your plan and the cycle you're on, and says when your plan renews.
 
 Three cards follow. Core shows **Free**, **Micro** and **Medium**; Max shows **Max 8**, **Max 12** and a third card for the larger sizes. Each card shows:
 
@@ -113,9 +113,9 @@ If the workspace already has a card but no usable billing address, only the addr
 - On the left, your **Payment method** with **Change**, and your **Billing address** with **Edit**. Each opens the card or address form in the window, and **Save and review** brings you back here with a new total. **Cancel** returns without changing anything.
 - On the right, the order summary: the plan and cycle with its CPU, memory and disk, **Plan starts** (Today), **Next renewal**, **Renewal price**, the saving on a yearly or 24-month plan, the **First** month, year or 24 months, **Tax**, any **Account credit applied**, and **Total due today**. Under it: "… starts today. It renews on … at … plus tax, until you cancel." **Change plan** goes back to the cards.
 
-<Screenshot id="billing/plan-10-review-and-pay" alt="Review and pay: Payment method Visa with Change, Billing address with Edit; Core Micro 24 months with Plan starts Today, Next renewal Dec 22, 2028, Renewal price $134.40 per 24 months, 24-month savings $57.60 (30%), First 24 months $134.40, Tax $6.72 and Total due today $141.12, and the renewal sentence; Back and Pay $141.12" />
+<Screenshot id="billing/plan-10-review-and-pay" alt="Review and pay: Payment method Visa with Change, Billing address with Edit; Core Micro 24 months with Plan starts Today, Next renewal Dec 22, 2028, Renewal price $134.40 per 24 months, 24-month savings $57.60 (30%), First 24 months $134.40, Tax $6.72 and Total due today $141.12, and the renewal sentence; the bottom bar shows Core Micro · 24 months, Back and Pay now" />
 
-Click **Pay …** (for example **Pay $141.12**). **Back** returns to the plans. Nothing is charged until you click **Pay**.
+The total appears once, as **Total due today** in the order summary; the bottom bar shows only the plan and cycle, for example "Core Micro · 24 months". Click **Pay now**. **Back** returns to the plans. Nothing is charged until you click **Pay now**.
 
 </Step>
 
@@ -127,7 +127,7 @@ The window shows **Processing payment**: "Please keep this window open. You don'
 
 If your bank asks you to confirm the payment (3-D Secure), the bank's own window opens over it: "Confirm the payment with your bank in the window that opened." Complete it there.
 
-When the payment is through, the window shows **Payment successful**, "You're on …" and "Your plan is active. It renews on … at … plus tax, until you cancel." The bottom bar says how much was paid. Click **Done**.
+When the payment is through, the window shows **Payment successful**, "You're on …" and "Your plan is active. It renews on … at … plus tax, until you cancel." The bottom bar shows the plan and cycle. Click **Done**.
 
 </Step>
 
@@ -144,11 +144,11 @@ If the bank's confirmation fails or is cancelled, the window shows the same scre
 
 ## Change plan
 
-Click **Change plan** on [Billing](/billing#current-plan). The same window opens, titled **Change plan**, with your plan marked **Current plan** and a line saying how you're billed and when the plan renews. Pick another plan (and, if you like, another billing cycle) and click **Continue**. While you pick, the bottom bar says "Starts today · the amount is shown before you confirm".
+Click **Change plan** on [Billing](/billing#current-plan). The same window opens, titled **Change plan**, with your plan marked **Current plan** and a line saying how you're billed and when the plan renews. It opens on your current plan and billing cycle, so **Continue** is disabled and the bottom bar says "This is your plan and billing cycle. Pick another plan or cycle." Pick another plan (and, if you like, another billing cycle) and click **Continue**. While you pick, the bottom bar says "Starts today · the amount is shown before you confirm".
 
 The second step, **Confirm**, shows your **Payment method** and **Billing address** on the left and, on the right, what changes: **Current plan**, **New plan**, **Plan changes**, **Next renewal**, **Renewal price**, any **Credit for unused time** or **Credit added to your account**, **Tax** and **Total due today**, then a sentence saying exactly what happens. The button names the change, and nothing happens until you click it.
 
-<Screenshot id="billing/plan-5-confirm-upgrade" alt="Confirm upgrade: Payment method and Billing address on the left with the note that running services and databases restart once; on the right Core Medium 8 Monthly with Current plan Core Micro · Monthly, New plan Core Medium 8 · Monthly, Plan changes Today, Next renewal Jan 22, 2027, Renewal price $28.00 per month, New monthly term $28.00, Credit for unused time −$7.70, Tax $1.01, Total due today $21.31, and the sentence about the unused time; Back and Confirm upgrade" />
+<Screenshot id="billing/plan-5-confirm-upgrade" alt="Confirm upgrade: Payment method and Billing address on the left with the note that running services and databases restart once; on the right Core Medium 8 Monthly with Current plan Core Micro · Monthly, New plan Core Medium 8 · Monthly, Plan changes Today, Next renewal Jan 22, 2027, Renewal price $28.00 per month, New monthly term $28.00, Credit for unused time −$7.67, Tax $1.02, Total due today $21.35, and the sentence about the unused time; the bottom bar shows Core Medium 8 · Monthly, Back and Confirm upgrade" />
 
 - **An upgrade** (a more expensive plan) starts today. On the same cycle, you pay for a new term from today, less a **Credit for unused time** on your current plan: "We'll apply … for the unused time on your … plan toward your first month." The button is **Confirm upgrade**.
 - **A downgrade** (a cheaper plan) starts today too. Nothing is charged: what you paid for the rest of the term becomes **Credit added to your account**, used for your next charges and never refunded to your card. The button is **Confirm downgrade**.
@@ -171,7 +171,7 @@ If the change can't be made right now (for example a billing cycle change is alr
 
 ### Change the billing cycle
 
-To change only the billing cycle, pick your current plan and the other cycle. While you pick, the bottom bar says "From … · nothing to pay today"; your own plan on its own cycle can't be continued ("This is your plan and billing cycle. Pick another plan or cycle."). The second step is **Switch to yearly billing** (or monthly, or 24-month): "You'll stay on …. Your current monthly term runs until …, when yearly billing begins." **Total due today** is $0.00, and the button is **Switch to yearly** (or monthly, or 24-month billing).
+To change only the billing cycle, keep your current plan (the window opens on it) and pick the other cycle. While you pick, the bottom bar says "From … · nothing to pay today"; your own plan on its own cycle can't be continued ("This is your plan and billing cycle. Pick another plan or cycle."). The second step is **Switch to yearly billing** (or monthly, or 24-month): "You'll stay on …. Your current monthly term runs until …, when yearly billing begins." **Total due today** is $0.00, and the button is **Switch to yearly** (or monthly, or 24-month billing).
 
 <Screenshot id="billing/plan-6-confirm-cycle" alt="Switch to yearly billing: Payment method and Billing address on the left; on the right Core Micro Yearly with Current plan Core Micro · Monthly, New billing cycle Yearly, Plan changes No change, Yearly billing starts Jan 21, 2027, Next renewal Jan 21, 2027, Renewal price $76.80 per year, Yearly savings $19.20 (20%), Total due today $0.00; Nothing to pay today, Back and Switch to yearly" />
 
