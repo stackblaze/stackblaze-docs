@@ -1219,72 +1219,72 @@
   },
   "billing/plan-1-current": {
     "src": "/screenshots/billing/plan-1-current.png",
-    "width": 952,
+    "width": 960,
     "height": 409,
-    "capturedAt": "2026-12-22T07:26:46.631Z",
+    "capturedAt": "2026-12-22T09:59:11.389Z",
     "source": "/billing"
   },
   "billing/plan-10-review-and-pay": {
     "src": "/screenshots/billing/plan-10-review-and-pay.png",
     "width": 1184,
-    "height": 716,
-    "capturedAt": "2026-12-22T07:27:24.302Z",
+    "height": 807,
+    "capturedAt": "2026-12-22T10:00:18.292Z",
     "source": "/billing"
   },
   "billing/plan-2-choose-core": {
     "src": "/screenshots/billing/plan-2-choose-core.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-12-22T07:27:17.307Z",
+    "capturedAt": "2026-12-22T10:00:10.787Z",
     "source": "/billing"
   },
   "billing/plan-3-choose-max": {
     "src": "/screenshots/billing/plan-3-choose-max.png",
     "width": 1440,
     "height": 900,
-    "capturedAt": "2026-12-22T07:27:18.700Z",
+    "capturedAt": "2026-12-22T10:00:12.149Z",
     "source": "/billing"
   },
   "billing/plan-4-compare": {
     "src": "/screenshots/billing/plan-4-compare.png",
     "width": 672,
     "height": 764,
-    "capturedAt": "2026-12-22T07:27:20.719Z",
+    "capturedAt": "2026-12-22T10:00:14.172Z",
     "source": "/billing"
   },
   "billing/plan-5-confirm-upgrade": {
     "src": "/screenshots/billing/plan-5-confirm-upgrade.png",
     "width": 1184,
-    "height": 743,
-    "capturedAt": "2026-12-22T07:26:51.889Z",
+    "height": 807,
+    "capturedAt": "2026-12-22T09:59:16.801Z",
     "source": "/billing"
   },
   "billing/plan-6-confirm-cycle": {
     "src": "/screenshots/billing/plan-6-confirm-cycle.png",
     "width": 1184,
-    "height": 724,
-    "capturedAt": "2026-12-22T07:26:55.251Z",
+    "height": 807,
+    "capturedAt": "2026-12-22T09:59:20.828Z",
     "source": "/billing"
   },
   "billing/plan-7-add-funds": {
     "src": "/screenshots/billing/plan-7-add-funds.png",
     "width": 512,
     "height": 546,
-    "capturedAt": "2026-12-22T07:26:58.793Z",
+    "capturedAt": "2026-12-22T09:59:24.601Z",
     "source": "/billing"
   },
   "billing/plan-8-billing-address": {
     "src": "/screenshots/billing/plan-8-billing-address.png",
     "width": 1184,
-    "height": 794,
-    "capturedAt": "2026-12-22T07:27:41.094Z",
+    "height": 807,
+    "capturedAt": "2026-12-22T10:01:13.731Z",
     "source": "/billing"
   },
   "billing/plan-9-card-details": {
     "src": "/screenshots/billing/plan-9-card-details.png",
     "width": 1184,
-    "height": 687,
-    "capturedAt": "2026-12-22T07:27:43.215Z",
+    "height": 807,
+    "capturedAt": "2026-12-22T10:01:15.894Z",
     "source": "/billing"
   },
   "billing/usage-1-stats": {
@@ -1340,15 +1340,22 @@
     "src": "/screenshots/billing/usage-6-summary-plan.png",
     "width": 579,
     "height": 353,
-    "capturedAt": "2026-12-22T07:27:02.840Z",
+    "capturedAt": "2026-12-22T09:59:28.722Z",
     "source": "/usage"
   },
   "billing/usage-7-limits-plan": {
     "src": "/screenshots/billing/usage-7-limits-plan.png",
     "width": 944,
     "height": 625,
-    "capturedAt": "2026-12-22T07:27:06.310Z",
+    "capturedAt": "2026-12-22T09:59:32.165Z",
     "source": "/usage"
+  },
+  "billing/usage-8-resources-menu": {
+    "src": "/screenshots/billing/usage-8-resources-menu.png",
+    "width": 312,
+    "height": 397,
+    "capturedAt": "2026-12-22T09:59:35.822Z",
+    "source": "/billing"
   },
   "canvas/1-apps": {
     "src": "/screenshots/canvas/1-apps.png",

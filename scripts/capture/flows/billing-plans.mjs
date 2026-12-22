@@ -5,9 +5,13 @@
 // an upgrade and of a billing cycle switch, Add funds, and Usage (Summary and
 // Limits) on a hosting plan.
 //
-// Account: the dev QA user, with three workspaces:
+// Account: the dev QA user, with three workspaces. Each may be on its own QA
+// account: CAPTURE_PLAN_FIXTURE, CAPTURE_SAVED_FIXTURE and CAPTURE_NEW_FIXTURE
+// (a ~/.stackblaze-qa/ fixture path, see lib.mjs) sign in to each part's
+// account; unset, the part uses CAPTURE_FIXTURE or the CDP Chrome.
 // - CAPTURE_PLAN_WORKSPACE: on Core Micro billed monthly by Stripe (the
-//   Billing card, the change previews, Add funds, Usage).
+//   Billing card, the change previews, Add funds, Usage, the header's
+//   Resources menu).
 // - CAPTURE_SAVED_WORKSPACE: no hosting plan, a card and a billing address
 //   saved (Choose a plan, Max, Compare, and the shortcut straight to Review
 //   and pay).
@@ -35,13 +39,19 @@ const PLAN_WS = process.env.CAPTURE_PLAN_WORKSPACE ?? 'witty-river-rslp';
 const SAVED_WS = process.env.CAPTURE_SAVED_WORKSPACE ?? 'QA Pay as you go';
 const NEW_WS = process.env.CAPTURE_NEW_WORKSPACE ?? 'QA Developer';
 
-const c = await open();
-const { page } = c;
 const writes = [];
-page.on('request', (r) => {
-  const u = r.url();
-  if (r.method() !== 'GET' && u.includes('/api/') && !u.includes('/api/chat/warmup')) writes.push(`${r.method()} ${new URL(u).pathname}`);
-});
+let c;
+let page;
+/** A session on this part's account (signing in happens before the write guard listens). */
+async function session(fixture) {
+  if (c) await c.done();
+  c = await open(fixture ? { fixture } : undefined);
+  page = c.page;
+  page.on('request', (r) => {
+    const u = r.url();
+    if (r.method() !== 'GET' && u.includes('/api/') && !u.includes('/api/chat/warmup')) writes.push(`${r.method()} ${new URL(u).pathname}`);
+  });
+}
 
 /** Production shows no port speed or workspace bandwidth: remove those lines. */
 async function hideSpeeds() {
@@ -115,6 +125,7 @@ async function preview() {
 const footer = async () => (await page.getByTestId('plan-footer').innerText()).replace(/\s*\n\s*/g, ' | ');
 
 console.log(`1. Billing on a hosting plan (${PLAN_WS}): Current plan and Funds for extras`);
+await session(process.env.CAPTURE_PLAN_FIXTURE);
 await switchTo(PLAN_WS);
 await openBilling();
 await page.getByTestId('hosting-plan-card').waitFor({ timeout: 30000 });
@@ -122,10 +133,13 @@ await page.getByTestId('hosting-plan-term').waitFor({ timeout: 30000 });
 await page.getByTestId('extras-funds-card').waitFor();
 await shot('billing/plan-1-current', { around: [page.getByTestId('hosting-plan-card'), page.getByTestId('extras-funds-card')], pad: 16 });
 
-console.log('2. Change plan: upgrade to Core Medium 8, monthly: the confirmation (not confirmed)');
+console.log('2. Change plan opens on the current plan; upgrade to Core Medium 8, monthly: the confirmation (not confirmed)');
 await page.getByTestId('change-plan').click();
 await waitForCards();
 await expectTitle('Change plan');
+if (!(await page.getByTestId('plan-continue').isDisabled())) throw new Error('Change plan should open on the current plan, Continue disabled');
+console.log('    footer:', await footer());
+if (!/This is your plan and billing cycle\. Pick another plan or cycle\./.test(await footer())) throw new Error('no current-plan footer');
 await page.getByTestId('plan-family-core').click();
 await page.getByTestId('plan-term-1').click();
 await page.getByTestId('plan-size-core-medium-8').click();
@@ -176,9 +190,30 @@ await page.waitForTimeout(600);
 await shot('billing/usage-7-limits-plan', { around: [limits], pad: 8 });
 await page.setViewportSize({ width: 1440, height: 900 });
 
+console.log('6b. The header on a hosting plan: Resources (opened, read, closed)');
+await c.goto('/billing');
+await page.getByTestId('header-resources').click();
+const menu = page.getByTestId('header-resources-menu');
+await menu.waitFor({ timeout: 15000 });
+await page.waitForFunction(() => !document.querySelector('[data-testid=header-resources-menu] .animate-pulse'), null, { timeout: 30000 });
+await page.waitForTimeout(800);
+console.log('    ', (await menu.innerText()).replace(/\s*\n\s*/g, ' | '));
+await shot('billing/usage-8-resources-menu', { around: [page.getByTestId('header-resources'), menu], pad: 12 });
+await page.getByTestId('header-resources-limits').click();
+await page.waitForURL((u) => u.pathname === '/usage', { timeout: 15000 });
+await page.getByTestId('account-limits-card').waitFor({ timeout: 30000 });
+await page.getByTestId('header-resources').click();
+await page.getByTestId('header-resources-upgrade').click();
+await waitForCards();
+await expectTitle('Change plan');
+await page.getByTestId('plan-back').click();
+await page.getByTestId('hosting-plan-window').waitFor({ state: 'detached', timeout: 15000 }).catch(() => {});
+await page.waitForTimeout(600);
+
 c.checkpoint();
 
 console.log(`7. A first purchase (${SAVED_WS}: no hosting plan, card and address saved): See plans`);
+if (process.env.CAPTURE_SAVED_FIXTURE) await session(process.env.CAPTURE_SAVED_FIXTURE);
 await switchTo(SAVED_WS);
 await openBilling();
 await page.getByTestId('billing-see-plans').click();
@@ -210,7 +245,9 @@ await page.getByTestId('plan-card-core-micro').click();
 await page.waitForTimeout(400);
 await preview();
 await expectTitle('Review and pay');
-if (!/^Pay \$/.test((await page.getByTestId('plan-pay').innerText()).trim())) throw new Error('no Pay button');
+if ((await page.getByTestId('plan-pay').innerText()).trim() !== 'Pay now') throw new Error('no Pay now button');
+// The total shows once, in the summary: the bottom bar is the plan and cycle only.
+if (/\$/.test(await footer())) throw new Error(`the footer shows an amount: ${await footer()}`);
 await page.getByTestId('plan-payment-card-action').waitFor();
 await page.getByTestId('plan-address').waitFor();
 await shot('billing/plan-10-review-and-pay', { around: stepTwo(), pad: 16 });
@@ -222,6 +259,7 @@ await page.waitForTimeout(800);
 c.checkpoint();
 
 console.log(`11. A first purchase (${NEW_WS}: nothing saved): the Billing address step (filled, not saved)`);
+if (process.env.CAPTURE_NEW_FIXTURE) await session(process.env.CAPTURE_NEW_FIXTURE);
 await switchTo(NEW_WS);
 await c.goto('/billing#choose-plan');
 await waitForCards();

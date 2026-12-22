@@ -1,8 +1,10 @@
 // Screenshot capture: drives the REAL dashboard in the local, signed-in
-// Chrome (CDP on 127.0.0.1:9222) and screenshots it in light mode.
+// Chrome (CDP on 127.0.0.1:9222), or in its own Chromium signed in with a QA
+// fixture (CAPTURE_FIXTURE), and screenshots it in light mode.
 // A flow performs the guide's steps; if a step can't be done, the flow throws
 // and nothing is written. Only this script writes lib/screenshots.json.
 import { chromium } from 'playwright-core';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -20,7 +22,69 @@ const MASK = (process.env.CAPTURE_MASK ?? '').split(',').filter(Boolean);
 // documentation address: CAPTURE_REPLACE="38.1.2.3=>203.0.113.10".
 const REPLACE = (process.env.CAPTURE_REPLACE ?? '').split(';').filter(Boolean).map((p) => p.split('=>'));
 
-export async function open() {
+// A QA fixture to sign in with instead of the CDP Chrome: a JSON file with
+// email, password and totpSecret (e.g. ~/.stackblaze-qa/dev-qa-payg.json).
+// The flow then runs in its own Chromium (CAPTURE_CHROMIUM, else Playwright's).
+const FIXTURE = process.env.CAPTURE_FIXTURE;
+
+/** RFC 6238 code (SHA-1, 6 digits, 30 s) from a base32 secret. */
+function totp(secret, at = Date.now()) {
+  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let bits = '';
+  for (const ch of secret.replace(/[\s=]/g, '').toUpperCase()) bits += abc.indexOf(ch).toString(2).padStart(5, '0');
+  const key = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
+  const msg = Buffer.alloc(8);
+  msg.writeBigUInt64BE(BigInt(Math.floor(at / 30000)));
+  const h = crypto.createHmac('sha1', key).update(msg).digest();
+  const o = h[h.length - 1] & 15;
+  return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0');
+}
+
+/** Sign in to the dashboard with the fixture's email, password and TOTP. */
+async function signIn(page, fixture) {
+  const qa = JSON.parse(fs.readFileSync(fixture, 'utf8'));
+  // The fixture's email never shows in a shot.
+  if (!MASK.includes(qa.email)) MASK.push(qa.email);
+  await page.goto(DASHBOARD + '/login', { waitUntil: 'domcontentloaded' });
+  const email = page.locator('#login-username, input[type="email"]').first();
+  await email.waitFor({ state: 'visible', timeout: 30000 });
+  await email.fill(qa.email);
+  await page.getByRole('button', { name: /^continue( with email)?$/i }).click();
+  const pw = page.locator('#login-password, input[type="password"]').first();
+  await pw.waitFor({ state: 'visible', timeout: 20000 });
+  await pw.fill(qa.password);
+  await page.getByRole('button', { name: /^sign in$/i }).click();
+  const pin = page.locator('[data-slot="pin-input-slot"]').first();
+  await pin.waitFor({ state: 'visible', timeout: 30000 }).catch(() => {});
+  if (await pin.isVisible().catch(() => false)) {
+    // A code is good once: start on a fresh 30 s window.
+    await page.waitForTimeout(30000 - (Date.now() % 30000) + 1500);
+    await pin.click();
+    await page.keyboard.type(totp(qa.totpSecret ?? qa.secret), { delay: 50 });
+  }
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 45000 });
+}
+
+async function fixtureContext(fixture) {
+  // Site isolation off: the Stripe card and address iframes paint whole.
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CAPTURE_CHROMIUM || undefined,
+    args: ['--disable-site-isolation-trials', '--disable-features=IsolateOrigins,site-per-process'],
+  });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' });
+  await context.addInitScript(() => localStorage.setItem('theme', 'light'));
+  const page = await context.newPage();
+  await signIn(page, fixture);
+  return { browser, context, page };
+}
+
+/** A capture session: the CDP Chrome's, or a fixture's (`fixture` or CAPTURE_FIXTURE). */
+export async function open({ fixture = FIXTURE } = {}) {
+  if (fixture) {
+    const { browser, context, page } = await fixtureContext(fixture);
+    return session(browser, context, page);
+  }
   const browser = await chromium.connectOverCDP(CDP);
   // A fresh 2x context with the signed-in Chrome's cookies and the
   // dashboard's localStorage, so screenshots are sharp and the viewport exact.
@@ -43,6 +107,10 @@ export async function open() {
     },
   });
   const page = await context.newPage();
+  return session(browser, context, page);
+}
+
+function session(browser, context, page) {
   const pending = {};
   return {
     page,
@@ -135,7 +203,7 @@ export async function open() {
     async done() {
       this.checkpoint();
       await context.close();
-      await browser.close(); // over CDP this only disconnects
+      await browser.close(); // over CDP this only disconnects; a fixture's Chromium quits
     },
   };
 }
