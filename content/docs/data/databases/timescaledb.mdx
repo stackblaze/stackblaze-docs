@@ -111,7 +111,7 @@ Leave `timescaledb` on in `app`: your hypertables depend on it.
 
 ### High availability [#high-availability]
 
-A new database runs as a **Single primary**. **Enable HA** turns it into a cluster of three instances with streaming replication, the same as [PostgreSQL high availability](/data/databases/postgresql#high-availability). It's a one-way upgrade: "there is no in-place downgrade". High availability is included on pay as you go. It is not included on Free.
+A new database runs as a **Single primary**. **Enable HA** turns it into a cluster of three instances with streaming replication, the same as [PostgreSQL high availability](/data/databases/postgresql#high-availability). It's a one-way upgrade: "there is no in-place downgrade". High availability needs a Max plan: on Core plans a database runs one instance (see [Billing → Plans](/billing#plans)).
 
 <Screenshot id="timescaledb/9-ha" alt="High availability: Single primary, with Enable HA" />
 
