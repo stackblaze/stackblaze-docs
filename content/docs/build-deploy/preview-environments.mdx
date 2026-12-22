@@ -177,7 +177,9 @@ Every other variable is copied as it is, unless a variable rule in [Project sett
 
 ### Availability
 
-Preview environments are included on every hosting plan, Core Free too. The older Free plan doesn't include them. See [Billing → Plans](/billing#plans).
+Preview environments are included on Core Medium and above (Core Medium 8, 12 and 16 and every Max plan). On Core Free and Core Micro, and on the older Free plan, the switch has a lock: "Preview environments are available on Core Medium and above." See [Features by plan](/billing#features-by-plan).
+
+Previews have no quota of their own. A preview copies the project's services and its own databases, and takes CPU, memory and disk from your plan like any other environment; its apps, databases and volumes count toward the plan's limits. If it doesn't fit, it is refused before anything is created. A preview never shares the production databases or their credentials, and deleting it frees what it used.
 
 ## Promote a preview
 
