@@ -96,6 +96,7 @@ Prices are in US dollars, before tax. A yearly plan is paid for the year up fron
 | Disk | 10 GB | 100 GB | 300 GB | 400 GB | 500 GB |
 | Projects | 1 | 1 | 3 | 4 | 5 |
 | Apps | 3 | 4 | 8 | 12 | 16 |
+| Instances per service | 1 | 2 | 4 | 6 | 8 |
 | Databases | 1 | 1 | 3 | 4 | 5 |
 | Workers | Not included | 1 | 2 | 3 | 4 |
 | Cron jobs | Not included | 1 | 8 | 12 | 16 |
@@ -122,6 +123,7 @@ Prices are in US dollars, before tax. A yearly plan is paid for the year up fron
 | Disk | 240 GB | 360 GB | 480 GB | 720 GB | 960 GB |
 | Projects | 6 | 10 | 14 | 22 | 32 |
 | Apps | 16 | 24 | 32 | 48 | 64 |
+| Instances per service | 16 | 24 | 32 | 48 | 64 |
 | Databases | 6 | 10 | 14 | 22 | 32 |
 | Workers | 8 | 12 | 18 | 28 | 40 |
 | Cron jobs | 20 | 30 | 45 | 70 | 100 |
@@ -137,11 +139,50 @@ Prices are in US dollars, before tax. A yearly plan is paid for the year up fron
 
 Max plans set no limit on snapshots per volume. Every Max plan includes outbound transfer, is always on and needs a card.
 
+### Features by plan
+
+What each plan includes besides its resources and counts. Core Medium is the same at 8, 12 and 16 vCPU, and Max the same at every size, except where a cell gives one value per size.
+
+| | Core Free | Core Micro | Core Medium | Max |
+| --- | --- | --- | --- | --- |
+| Sleep mode, volumes, Basic Auth | Yes | Yes | Yes | Yes |
+| Vulnerability scans you start (per 24 hours) | 1 | 5 | 20 | 50 |
+| Background workers, cron jobs | No | Yes | Yes | Yes |
+| Custom domains | No | 1 | 6 / 9 / 12 | 16 / 24 / 34 / 52 / 72 |
+| Custom error pages | No | Yes | Yes | Yes |
+| Advanced networking | No | Yes | Yes | Yes |
+| Custom email sending domains | No | Yes | Yes | Yes |
+| AI agents, choosing the assistant model | No | Yes | Yes | Yes |
+| Autoscaling | No | No | Yes | Yes |
+| Preview environments | No | No | Yes | Yes |
+| Scan every deploy, rescan running images daily | No | No | Yes | Yes |
+| Outbound IP allow-lists | No | No | Yes | Yes |
+| Distributed tracing | No | No | Yes | Yes |
+| Advanced diagnostics (AI root-cause analysis) | No | No | Yes | Yes |
+| Database high availability | No | No | No | Yes |
+| Single sign-on (SSO) | No | No | No | Yes |
+| Configurable session timeout | No | No | No | Yes |
+| Log retention | 1 day | 1 day | 7 / 14 / 21 days | 30 days |
+| Database backups kept up to | 1 day | 7 days | 14 days | 30 days |
+| Point-in-time recovery window | No | No | 3 days | 7 days |
+| Connections per database, up to | 50 | 100 | 200 | 500 |
+
+- **Advanced diagnostics** is the AI root-cause analysis: **Diagnose** on a failed build or rollout, and AI analysis of incidents, logs and events.
+- **Advanced networking** is CORS, the proxy buffer size and inbound IP rules on a service.
+- **Connections per database** is a ceiling: a small database can get a lower number from its size.
+- **Preview environments** have no quota of their own. A preview copies the project's services and its own databases, and takes CPU, memory and disk from the plan like any other environment; its apps, databases and volumes count toward the plan's limits. If it doesn't fit, it is refused before anything is created. A preview never shares the production databases or their credentials, and deleting it frees what it used.
+
+### When a feature isn't on your plan
+
+- In the dashboard, a feature your plan leaves out has a lock. Its tooltip names the plans that include it, for example "Autoscaling is available on Core Medium and above." or "SSO is available on Max and Enterprise plans." **Upgrade** opens [Change plan](/billing/plans#change-plan) on the cheapest plan that includes it. Nothing is bought until you confirm there.
+- Turning such a feature on, or going past a limit (more instances, more custom domains, more scans in a day), is refused with `402`. The answer names the feature, your plan and the plans that include it, cheapest first, for example "Autoscaling is not available on the Core Micro plan. Upgrade to turn it on."
+- Lowering what you use is always allowed. When a workspace moves to a plan without a feature, nothing is deleted or switched off for it: what already runs keeps running, and only turning it on again or growing it is refused.
+
 ### On every plan
 
 - Apps, databases and the rest are counted across the whole workspace, not per project.
 - A project can have 5 environments, and projects can run in up to 3 regions.
-- A single service can be as large as the whole plan, and its number of instances is limited by the pool, not by a count.
+- A single service can be as large as the whole plan. Its number of instances is limited by the plan's **Instances per service** and by what fits in the pool.
 - A database runs one instance on Core plans. A high-availability (3-node) database needs a Max plan.
 - Extras (AI, GPU compute, agent sandboxes, object storage and backups) are not part of any plan. They are paid from [funds you add](/billing/plans#extras-and-funds).
 
