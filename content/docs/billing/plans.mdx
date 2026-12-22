@@ -218,7 +218,7 @@ If the card shows "We are still closing your previous plan. You can choose a pla
 On a hosting plan, everything you run takes a share of the plan's pool:
 
 - Each instance of a service takes its **size**'s memory from the pool. A service or database can be given a size (Nano 512 MB, Micro 1 GB, Small 2 GB, Medium 4 GB or Large 8 GB of memory); one without a size takes Micro, 1 GB. A stopped service still holds one instance's share.
-- Volumes and database storage take disk from the pool.
+- Volumes and database storage take disk from the pool, at the size they are created with. A template's database takes the storage its template gives it: WordPress CMS needs 15 GB, a 10 GB volume and a 5 GB MariaDB. When you configure a template, the **Disk** column next to **Size** shows each disk, and where a service has one volume or a database has one disk you can pick a smaller or larger size there. The footer says whether everything fits your plan.
 - [Static sites](/build-deploy/static-sites) run nothing and take nothing.
 - CPU is shared up to the plan's vCPU on Core, and reserved on Max.
 
