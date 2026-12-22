@@ -13,11 +13,11 @@ const ctrls = (l) => l.locator('button, [role=tab], [role=combobox], [role=switc
 const sheet = () => page.locator('[role=dialog]').last();
 const shot = async (id, o) => { if (process.env.SHOTS) await c.shot(`${PFX}-${id}`, o); };
 await c.goto(`/pipeline/${PROJECT}/apps?phase=dev`);
-await page.getByRole('button', { name: 'Designer' }).waitFor({ timeout: 90000 });
+await page.getByRole('button', { name: 'Architecture' }).waitFor({ timeout: 90000 });
 await page.waitForTimeout(3000);
 if (SECTIONS.includes('apps')) {
   // The Apps view: agents sit in one "AI agents" card.
-  await page.getByRole('button', { name: 'Apps' }).click();
+  await page.getByRole('button', { name: 'Services', exact: true }).click();
   await page.waitForTimeout(3000);
   const g = page.getByTestId('app-card-canvas-group-AI agents');
   const tog = page.getByTestId('app-card-services-toggle-canvas-group-AI agents');
@@ -25,7 +25,7 @@ if (SECTIONS.includes('apps')) {
   console.log('apps card:', await text(g));
   await shot('apps-card', { around: [g], pad: 16 });
 }
-await page.getByRole('button', { name: 'Designer' }).click();
+await page.getByRole('button', { name: 'Architecture' }).click();
 await page.waitForTimeout(6000);
 const card = page.locator(`[data-id="hub-${AGENT}"]`).first();
 console.log('nodes:', JSON.stringify(await page.locator('[data-id]').evaluateAll((e) => e.map((x) => x.getAttribute('data-id')).filter((x) => !x.includes('->')))));

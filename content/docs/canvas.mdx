@@ -5,19 +5,19 @@ description: Your environment's services on one page, and how changes are staged
 
 Each environment of a project opens on its canvas: every app, database and add-on in that environment, with its status. The canvas is also where changes wait until you deploy them.
 
-## Apps and Designer
+## Services and Architecture
 
-**Apps** shows a card per service. Databases and caches are listed under **Databases**.
+**Services** shows a card per service. Databases and caches are listed under **Databases**.
 
-<Screenshot id="canvas/1-apps" alt="Apps view: the web card, and PostgreSQL and Valkey under Databases" />
+<Screenshot id="canvas/1-apps" alt="Services view: the web card, and PostgreSQL and Valkey under Databases" />
 
 Each card shows the service's name, its address and its status (**Running**, **Ready to deploy**, **Staged**, …). On an app card, the number with an arrow opens the databases the app is connected to, with their disk sizes. A card with several parts (services, add-ons and disks) shows how many in its top-right corner, with a boxes icon. Next to it, the **⋯** button opens the same menu as right-clicking the card, with **Settings** and **Logs**.
 
 <Screenshot id="canvas/6-instances" alt="The web card opened: connected to db (1Gi) and cache (1Gi)" />
 
-**Designer** draws the same services as a diagram, with lines from each app to the databases it uses. Services are kept together in groups. The buttons at the bottom left are **Tidy up** (re-run the automatic layout), **Zoom in** and **Zoom out**.
+**Architecture** draws the same services as a diagram, with lines from each app to the databases it uses. Services are kept together in groups. The buttons at the bottom left are **Tidy up** (re-run the automatic layout), **Zoom in** and **Zoom out**.
 
-<Screenshot id="canvas/2-designer" alt="Designer: the WEB group with web, Valkey and PostgreSQL, linked" />
+<Screenshot id="canvas/2-designer" alt="Architecture: the WEB group with web, Valkey and PostgreSQL, linked" />
 
 A group's **…** menu has **Rename**, **Hide contents**, **Icon**, **Colour**, **Services**, **Copy to environment**, **Remove group**, **Save as stack…** and **Delete stack…**.
 

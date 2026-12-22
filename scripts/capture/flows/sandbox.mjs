@@ -33,7 +33,7 @@ await d.getByRole('radio', { name: /^Small/ }).click();
 await c.shot('sandbox/4-filled');
 await d.getByRole('button', { name: 'Deploy sandbox' }).click();
 await page.waitForTimeout(5000);
-console.log('   ', (await text(page.locator('body'))).split('Designer').pop().slice(0, 800));
+console.log('   ', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 800));
 await c.shot('sandbox/5-deploying');
 c.checkpoint();
 for (let i = 0; i < 40; i++) {

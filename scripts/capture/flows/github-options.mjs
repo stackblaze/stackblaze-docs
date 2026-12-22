@@ -74,7 +74,7 @@ const url = page.getByPlaceholder(/^Paste public git URL/);
 await url.fill(`https://github.com/${REPO}`);
 await url.press('Enter');
 await page.waitForTimeout(6000);
-console.log('   ', await text(page.locator('body')).then((t) => t.split('Designer').pop()));
+console.log('   ', await text(page.locator('body')).then((t) => t.split('Architecture').pop()));
 await c.shot('github-opts/5-after-public');
 
 console.log('6. Open the card → review panel');

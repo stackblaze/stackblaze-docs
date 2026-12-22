@@ -54,7 +54,7 @@ if (STOP === 'preview') { await d.getByRole('button', { name: 'Cancel' }).click(
 console.log('3. Add to canvas');
 await d.getByRole('button', { name: 'Add to canvas' }).click();
 await page.waitForTimeout(4000);
-console.log('   ', (await text(page.locator('body'))).split('Designer').pop().slice(0, 600));
+console.log('   ', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 600));
 await c.shot(sid('4-staged'));
 c.checkpoint();
 

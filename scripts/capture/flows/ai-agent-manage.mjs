@@ -12,7 +12,7 @@ const sheet = () => page.locator('[role=dialog]').last();
 await canvas();
 if (SECTIONS.includes('wait')) {
   for (let i = 0; i < 30; i++) {
-    const body = (await text(page.locator('body'))).split('Designer').pop();
+    const body = (await text(page.locator('body'))).split('Architecture').pop();
     console.log(`  ${i}: cards=${JSON.stringify(await cards())} :: ${body.slice(0, 400)}`);
     if (i === 1) await c.shot('ai-agent/7-canvas-starting');
     if (!/Deploying|Building|Starting|Pending|Staged|Updating/i.test(body) && (await cards()).length > 1) break;

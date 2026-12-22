@@ -40,7 +40,7 @@ const title = (cb, t) => cb.locator(`[title="${t}"]`).first();
 console.log('1. The database card links to its console');
 await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`);
 await page.getByTestId('canvas-new-service').waitFor({ timeout: 90000 });
-await page.getByRole('button', { name: 'Apps', exact: true }).first().click().catch(() => {});
+await page.getByRole('button', { name: 'Services', exact: true }).first().click().catch(() => {});
 const link = page.locator(`[data-testid^=app-card-cloudbeaver-][data-testid$="-${INSTANCE}"]`).first();
 await link.waitFor({ timeout: 90000 });
 await page.waitForTimeout(2000);

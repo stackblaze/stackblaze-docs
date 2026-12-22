@@ -193,15 +193,15 @@ We sent that webhook a failed-payment event. The agent answered **Urgent: Paymen
 
 The agent took about a minute to show **Running**. Before that, its card said **Stopped**.
 
-In the **Designer** view, each agent is a service with **open chat** in place of an address. It comes with a PostgreSQL database for its chats (`<agent>-db`). An agent on a gateway is drawn with a line to it, and the gateway has a line to its model.
+In the **Architecture** view, each agent is a service with **open chat** in place of an address. It comes with a PostgreSQL database for its chats (`<agent>-db`). An agent on a gateway is drawn with a line to it, and the gateway has a line to its model.
 
-<Screenshot id="ai-agent/gw-canvas" alt="Designer: ai-agent with its PostgreSQL; ai-agent-2 grouped with ai-gateway and the gateway's shared PostgreSQL; both agents linked to ai-gateway, which calls docs-qwen" />
+<Screenshot id="ai-agent/gw-canvas" alt="Architecture: ai-agent with its PostgreSQL; ai-agent-2 grouped with ai-gateway and the gateway's shared PostgreSQL; both agents linked to ai-gateway, which calls docs-qwen" />
 
 An agent deployed with its own gateway is grouped with it, under the agent's name. It has no database of its own: its chats go in the gateway's PostgreSQL, next to the gateway's own data. The card shows that database as **shared**.
 
-In the **Apps** view, the agents of an environment show as one **AI agents** card, with **open chat** and how many services it holds. Open the list to see the agent's database and its volume.
+In the **Services** view, the agents of an environment show as one **AI agents** card, with **open chat** and how many services it holds. Open the list to see the agent's database and its volume.
 
-<Screenshot id="ai-agent/p-apps-card" alt="The Apps view: the AI agents card with open chat, Running, and ai-agent-5m73-db and ai-agent-5m73-agent-data" />
+<Screenshot id="ai-agent/p-apps-card" alt="The Services view: the AI agents card with open chat, Running, and ai-agent-5m73-db and ai-agent-5m73-agent-data" />
 
 Next: [chat with it and change it](/ai/agents/run).
 

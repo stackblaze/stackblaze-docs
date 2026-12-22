@@ -61,7 +61,7 @@ if (process.env.DEPLOY) {
   await c.shot('ai-agent/5-endpoint');
   await d.getByRole('button', { name: 'Deploy', exact: true }).click();
   await page.waitForTimeout(15000);
-  console.log('    after deploy:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 1200));
+  console.log('    after deploy:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 1200));
   await c.shot('ai-agent/6-deploying');
 }
 if (process.env.GATEWAY) {
@@ -79,7 +79,7 @@ if (process.env.GATEWAY) {
   await d.getByRole('button', { name: 'Deploy', exact: true }).click();
   for (let i = 0; i < 40; i++) {
     await page.waitForTimeout(15000);
-    const t = (await text(page.locator('body'))).split('Designer').pop();
+    const t = (await text(page.locator('body'))).split('Architecture').pop();
     console.log(`    ${i}: ${t.slice(0, 300)}`);
     if (!(await page.getByText('New AI agent').count())) break;
   }
