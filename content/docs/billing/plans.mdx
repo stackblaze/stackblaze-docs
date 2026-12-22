@@ -11,7 +11,7 @@ A workspace pays for one **hosting plan**. The plan is a pool of CPU, memory and
 | Plans | Core Free, Core Micro, Core Medium 8, 12 and 16 | Max 8, 12, 16, 24 and 32 |
 | From | $0 (Core Free), then $8 a month | $80 a month |
 
-Every plan, its price and its limits are compared on [Billing → Plans](/billing#plans).
+Every plan, its price and its limits are compared on [Billing → Plans](/billing#plans), and what each plan includes on [Features by plan](/billing#features-by-plan). A feature your plan leaves out has a lock in the dashboard; **Upgrade** opens Change plan on the cheapest plan that includes it (see [When a feature isn't on your plan](/billing#when-a-feature-isnt-on-your-plan)).
 
 A paid plan is paid up front for its billing cycle: **monthly**, **yearly** (20% less than monthly) or **every 24 months** (30% less). It renews by itself at the end of the cycle, charged to your card. Things that aren't part of any plan (AI, GPU compute, agent sandboxes, object storage and backups) are **extras**, paid from funds you add first, never charged to your card afterwards.
 
@@ -218,7 +218,7 @@ If the card shows "We are still closing your previous plan. You can choose a pla
 On a hosting plan, everything you run takes a share of the plan's pool:
 
 - Each instance of a service takes its **size**'s memory from the pool. A service or database can be given a size (Nano 512 MB, Micro 1 GB, Small 2 GB, Medium 4 GB or Large 8 GB of memory); one without a size takes Micro, 1 GB. A stopped service still holds one instance's share.
-- Volumes and database storage take disk from the pool.
+- Volumes and database storage take disk from the pool, at the size they are created with. A template's database takes the storage its template gives it: WordPress CMS needs 15 GB, a 10 GB volume and a 5 GB MariaDB. When you configure a template, the **Disk** column next to **Size** shows each disk, and where a service has one volume or a database has one disk you can pick a smaller or larger size there. The footer says whether everything fits your plan.
 - [Static sites](/build-deploy/static-sites) run nothing and take nothing.
 - CPU is shared up to the plan's vCPU on Core, and reserved on Max.
 
@@ -263,7 +263,7 @@ Pay as you go is closed to new workspaces. A workspace already on pay as you go,
 
 ## Enterprise
 
-Enterprise is agreed with sales: billing by contract and invoice, SAML and OIDC single sign-on with the option to require it (see [Single sign-on](/security/single-sign-on)), and custom limits. To set it up, contact sales.
+Enterprise is agreed with sales: billing by contract and invoice, SAML and OIDC single sign-on with the option to require it (see [Single sign-on](/security/single-sign-on); the Max plans include it too), and custom limits. To set it up, contact sales.
 
 ## Troubleshooting
 

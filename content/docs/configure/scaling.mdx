@@ -11,7 +11,7 @@ On Core Free, a web app sleeps after 15 minutes without a request, whatever is s
 
 ## Instances
 
-**Instances** is the number of copies that run, set with **−** and **+**. On a [hosting plan](/billing/plans) there is no count per service: each instance takes its share of the plan's pool (see [Sizes and the pool](/billing/plans#sizes-and-the-pool)), so you can add instances as long as they fit. Workspaces that kept pay as you go or the older Free plan have a number of instances per service (see [their limits](/billing/account-levels)).
+**Instances** is the number of copies that run, set with **−** and **+**. On a [hosting plan](/billing/plans) a service can run up to the plan's **Instances per service**: 1 on Core Free, 2 on Core Micro, 4, 6 or 8 on Core Medium 8, 12 or 16, and 16 to 64 on Max (see [Billing → Plans](/billing#core-plans)). Each instance also takes its share of the plan's pool (see [Sizes and the pool](/billing/plans#sizes-and-the-pool)), so the instances have to fit too. Asking for more than the plan allows is refused with `402`, code `REPLICA_LIMIT_REACHED`, and **Upgrade** opens Change plan on a plan that holds them. Workspaces that kept pay as you go or the older Free plan have a number of instances per service (see [their limits](/billing/account-levels)).
 
 <Steps>
 
@@ -39,7 +39,7 @@ Click **Apply 1 change**. The dialog lists **Web instances** `1` → `2`. Click 
 
 ## Autoscale
 
-Autoscaling is not included in the hosting plans: turning it on is refused (`402`, code `AUTOSCALE_NOT_ON_PLAN`), and a service that already autoscales is left as it is. Set the number of instances instead.
+Autoscaling is included on Core Medium and above (see [Features by plan](/billing#features-by-plan)). On Core Free and Core Micro the switch has a lock, "Autoscaling is available on Core Medium and above.", and turning it on is refused (`402`, code `AUTOSCALE_NOT_ON_PLAN`). A service that already autoscales is left as it is. **Max** can't go above the plan's **Instances per service**.
 
 Turn on **Autoscale** in the **Scale** header. The fixed count is replaced by a range and the metrics to scale on:
 

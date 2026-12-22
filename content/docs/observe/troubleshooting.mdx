@@ -15,6 +15,8 @@ Here the build failed: the app's npm `build` script exited with code 1. The box 
 
 Click **Diagnose**. A **Root cause analysis** reads the build or rollout logs and gives a summary, the **Root cause**, a **Category** and **Suggested fixes**. It's written by AI from the logs, so check it against the logs before acting on it. **Hide diagnosis** folds it away.
 
+Diagnose is part of **advanced diagnostics**, included on Core Medium and above together with AI analysis of incidents, logs and events (see [Features by plan](/billing#features-by-plan)). On Core Free and Core Micro it has a lock, and asking is refused (`402`, code `DIAGNOSTICS_NOT_ON_PLAN`).
+
 <Screenshot id="troubleshooting/2-diagnose" alt="Root cause analysis: Build failed because npm run build exited with code 1, the root cause, Category compile and Suggested fixes" />
 
 From the terminal, `stackblaze deployments list` shows each deploy's status (for example `build_failed`), and `stackblaze builds logs` prints a build's log.
