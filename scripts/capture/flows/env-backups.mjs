@@ -66,7 +66,7 @@ if (STEP === 'setup-pg') {
     const t = await page.locator('body').innerText();
     if (!/Ready to deploy|Updating|Deploying/.test(t) && (t.match(/^Running$/gm) || []).length >= 2) break;
   }
-  console.log('state:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 300));
+  console.log('state:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 300));
 }
 const openSheet = async () => {
   const d = await menu();
@@ -100,7 +100,7 @@ if (STEP === 'backup-now') {
   const sh = await openSheet();
   await sh.getByRole('button', { name: 'Back up now', exact: true }).first().click();
   await page.waitForTimeout(2500);
-  console.log('AFTER CLICK:', (await text(page.locator('body'))).split('Designer').pop());
+  console.log('AFTER CLICK:', (await text(page.locator('body'))).split('Architecture').pop());
   const toasts = await page.locator('[data-sonner-toast]').allInnerTexts();
   console.log('toasts:', toasts.join(' | ').replace(/\s+/g, ' '));
   await c.shot('env-backups/6-backup-now');
@@ -116,7 +116,7 @@ if (STEP === 'commit' || STEP === 'backup-now') {
   console.log('pressing:', await btn.innerText());
   await btn.click();
   await page.waitForTimeout(5000);
-  console.log('AFTER:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 500));
+  console.log('AFTER:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 500));
   console.log('toasts:', (await page.locator('[data-sonner-toast]').allInnerTexts()).join(' | ').replace(/\s+/g, ' '));
 }
 if (STEP === 'points') {
@@ -271,7 +271,7 @@ if (STEP === 'restore-volume') {
   for (let i = 0; i < 20; i++) {
     await c.goto(`/pipeline/${PROJECT}/apps?phase=dev`);
     const t = await text(page.locator('body'));
-    console.log('   canvas:', t.split('Designer').pop().slice(0, 300));
+    console.log('   canvas:', t.split('Architecture').pop().slice(0, 300));
     if (/restored/i.test(t) && !/Restoring|Updating|Pending/i.test(t)) break;
     await page.waitForTimeout(20000);
   }
@@ -287,7 +287,7 @@ if (STEP === 'restored-card') {
   await page.waitForTimeout(3000);
   const card = page.locator('[data-testid*="data-restored"]').first();
   console.log('testids:', JSON.stringify(await page.locator('[data-testid^=app-card]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')))));
-  console.log('CARD:', await text(page.locator('body')).then((t) => t.split('Designer').pop().slice(0, 400)));
+  console.log('CARD:', await text(page.locator('body')).then((t) => t.split('Architecture').pop().slice(0, 400)));
   await c.shot('env-backups/20-restored');
 }
 const ADDONS = [
@@ -311,7 +311,7 @@ if (STEP === 'addons-explore') {
     await page.waitForTimeout(3500);
     const top = page.locator('[role=dialog]').last();
     const hasDialog = await top.count();
-    console.log('  view:', hasDialog ? (await text(top)).slice(0, 900) : (await text(page.locator('body'))).split('Designer').pop().slice(0, 600));
+    console.log('  view:', hasDialog ? (await text(top)).slice(0, 900) : (await text(page.locator('body'))).split('Architecture').pop().slice(0, 600));
     if (hasDialog) console.log('  controls:', JSON.stringify(await ctl(top)));
     console.log('  toasts:', (await page.locator('[data-sonner-toast]').allInnerTexts()).join(' | ').replace(/\s+/g, ' ').slice(0, 300));
     await c.shot(`addons/${id}-1`);
@@ -329,7 +329,7 @@ if (STEP === 'addons-explore') {
     const btn = conf.getByRole('button', { name: /Discard/ }).last();
     if (await btn.count()) await btn.click();
     await page.waitForTimeout(2000);
-    console.log('after discard:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 300));
+    console.log('after discard:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 300));
   }
 }
 const addAddon = async (blurb) => {
@@ -674,7 +674,7 @@ if (STEP === 'cron-actions') {
 if (STEP === 'waf') {
   await addAddon('Web application firewall (OWASP rules) in front of one of your services.');
   await page.waitForTimeout(2000);
-  console.log('CANVAS:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 400));
+  console.log('CANVAS:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 400));
   let sh = page.locator('[role=dialog]').last();
   if (!(await sh.count())) sh = await openCard('App Shield (WAF)');
   console.log('tabs:', JSON.stringify(await sh.getByRole('tab').allInnerTexts()));
@@ -714,7 +714,7 @@ if (STEP === 'waf-on') {
     await page.waitForTimeout(10000);
     console.log('toasts:', (await page.locator('[data-sonner-toast]').allInnerTexts()).join(' | ').replace(/\s+/g, ' '));
   }
-  console.log('CANVAS:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 500));
+  console.log('CANVAS:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 500));
 }
 const KINDS = {
   memcached: ['Memcached', 'Simple in-memory cache to speed up your app.'],
@@ -794,7 +794,7 @@ if (STEP === 'kind-try') {
     const t = (await page.locator('[data-sonner-toast]').allInnerTexts()).join(' | ').replace(/\s+/g, ' ');
     if (t) console.log('toasts:', t);
   }
-  console.log('canvas:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 500));
+  console.log('canvas:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 500));
   await c.shot(`addons/${process.env.KIND}-deploy-result`);
 }
 await c.done();

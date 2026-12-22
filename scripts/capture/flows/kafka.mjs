@@ -120,7 +120,7 @@ if (STEP === 'helper') {
     await page.waitForTimeout(10000);
     await c.goto(`/pipeline/${PROJECT}/apps?phase=dev`);
     const body = await page.locator('body').innerText();
-    if (i % 3 === 0) console.log('   ', body.replace(/\s+/g, ' ').split('Designer').pop().slice(0, 400));
+    if (i % 3 === 0) console.log('   ', body.replace(/\s+/g, ' ').split('Architecture').pop().slice(0, 400));
     if (/kafka/i.test(body) && !/Deploying|Updating|Pending|Building|Ready to deploy/.test(body)) break;
   }
 }

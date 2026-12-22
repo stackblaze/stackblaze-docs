@@ -11,7 +11,7 @@ const { page } = c;
 const text = async (l) => (await l.innerText()).replace(/\s+/g, ' ').slice(0, 600);
 
 await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`); await page.waitForTimeout(3000);
-await page.getByRole('button', { name: 'Designer' }).first().click({ timeout: 90000 }); await page.waitForTimeout(8000);
+await page.getByRole('button', { name: 'Architecture' }).first().click({ timeout: 90000 }); await page.waitForTimeout(8000);
 // Toasts from other projects of the account would cover the canvas.
 for (const x of await page.locator('[data-sonner-toast] button[aria-label="Close toast"]').all()) await x.click().catch(() => {});
 await page.waitForTimeout(800);
