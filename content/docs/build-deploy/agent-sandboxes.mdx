@@ -188,7 +188,7 @@ curl -X DELETE https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<envir
 |---|---|
 | `400` | An unknown size, a timeout out of range, or a bad `env`. |
 | `401` | No token, or a token that is not valid. |
-| `402` | On Free: a second sandbox, or a size other than `small` (also as the environment's default). On pay as you go: a size above your account level's largest service. |
+| `402` | On Core Free (and the older Free plan): a second sandbox, or a size other than `small` (also as the environment's default). On another plan: a size above the plan's largest service. On a hosting plan with no funds left: `code: FUNDS_REQUIRED`. |
 | `403` | Agent sandboxes are switched off, or the organization is suspended. |
 | `404` | The project, environment or sandbox does not exist. A sandbox is gone after its timeout. |
 | `409` | Create: the environment already holds as many sandboxes as it may (`code: AGENT_SANDBOX_LIMIT`, with `limit` and `current`). Run: the sandbox is still starting. |
@@ -256,7 +256,7 @@ curl -X PUT https://api.stackblaze.cloud/api/agent-sandboxes/<project>/<environm
   -d '{"size":"medium","timeoutMinutes":60}'
 ```
 
-Both answer with the defaults, for example `{"size":"medium","timeoutMinutes":60}`. On Free, the only size you can save is `small`.
+Both answer with the defaults, for example `{"size":"medium","timeoutMinutes":60}`. On Core Free (and the older Free plan), the only size you can save is `small`.
 
 ## Pricing
 
@@ -274,7 +274,8 @@ That is $0.018 per hour for each vCPU, with its 2 GB of memory. There is no mont
 - The time runs from the create to the delete, or to the timeout if you never delete it. Delete a sandbox when you are done with it to stop the clock early.
 - Nothing is billed while the workspace is paused (spend limit reached or billing paused). Billing restarts when the pause lifts, for sandboxes still inside their timeout.
 - Sandboxes have their own line on the [Usage](/billing/usage) page, **Agent sandboxes**, apart from CPU and memory. The monthly invoice's description lists usage by category, with agent sandboxes on their own.
-- On [Free](/billing/plans#free) you can run one Small sandbox at a time; its usage counts toward Free's monthly usage. More at once and the bigger sizes need [pay as you go](/billing/plans#pay-as-you-go): add a payment method.
+- On a [hosting plan](/billing/plans), agent sandboxes are an extra, paid from your [funds](/billing/plans#extras-and-funds): with no funds a create is refused, and when the funds reach $0 running sandboxes are deleted.
+- On [Core Free](/billing/plans#core-free) you can run one Small sandbox at a time. More at once and the bigger sizes need a paid [hosting plan](/billing/plans#choose-and-buy-a-plan).
 
 For example, a Small sandbox that lives 30 minutes costs $0.009, and 1,000 of them cost $9.
 
@@ -288,9 +289,9 @@ Pass what the code needs as `env` when you create the sandbox. Do not put long-l
 
 ## Limits
 
-- On Free, one Small sandbox at a time.
-- On pay as you go, an environment holds up to 100 sandboxes at once. The **Sandboxes** tab shows the count and the limit, and a create past it is refused until a sandbox is deleted or expires.
-- A size above your [account level](/billing/account-levels)'s largest service is refused; the error names the largest size that fits.
+- On Core Free (and the older Free plan), one Small sandbox at a time.
+- On other plans, an environment holds up to 100 sandboxes at once. The **Sandboxes** tab shows the count and the limit, and a create past it is refused until a sandbox is deleted or expires.
+- A size above your plan's largest service is refused; the error names the largest size that fits. On a hosting plan a service can be as large as the whole plan (see [Billing → Plans](/billing#plans)).
 - A sandbox lives 24 hours at most.
 - A command runs 10 minutes at most, and its output is kept up to 1 MB.
 - No files are kept after the sandbox is gone. Write results to your own storage, or return them as the command's output.

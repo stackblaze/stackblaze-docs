@@ -11,7 +11,7 @@ Both are near the end of a service's **Settings**.
 
 <Screenshot id="settings/tracing" alt="Tracing: Send OpenTelemetry traces from this app to the Traces page, Off" />
 
-Tracing is included on pay as you go (see [Free, pay as you go and Enterprise](/billing/plans#pay-as-you-go)).
+Tracing is included on every hosting plan, Core Free too (see [Billing → Plans](/billing#plans)).
 
 <Steps>
 
@@ -57,11 +57,16 @@ The traces show up on the [Traces](/coroot/logs-and-traces#traces) page in Coroo
 
 <Screenshot id="settings/logs" alt="Log retention: How far back this app's logs can be searched, 30 days" />
 
-On Free, logs are kept 1 day. On pay as you go, it follows the account level (see [Account levels and limits](/billing/account-levels)):
+On a hosting plan it is the plan's **Log retention** (see [Billing → Plans](/billing#plans)):
 
-| Account level | Log retention |
+| Plan | Log retention |
 | --- | --- |
-| Levels 1 and 2 | 14 days |
-| Levels 3, 4 and 5 | 30 days |
+| Core Free, Core Micro | 1 day |
+| Core Medium 8 | 7 days |
+| Core Medium 12 | 14 days |
+| Core Medium 16 | 21 days |
+| Max 8 to Max 32 | 30 days |
+
+Workspaces that kept pay as you go follow their [account level](/billing/account-levels#the-levels).
 
 To read and search logs, see [Logs](/observe/logs).

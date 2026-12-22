@@ -1,109 +1,247 @@
 ---
-title: Free, pay as you go and Enterprise
-description: The three ways to pay for StackBlaze, what each includes, its limits, and what happens when you add or remove a payment method.
+title: Hosting plans
+description: How a hosting plan works, Core Free, choosing and buying a plan, changing it, billing cycles, renewals, unpaid renewals, sizes, extras paid from funds, and what to do when something is refused.
 ---
 
-This page covers the three ways to pay for StackBlaze: what each one includes, what it limits and how you move between them. There are no fixed plans and no trial: an organization is on **Free** until it has a payment method, on **pay as you go** once it has one, and on **Enterprise** by contract.
+A workspace pays for one **hosting plan**. The plan is a pool of CPU, memory and disk that all the workspace's services share, plus counts: how many projects, apps, databases, workers, cron jobs, volumes, custom domains and members it can have. There is no price per service and no overage: what you run has to fit in the plan, and a bigger plan raises every limit at once.
 
-| | Free | Pay as you go |
+| | Core | Max |
 | --- | --- | --- |
-| How you start | Sign up; no credit card | Add a payment method |
-| Price | $0 | $0 base; you pay for what you use |
-| Usage | $5 of usage every month | Billed from the first cent at the [usage rates](/billing/usage#usage-by-resource) |
-| Apps and databases | [Sleep](/billing/sleeping-apps) after 15 minutes without a request | Always on |
-| Limits | [Fixed](#free) | By [account level](/billing/account-levels) |
+| CPU | Shared: your services can use up to the plan's vCPU, on machines shared with other workspaces | Reserved: the plan's vCPU are kept for your services alone |
+| Plans | Core Free, Core Micro, Core Medium 8, 12 and 16 | Max 8, 12, 16, 24 and 32 |
+| From | $0 (Core Free), then $8 a month | $80 a month |
 
-[Enterprise](#enterprise) is agreed with sales: contract and invoice, single sign-on and custom limits.
+Every plan, its price and its limits are compared on [Billing → Plans](/billing#plans).
 
-## Free
+A paid plan is paid up front for its billing cycle: **monthly**, **yearly** (20% less than monthly) or **every 24 months** (30% less). It renews by itself at the end of the cycle, charged to your card. Things that aren't part of any plan (AI, GPU compute, agent sandboxes, object storage and backups) are **extras**, paid from funds you add first, never charged to your card afterwards.
 
-Free needs no credit card. An account can have one Free organization; every further organization needs a payment method and is on [pay as you go](#pay-as-you-go) from the start (see [Create an organization](/projects/organizations#create-an-organization)).
+## Core Free
 
-### What you get
+A new workspace starts on **Core Free**. It costs nothing and needs no card.
 
-Each month the organization gets $5 of usage. Your usage is counted against it at the [usage rates](/billing/usage#usage-by-resource). The $5 starts again every month, and what you don't use doesn't roll over.
+- 2 vCPU (shared), 2 GB memory and 10 GB disk, shared by everything in the workspace.
+- 1 project, 3 apps, 1 database, 2 functions and 1 volume. Workers, cron jobs, custom domains, AI agents and developer sandboxes are not included.
+- 1 member, 100 build minutes a month, 1 build at a time, logs kept for 1 day.
+- Services sleep after 15 minutes without a request and wake on the next one. See [Sleeping apps](/billing/sleeping-apps).
+- 50 GB of outbound transfer a month, counted per calendar month (UTC). [Static sites](/build-deploy/static-sites) are not counted. You get an in-app notice when the workspace has used 80% of it, and another at 100%.
 
-| Limit | Free |
-| --- | --- |
-| Projects | 1 |
-| Services | 12. Each service can use up to 2 vCPU and 4 GB RAM |
-| Instances per service | 1 |
-| Volumes | 2, up to 20 GB each |
-| Databases | 2: each a single node with 0.5 GB of memory and 0.5 GB of storage |
-| Members | 1 |
-| Regions | 1 |
-| Builds at the same time | 1 |
-| Build timeout | 10 minutes |
-| Log retention | 1 day |
+Extras are paid from funds on Core Free too: to use one, add funds (see [Extras and funds](#extras-and-funds)).
 
-### Projects sleep
+To get more, choose a paid plan: see [Choose and buy a plan](#choose-and-buy-a-plan).
 
-A project on Free sleeps after 15 minutes without a request to any of its web apps, and wakes on the next one. Its web apps, workers, internal services and its PostgreSQL, MariaDB and Valkey databases stop together. While it sleeps it uses none of your $5 for CPU and memory; storage still counts. The first request after a sleep can take up to a minute and a half, because the databases start first. See [Sleeping apps on Free](/billing/sleeping-apps).
+## Choose and buy a plan
 
-### What isn't included
+Only workspace owners and billing admins can buy or change the plan.
 
-- Custom domains
-- Scheduled tasks that run on a schedule (cron jobs). A task that only runs when you press **Run** is allowed.
-- AI features
-- Outbound SMTP
-- Preview environments
-- Database high availability
-- Database backups
+<Steps>
 
-All of them are included on [pay as you go](#pay-as-you-go).
+<Step>
 
-### When the $5 is used
+### Open the plan window
 
-Your services stop, and your [static sites](/build-deploy/static-sites) show a "This site is paused" page. They stay that way until the next month starts, or until you add a payment method. Your volumes, your database data and your sites' files are kept.
+On [Billing](/billing), click **Change plan** on the **Current plan** card. A workspace that has never had a hosting plan has **See plans** at the top of Billing, or **Choose a plan**. **Raise limits** on [Usage → Limits](/billing/usage#limits) opens the same window, and so does an action your plan's limits refuse.
 
-## Pay as you go
+The window covers the page. Its first step is **Plan**; the second is **Payment** for a first purchase, or **Confirm** for a change.
 
-Adding a payment method moves the organization to pay as you go. There is no base fee and no free allowance: usage is billed from the first cent, at the [usage rates](/billing/usage#usage-by-resource).
+</Step>
 
-### What you get
+<Step>
 
-- Apps are always on. Nothing sleeps.
-- Every feature is included: team members, preview environments, database high availability, custom domains, and AI agents, which are billed per token.
-- Projects can run in up to 3 regions.
-- Members are unlimited, and a project can have 5 environments, on every account level.
+### Choose Core or Max, and the billing cycle
 
-### Account levels
+At the top, choose **Core** (**Shared CPU**) or **Max** (**Reserved CPU**). Then choose the billing cycle: **Monthly**, **Yearly** or **24 months**. Each plan is a card with the price of one month on that cycle, what each cycle charges ("Billed every month", or for example "$134.40 billed every 24 months" and how much you save), the pool, and its main counts.
 
-How much an organization can run depends on its **account level**. It starts on level 1 when the payment method is added, and moves up by itself as the total it has paid grows. A level sets the number of projects, services, databases and volumes, the largest service, how many builds run at once, and how long backups and logs are kept. See [Account levels and limits](/billing/account-levels) for the table. The dashboard shows your current limits on [Usage → Limits](/billing/usage#limits); it doesn't show the level number.
+<Screenshot id="billing/plan-2-choose-core" alt="Change plan: Core Shared CPU selected, Monthly, the line You're billed monthly, renewing on Jan 21, 2027, and the cards Core Micro (Current) $8, Core Medium 8 $28, Core Medium 12 $42 and Core Medium 16 $56 a month, each with its vCPU, memory, disk and counts" />
 
-### How you're charged
+<Screenshot id="billing/plan-3-choose-max" alt="Change plan with Max Reserved CPU selected: Max 8 $80, Max 12 $120, Max 16 $160, Max 24 $240 and Max 32 $320 a month, each with its vCPU, memory, disk and counts" />
 
-Usage adds up during the month. The billing month starts on the day you added the payment method.
+<Screenshot id="billing/plan-4-24-months" alt="The 24 months cycle selected: Core Micro $5.60 a month, $134.40 billed every 24 months, Save 30%, and the Core Medium plans at their 24-month prices" />
 
-- Your payment method is charged whenever the unpaid balance reaches your level's amount, which is $25 on level 1. The whole balance at that moment is charged.
-- At the end of the billing month it is charged once more, for the rest.
+For a first purchase the window starts on **Yearly**. When you change a plan you already pay for, it starts on the cycle you're on and says when your plan renews. Under the cards, **Compare the plans** opens [Billing → Plans](/billing#plans).
 
-What happens when a charge fails is on [Account levels and limits](/billing/account-levels#if-a-charge-fails).
+</Step>
 
-### Spending limit
+<Step>
 
-You can set a monthly spending limit on [Usage → Limits](/billing/usage#spend-limit) with **Set spend limit**.
+### Pick a plan and continue
 
-### Removing the payment method
+Click a plan's card. The line at the bottom of the window sums up the choice, for example "Core Micro · Yearly · $76.80 today, plus tax" for a first purchase. Click **Continue**.
 
-On [Billing](/billing#payment-method), the payment method's **⋯** menu has **Remove payment method**. Removing it moves the organization back to [Free](#free), with Free's limits, and web apps start to [sleep](/billing/sleeping-apps) when idle.
+</Step>
 
-What you owe so far is charged to the payment method first. If that charge is declined, the payment method is still removed: the invoice stays open, Billing shows **Pay invoice**, and the organization can't deploy or create anything until it is paid. Running apps are not affected.
+<Step>
 
-## Support plans
+### Check the total and pay
 
-Support is sold separately and can be added on Free, pay as you go or Enterprise. See [Support plans](/support#support-plans).
+The second step shows what is charged, calculated by Stripe, before you pay. For a first purchase, **Confirm your plan** lists the **Plan**, **Plan starts** (Today), **Next renewal**, **Renewal price**, the saving on a yearly or 24-month plan, the **First** month, year or 24 months, **Tax**, any **Account credit applied**, your **Payment method**, and the **Total due today**. Under it: "… starts today. It renews on … at … plus tax, until you cancel."
+
+With no card on file, the **Payment method** row has **Add payment method**; with one, **Change**.
+
+Click **Pay …**. If your bank asks you to confirm the payment, Stripe's window opens for it. When the payment is through, the window says "You're on …" and "Your plan is active." Click **Done**.
+
+</Step>
+
+</Steps>
+
+**Back** returns to the plans and **Cancel** closes the window. Nothing is charged until you click the button on the confirmation.
+
+## Change plan
+
+Click **Change plan** on [Billing](/billing#current-plan), pick another plan (and, if you like, another billing cycle) and click **Continue**. One confirmation shows what changes and the **Total due today**; nothing happens until you click its button.
+
+<Screenshot id="billing/plan-5-confirm-upgrade" alt="Confirm upgrade: Current plan Core Micro Monthly, New plan Core Medium 8 Monthly, Plan changes Today, Next renewal, Renewal price $28.00 per month, New monthly term $28.00, Credit for unused time −$7.78, Tax $1.01, Payment method, Total due today $21.23, and the note that running services and databases restart once; Back and Confirm upgrade" />
+
+- **An upgrade** (a more expensive plan) starts today. On the same cycle, you pay for a new term from today, less a **Credit for unused time** on your current plan: "We'll apply … for the unused time on your … plan toward your first month." The button is **Confirm upgrade**.
+- **A downgrade** (a cheaper plan) starts today too. Nothing is charged: what you paid for the rest of the term becomes **Credit added to your account**, used for your next charges and never refunded to your card. The button is **Confirm downgrade**.
+- When the plan changes, the confirmation says "Running services and databases restart once to take their share of the new plan's CPU."
+
+After a change the window says "You're on …" and "Your plan changed today."
+
+### What each change charges
+
+| Change | What happens today | The billing cycle |
+| --- | --- | --- |
+| Upgrade, same cycle | The new plan starts; a new term is charged, less the credit for unused time | Unchanged; the plan renews a full term from today |
+| Upgrade, monthly to yearly (or 24 months) | The new plan starts; the new yearly term is charged, less the credit for unused time | The new cycle starts today |
+| Upgrade, yearly to monthly | The new plan starts; you pay the upgrade for the rest of your yearly term | Monthly billing starts when the yearly term ends |
+| Downgrade, same cycle | The new plan starts; nothing is charged, the unused time becomes account credit | Unchanged |
+| Downgrade, to another cycle | The new plan starts; nothing is charged, the unused time becomes account credit | The new cycle starts when the current term ends |
+| Same plan, another cycle | Nothing changes and nothing is charged | The new cycle starts at the renewal |
+
+### Change the billing cycle
+
+To change only the billing cycle, pick your current plan and the other cycle. The confirmation is **Switch to yearly billing** (or monthly, or 24-month): "You'll stay on …. Your current monthly term runs until …, when yearly billing begins." **Total due today** is $0.00.
+
+<Screenshot id="billing/plan-6-confirm-cycle" alt="Switch to yearly billing: Current plan Core Micro Monthly, New billing cycle Yearly, Plan changes No change, Yearly billing starts Jan 21, 2027, Renewal price $76.80 per year, Yearly savings $19.20 (20%), Total due today $0.00; Back and Switch to yearly" />
+
+The change waits for the renewal. Until then, **Current plan** on Billing says "… billing starts on …" with **Remove**, which cancels it. While a cycle change is waiting, any other change is refused: remove it first, then make the new change.
+
+## Renewals
+
+A paid plan renews by itself at the end of each billing cycle, at the plan's price for that cycle, plus tax. Stripe charges the card on file on the renewal date; **Current plan** shows the date and the amount. A week before, the workspace owner gets an email reminder with the day, the amount and the card.
+
+When the workspace has account credit (for example from a downgrade), it comes off the renewal before the card is charged.
+
+### Turn renewal off
+
+To end a paid plan, click **Turn renewal off** on **Current plan**. The plan keeps running until the end of the period you paid for, and the card says "Ends on …. Renewal is off: nothing is charged and the workspace then moves to Free." Click **Turn renewal back on** before that date to keep it.
+
+While renewal is off, the plan can't be changed: turn renewal back on first.
+
+## A renewal that isn't paid
+
+A paid plan is paid in advance, so a renewal that isn't paid ends the plan. What happens depends on why the payment failed.
+
+**A payment that can be put right** (a temporary decline, or your bank asks you to confirm the payment) gets a **72-hour grace**:
+
+- Your services keep running, but nothing new can be added until the renewal is paid.
+- **Current plan** says "The renewal payment did not go through. Your plan keeps running until …. Pay the open invoice before then to keep it." with **Pay invoice**, which opens the invoice on Stripe, where you can pay with any card and complete your bank's confirmation.
+- The owner is told at once, again after 24 hours, and in the last 24 hours.
+- Paid within the 72 hours, by you or by a retry, the plan goes on with the same invoice, charged once.
+
+There is one grace per renewal: further failed attempts don't extend it.
+
+**A payment that fails for good** (for example a lost, stolen or expired card), or a grace that ends unpaid, ends the plan that day.
+
+### When the plan ends
+
+- The workspace is paused: its services stop.
+- The renewal invoice is voided. **Nothing is owed.**
+- Your apps and data are kept for 30 days. Billing shows a **Plan ended** card with the date they are kept until: "Choose a plan to bring your apps back as they were. A new billing period starts when you pay." The owner is emailed 7 days and 1 day before that date.
+- To come back, click **Choose a plan** and buy a plan, at today's price. Once it is paid, the pause is lifted and your apps return as they were.
+
+If the card shows "We are still closing your previous plan. You can choose a plan in a few minutes.", wait and try again.
+
+## Sizes and the pool
+
+On a hosting plan, everything you run takes a share of the plan's pool:
+
+- Each instance of a service takes its **size**'s memory from the pool. A service or database can be given a size (Nano 512 MB, Micro 1 GB, Small 2 GB, Medium 4 GB or Large 8 GB of memory); one without a size takes Micro, 1 GB. A stopped service still holds one instance's share.
+- Volumes and database storage take disk from the pool.
+- [Static sites](/build-deploy/static-sites) run nothing and take nothing.
+- CPU is shared up to the plan's vCPU on Core, and reserved on Max.
+
+[Usage → Limits](/billing/usage#limits) shows how much of the pool and of each count you use.
+
+Sizes are part of hosting plans. A workspace that is not on a hosting plan can't give a service a size: the API answers `402 SIZE_NEEDS_HOSTING_PLAN`, "Sizes are part of hosting plans. Without one, a service is sized by your plan and billed on use."
+
+## Extras and funds
+
+The plan covers what your services run. These are **extras**, paid from funds you add first:
+
+- AI usage
+- GPU compute (AI models)
+- [agent sandboxes](/build-deploy/agent-sandboxes)
+- object storage (buckets)
+- backups
+
+Your card is never charged for an extra on its own: funds are added first, extras draw them down, and when the funds reach $0 extras stop. Your plan keeps running either way.
+
+### Add funds
+
+On [Billing](/billing#funds-for-extras), click **Add funds** on **Funds for extras** (or **Add funds** on [Usage](/billing/usage)). Type the amount. The window shows your **Current balance**, the **Payment method**, the **New balance**, the **Estimated tax** and the **Total due now**: "Charged now. Non-refundable. Funds expire after 18 months. Extras are paid from these funds and stop when they reach $0. Your plan is paid separately and keeps running." Click **Pay …**.
+
+<Screenshot id="billing/plan-7-add-funds" alt="Add funds: Prepay for extras: AI, GPU compute, agent sandboxes, object storage and backups. Current balance $0.00, the amount 25, Payment method, New balance $25.00, Estimated tax $1.25, Total due now $26.25, the rules, Cancel and Pay $26.25" />
+
+Adding funds needs a payment method and a billing address that tax can be calculated for.
+
+### When the funds reach $0
+
+**Funds for extras** says "No funds left: extras are stopped. Your plan keeps running." Then:
+
+- AI and GPU compute stop, and new backups and new buckets are refused, with "Add funds to …. Extras are paid from the funds on your account, and there are none left."
+- Running agent sandboxes are deleted.
+- Buckets become read-only: their files can still be listed and downloaded.
+- The owner gets an email. When a date is set for deleting stored data, Billing shows it ("Your buckets and backups are kept read-only until …, then deleted."), and the owner is warned a week and a day before.
+
+When you add funds again, buckets are writable again and scheduled backups resume.
+
+## Pay as you go and the older Free plan
+
+Pay as you go is closed to new workspaces. A workspace already on pay as you go, or on the older Free plan with $5 of monthly usage, keeps its plan, and adding a card never changes the plan. See [Pay as you go and the older Free plan](/billing/account-levels). Such a workspace can move to a hosting plan at any time from **See plans** or **Choose a plan** on Billing.
 
 ## Enterprise
 
-Enterprise is for organizations that need a contract. It adds:
+Enterprise is agreed with sales: billing by contract and invoice, SAML and OIDC single sign-on with the option to require it (see [Single sign-on](/security/single-sign-on)), and custom limits. To set it up, contact sales.
 
-- billing by contract and invoice;
-- SAML and OIDC single sign-on, and the option to require SSO for an organization (see [Single sign-on](/security/single-sign-on));
-- custom limits.
+## Troubleshooting
 
-To set it up, contact sales.
+### "Tax cannot be calculated for this workspace."
 
-## GPUs and AI models
+Tax is calculated from your billing address. If it can't be, buying a plan and adding funds are refused, and nothing is charged.
 
-GPU time for [AI models](/ai/models) is not part of the usage above. It is paid from prepaid [GPU credit](/billing#credit), which you top up.
+<Screenshot id="billing/plan-8-tax-refused" alt="The second step of Choose a plan with the warning Tax cannot be calculated for this workspace. Check your billing address on the Billing page, then try again." />
+
+Open [Billing → Billing details](/billing#billing-details), correct the country, the state or province and the postal code, save, and try again.
+
+### "A billing cycle change is already scheduled for your next renewal."
+
+A change of billing cycle is waiting. On Billing, click **Remove** next to "… billing starts on …", then make the change you want.
+
+### "Your plan is set to end."
+
+Renewal is off. Click **Turn renewal back on** on Billing, then change the plan.
+
+### "Plan purchases and changes are paused right now."
+
+Purchases and changes are paused for every workspace. Your current plan keeps running and nothing is charged. Try again later.
+
+### "Something changed since you reviewed this."
+
+The confirmation expired or the price changed after you opened it. Nothing was charged. Go **Back** and **Continue** again to see the new total.
+
+### "Your payment was declined, so nothing changed and nothing was charged."
+
+Check the card, or use **Change** on the **Payment method** row to use another one, and try again.
+
+### "Only workspace owners and billing admins can change the plan."
+
+Ask a workspace owner or billing admin to make the change.
+
+### "A payment for your plan is waiting for your bank's confirmation."
+
+A purchase or change was started and your bank's confirmation wasn't finished. Click **Finish payment** next to it on Billing.
+
+### My services were restarted
+
+They restart once when the plan changes, to take their share of the new plan's CPU. A change of billing cycle alone doesn't restart them.

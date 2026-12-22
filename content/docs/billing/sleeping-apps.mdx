@@ -1,19 +1,19 @@
 ---
-title: Sleeping apps on Free
-description: What sleeps on Free (web apps, workers, internal services and databases), when, how long the first request takes afterwards, what keeps running, and how to keep an app always on.
+title: Sleeping apps on Core Free
+description: What sleeps on Core Free and the older Free plan (web apps, workers, internal services and databases), when, how long the first request takes afterwards, what keeps running, and how to keep an app always on.
 ---
 
-This page covers sleep on [Free](/billing/plans#free): what sleeps, when, what a visitor sees, and how to avoid it.
+This page covers sleep on [Core Free](/billing/plans#core-free), and on the [older Free plan](/billing/account-levels#the-older-free-plan) that some existing workspaces keep: what sleeps, when, what a visitor sees, and how to avoid it. Paid hosting plans never sleep.
 
 ## What sleeps, and when
 
-A project environment on Free sleeps as a whole. When none of its web apps has had a request for 15 minutes, everything in it stops:
+A project environment on Core Free (or the older Free plan) sleeps as a whole. When none of its web apps has had a request for 15 minutes, everything in it stops:
 
 - its web apps
 - its workers and internal services (services with no public URL)
 - its PostgreSQL, MariaDB and Valkey databases
 
-The next request to the public URL of any of its web apps wakes all of it. While it sleeps, nothing in it runs, so it uses none of your $5 for CPU and memory. Volumes and database data are kept, and their storage still counts as usage.
+The next request to the public URL of any of its web apps wakes all of it. While it sleeps, nothing in it runs. Volumes and database data are kept. (On the older Free plan, a sleeping project uses none of the $5 for CPU and memory; its storage still counts.)
 
 Two exceptions:
 
@@ -34,18 +34,18 @@ Two things to know:
 
 ## Valkey is empty after a sleep
 
-A Valkey database on Free keeps its data in memory only. When the project sleeps, Valkey stops, and it is empty when the project wakes: cached values, sessions stored there and queued jobs are gone. PostgreSQL and MariaDB keep their data.
+A Valkey database on the older Free plan keeps its data in memory only. When the project sleeps, Valkey stops, and it is empty when the project wakes: cached values, sessions stored there and queued jobs are gone. PostgreSQL and MariaDB keep their data.
 
 ## What keeps running
 
-MongoDB, MySQL, Redis, FerretDB, OpenSearch and ClickHouse databases don't sleep. They keep running, and using your $5, while the rest of the project sleeps.
+MongoDB, MySQL, Redis, FerretDB, OpenSearch and ClickHouse databases don't sleep. They keep running while the rest of the project sleeps (on the older Free plan, using the $5).
 
 ## How to avoid it
 
-Add a payment card. That moves the organization to [pay as you go](/billing/plans#pay-as-you-go), where apps are always on. Pay as you go has no free allowance: usage is billed from the first cent (see [How you're charged](/billing/plans#how-youre-charged)).
+Choose a paid [hosting plan](/billing/plans#choose-and-buy-a-plan): every paid plan is always on. Adding a card alone doesn't change the plan, so it doesn't stop the sleep.
 
 Keeping a Free app awake with automated requests, such as a pinger that calls it every few minutes, isn't allowed: the [Terms of Service](https://www.stackblaze.com/terms) say automated requests or other means must not be used to keep a Free service awake.
 
 ## Sleeping is not the same as stopped
 
-Sleep is about requests: an app that sleeps wakes on the next one. When the month's $5 of usage is used, services stop instead, and a request doesn't wake them. They start again the next month or when a payment card is added (see [When the $5 is used](/billing/plans#when-the-5-is-used)).
+Sleep is about requests: an app that sleeps wakes on the next one. On the older Free plan, when the month's $5 of usage is used, services stop instead, and a request doesn't wake them until the next month (see [The older Free plan](/billing/account-levels#the-older-free-plan)).
