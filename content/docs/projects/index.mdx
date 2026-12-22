@@ -56,7 +56,7 @@ The project's name is its ID: it is used in URLs, the CLI and app addresses, and
 
 Pick the region the project runs in. Each region is a button with its flag; the selected one is highlighted. The dialog preselects your organization's **Default region for new projects** (see [Organizations](/projects/organizations#default-region)).
 
-Everything in a project runs in its region. Project settings has no region field: choose it here.
+Everything in a project runs in its region. Project settings has no region field: choose it here, or change it on the project's empty canvas before you add anything (see [Change a project's region](#change-a-projects-region)).
 
 </Step>
 
@@ -102,9 +102,19 @@ Click **Create Project**. The dashboard opens the new project's canvas. **Cancel
 A region is where a project's apps and databases run. On production, the regions are **US Central** (`us-central-1`), **US East** (`us-east-1`) and **US West (SFO)** (`us-west-1`). The screenshots on these pages come from a test system that offers two of them.
 
 - Each project runs in one region, chosen when you create it.
+- Your first project, created when you sign up, goes in the region closest to you.
 - The project card shows its region.
 - New projects start in the organization's default region unless you pick another.
 - An organization on a hosting plan can use up to 3 regions, Core Free too (see [Billing → Plans](/billing#plans)). The older Free plan has 1.
+
+### Change a project's region
+
+You can change the region while the project has nothing in it.
+
+1. Open the project. The empty canvas shows **Runs in US Central** (or your region) under the service tiles.
+2. Click **Change** and pick a region. The project moves at once, and new projects start in that region too.
+
+**Change** disappears as soon as any environment has a service, database or volume. From then on the region is fixed: create a new project in the other region and deploy there.
 
 To list the regions from a terminal, run `stackblaze regions`.
 
