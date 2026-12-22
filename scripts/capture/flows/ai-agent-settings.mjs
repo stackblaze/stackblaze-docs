@@ -15,8 +15,8 @@ const toasts = async () => (await page.locator('[data-sonner-toast]').allInnerTe
 const shot = async (id, o) => { if (!process.env.NOSHOTS) await c.shot(`${PFX}-${id}`, o); };
 async function canvas() {
   await c.goto(`/pipeline/${PROJECT}/apps?phase=dev`);
-  await page.getByRole('button', { name: 'Designer' }).waitFor({ timeout: 90000 });
-  await page.getByRole('button', { name: 'Designer' }).click();
+  await page.getByRole('button', { name: 'Architecture' }).waitFor({ timeout: 90000 });
+  await page.getByRole('button', { name: 'Architecture' }).click();
   await page.waitForTimeout(5000);
 }
 await canvas();

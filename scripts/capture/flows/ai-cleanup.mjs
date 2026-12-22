@@ -56,6 +56,6 @@ await page.waitForTimeout(800);
 await cd.getByRole('button', { name: /^(Deploy \d+ change|Delete \d+ resource)/ }).click();
 await page.waitForTimeout(20000);
 await canvas();
-console.log('    after:', (await text(page.locator('body'))).split('Designer').pop());
+console.log('    after:', (await text(page.locator('body'))).split('Architecture').pop());
 if (!process.env.NOSHOT) await c.shot('ai-model/x-after-delete');
 await c.done();

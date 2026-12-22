@@ -12,7 +12,7 @@ console.log('1. Apps view controls', JSON.stringify(await controls(page.locator(
 await c.shot('canvas/1-apps');
 
 console.log('2. Designer');
-await page.getByRole('button', { name: 'Designer' }).or(page.getByRole('tab', { name: 'Designer' })).first().click();
+await page.getByRole('button', { name: 'Architecture' }).or(page.getByRole('tab', { name: 'Architecture' })).first().click();
 await page.waitForTimeout(3000);
 console.log('   ', (await text(page.locator('main').first())).slice(0, 600));
 console.log('   controls', JSON.stringify(await controls(page.locator('main').first())));
@@ -26,7 +26,7 @@ await page.keyboard.press('Escape'); await page.waitForTimeout(800);
 
 console.log('4. Volume chip on the db card');
 await page.getByRole('button', { name: /db-qmwu-1 · 1Gi/ }).click(); await page.waitForTimeout(1500);
-console.log('   ', (await text(page.locator('body'))).split('Designer').pop().slice(0, 400));
+console.log('   ', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 400));
 await c.shot('canvas/4-volume');
 await page.keyboard.press('Escape'); await page.waitForTimeout(800);
 
@@ -37,7 +37,7 @@ await c.shot('canvas/5-search');
 await page.getByPlaceholder('Search this environment…').fill(''); await page.waitForTimeout(800);
 
 console.log('6. Apps view: instance chevron on web');
-await page.getByRole('button', { name: 'Apps' }).first().click(); await page.waitForTimeout(2500);
+await page.getByRole('button', { name: 'Services', exact: true }).first().click(); await page.waitForTimeout(2500);
 const chev = page.locator('[data-testid^=app-card]').first().locator('button').filter({ hasText: /^\s*\d+\s*$/ }).first();
 console.log('    chevrons', await chev.count());
 if (await chev.count()) { await chev.click(); await page.waitForTimeout(1500); console.log('   ', (await text(page.locator('[data-testid^=app-card]').first().locator('xpath=..'))).slice(0, 400)); await c.shot('canvas/6-instances'); await page.keyboard.press('Escape'); }
@@ -55,7 +55,7 @@ const save = sheet.getByRole('button', { name: /^(Save|Stage|Apply)/ });
 if (await save.count()) await save.first().click();
 await page.waitForTimeout(2000);
 await page.keyboard.press('Escape'); await page.waitForTimeout(1500);
-console.log('   ', (await text(page.locator('body'))).split('Designer').shift().slice(-200));
+console.log('   ', (await text(page.locator('body'))).split('Architecture').shift().slice(-200));
 await c.shot('canvas/7-staged');
 
 console.log('8. Commit dialog');

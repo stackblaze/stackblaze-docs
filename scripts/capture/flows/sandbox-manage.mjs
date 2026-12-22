@@ -114,7 +114,7 @@ if (SECTIONS.includes('fork')) {
   await c.shot('sandbox/m-fork-dialog', { locator: '[role=dialog]:has-text("New sandbox name")' });
   await page.getByTestId('sandbox-fork-confirm').click();
   await page.waitForTimeout(8000);
-  console.log('    after:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 600));
+  console.log('    after:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 600));
   await c.shot('sandbox/m-forked');
 }
 if (SECTIONS.includes('waitrun')) {
@@ -178,7 +178,7 @@ if (SECTIONS.includes('delete')) {
   console.log('    toasts:', (await page.locator('[data-sonner-toast]').allInnerTexts()).join(' | ').replace(/\s+/g, ' '));
   await page.waitForTimeout(8000);
   await c.goto(`/pipeline/${PROJECT}/apps?phase=dev`); await page.waitForTimeout(8000);
-  console.log('    canvas:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 300));
+  console.log('    canvas:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 300));
 }
 if (SECTIONS.includes('copypw')) {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });

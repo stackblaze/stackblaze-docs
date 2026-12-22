@@ -13,7 +13,7 @@ console.log('   controls', JSON.stringify((await ctl(main)).slice(0, 40)));
 await c.shot('stacks/1-list');
 if (STEP === 'save') {
   await c.goto('/pipeline/github-demo-kpw0/apps?phase=dev'); await page.waitForTimeout(4000);
-  await page.getByRole('button', { name: 'Designer' }).first().click(); await page.waitForTimeout(3000);
+  await page.getByRole('button', { name: 'Architecture' }).first().click(); await page.waitForTimeout(3000);
   await page.getByRole('button', { name: 'Group actions' }).first().click(); await page.waitForTimeout(1200);
   const m = page.locator('[role=menu]').last();
   console.log('menu:', await text(m));

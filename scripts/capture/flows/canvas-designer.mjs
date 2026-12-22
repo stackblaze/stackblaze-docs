@@ -9,7 +9,7 @@ const { page } = c;
 const text = async (l) => (await l.innerText()).replace(/\s+/g, ' ').slice(0, 1500);
 async function designer() {
   await c.goto(`/pipeline/${PROJECT}/apps?phase=dev`); await page.waitForTimeout(3000);
-  await page.getByRole('button', { name: 'Designer' }).first().click({ timeout: 90000 }); await page.waitForTimeout(3500);
+  await page.getByRole('button', { name: 'Architecture' }).first().click({ timeout: 90000 }); await page.waitForTimeout(3500);
 }
 await designer();
 const nodes = page.locator('.vue-flow__node');

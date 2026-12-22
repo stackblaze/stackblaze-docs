@@ -44,7 +44,7 @@ async function openCanvas(project) {
 async function openService(app) {
   const mg = page.getByRole('button', { name: new RegExp(`^Manage ${app}\\b`) }).first();
   for (let k = 0; k < 4 && !(await mg.isVisible().catch(() => false)); k++) {
-    await page.getByRole('button', { name: 'Apps', exact: true }).first().click({ timeout: 20000 }).catch(() => {});
+    await page.getByRole('button', { name: 'Services', exact: true }).first().click({ timeout: 20000 }).catch(() => {});
     await page.waitForTimeout(4000);
   }
   await mg.click({ timeout: 60000 });

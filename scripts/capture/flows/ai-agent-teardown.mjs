@@ -11,8 +11,8 @@ const text = async (l) => (await l.innerText()).replace(/\s+/g, ' ').slice(0, 15
 const card = (n) => page.locator(`[data-id="hub-${n}"], [data-id="aimodel-${n}"]`).first();
 const canvas = async () => {
   await c.goto(`/pipeline/${PROJECT}/apps?phase=dev`);
-  await page.getByRole('button', { name: 'Designer' }).waitFor({ timeout: 120000 });
-  await page.getByRole('button', { name: 'Designer' }).click();
+  await page.getByRole('button', { name: 'Architecture' }).waitFor({ timeout: 120000 });
+  await page.getByRole('button', { name: 'Architecture' }).click();
   await page.waitForTimeout(6000);
 };
 for (const n of NAMES) {
@@ -38,7 +38,7 @@ for (const n of NAMES) {
   console.log(`${n} menu:`, await text(page.locator('[role=menu]').last()));
   await page.locator('[role=menu]').last().getByText('Delete', { exact: true }).click();
   await page.waitForTimeout(2500);
-  console.log('    after Delete:', (await text(page.locator('body'))).split('Designer').pop().slice(0, 600));
+  console.log('    after Delete:', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 600));
   const dlg = page.locator('[role=alertdialog]');
   if (await dlg.count()) {
     console.log('    dialog:', await text(dlg.last()));
@@ -60,5 +60,5 @@ await page.waitForTimeout(800);
 await cd.getByRole('button', { name: /^(Deploy \d+ change|Delete \d+ resource)/ }).click();
 await page.waitForTimeout(20000);
 await canvas();
-console.log('after:', (await text(page.locator('body'))).split('Designer').pop());
+console.log('after:', (await text(page.locator('body'))).split('Architecture').pop());
 await c.done();

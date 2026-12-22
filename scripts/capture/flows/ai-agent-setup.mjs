@@ -30,7 +30,7 @@ await page.waitForTimeout(1000);
 await d.getByRole('button', { name: 'Deploy', exact: true }).click();
 for (let i = 0; i < 40; i++) {
   await page.waitForTimeout(15000);
-  const t = (await text(page.locator('body'))).split('Designer').pop().replace(/sbai_\w+|sk-[\w-]+/g, '<key>');
+  const t = (await text(page.locator('body'))).split('Architecture').pop().replace(/sbai_\w+|sk-[\w-]+/g, '<key>');
   console.log(`  ${i}: ${t.slice(0, 300)}`);
   if (!(await page.getByText('New AI agent').count())) break;
 }

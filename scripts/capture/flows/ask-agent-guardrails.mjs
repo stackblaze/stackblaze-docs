@@ -14,7 +14,7 @@ const panelOf = async () => {
 
 if (!process.env.SKIP_PERF) {
   await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`); await page.waitForTimeout(3500);
-  const apps = page.getByRole('button', { name: 'Apps', exact: true }).first(); await apps.waitFor({ timeout: 60000 }).catch(() => {}); await apps.click().catch(() => {}); await page.waitForTimeout(2000);
+  const apps = page.getByRole('button', { name: 'Services', exact: true }).first(); await apps.waitFor({ timeout: 60000 }).catch(() => {}); await apps.click().catch(() => {}); await page.waitForTimeout(2000);
   await page.getByRole('button', { name: new RegExp(`^Manage ${APP}\\b`) }).first().click(); await page.waitForTimeout(2500);
   // Start from an empty conversation, so the answer is the only one in the panel.
   if (!(await page.locator('[aria-label="New conversation"]').count())) { await page.getByRole('button', { name: /Ask Agent/ }).first().click(); await page.waitForTimeout(3000); }

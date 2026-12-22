@@ -31,7 +31,7 @@ await c.shot('docker/3-reference', { locator: '[role=dialog]' });
 console.log('4. Enter → use it');
 await input.press('Enter');
 await page.waitForTimeout(4000);
-console.log('   ', (await text(page.locator('body'))).split('Designer').pop().slice(0, 500));
+console.log('   ', (await text(page.locator('body'))).split('Architecture').pop().slice(0, 500));
 await c.shot('docker/4-ready');
 for (let i = 0; i < 24; i++) {
   await page.getByText('Application', { exact: true }).last().click();
