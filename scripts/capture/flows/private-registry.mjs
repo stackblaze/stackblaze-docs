@@ -1,276 +1,150 @@
-// Settings → Private registry, performed end to end on dev with a throwaway,
-// password-protected registry (a `registry:2` app in the project) holding
-// one pushed image:
-//   STEP=fail    Settings → Private registry (empty), then + Service → Docker
-//                image with the private image: the picker's "Private image?"
-//                link, Deploy, and the "Couldn't pull the image" card.
-//   STEP=failshot  The failure card on the Deployment tab; its link opens
-//                Settings → Private registry in a new tab.
-//   STEP=login   Add registry login: the form, its checks, Save → Password:
-//                Set, Edit (password blank), a host change asking for the
-//                password again.
-//   STEP=redeploy  Manual Deploy → Deploy latest reference → Running.
-//   STEP=remove  Remove → its confirm dialog → the empty state again.
-//   STEP=after   With the login removed, Deploy latest reference again: the
-//                new pod can't pull, the card shows Failed.
-// Run in that order. The registry app and the pushed image are prepared
-// outside this flow (see the page's report); the app `hello` is deleted after.
-// The password is read from REGISTRY_PASSWORD_FILE and only typed into the
-// password box (masked by the capture lib); it is never printed.
-import fs from 'node:fs';
+// Settings → Private registry and Choose a Docker image → Private registry,
+// performed on dev with the QA fixture (CAPTURE_FIXTURE):
+//   STEP=settings  Remove any earlier credentials; the empty page, Add
+//                  credential (its checks), a GitHub Container Registry
+//                  credential and a Custom registry one (mcr.microsoft.com).
+//   STEP=create    + Service → Docker image → Private registry: the image box,
+//                  the credentials for its registry, Verify and continue with
+//                  a refused credential (ghcr.io, a made-up token), a missing
+//                  tag and a readable image (mcr.microsoft.com), then
+//                  Configure. Nothing is deployed.
+//   STEP=delete    Delete both credentials (confirm dialog).
+// The made-up token is typed into the password box only.
 import { open } from '../lib.mjs';
 
-const STEP = process.env.STEP ?? 'fail';
-const PROJECT = process.env.PROJECT ?? 'github-demo-gv35';
+const STEP = process.env.STEP ?? 'settings';
+const PROJECT = process.env.PROJECT ?? 'sturdy-canyon-g5sq';
 const PHASE = 'dev';
-const HOST = process.env.REGISTRY_HOST; // the registry app's stackblaze.app host
-const USER = process.env.REGISTRY_USER ?? 'docs';
-const IMAGE = `${HOST}/docs/hello:1`;
-if (!HOST) throw new Error('set REGISTRY_HOST');
 
 const c = await open();
 const { page } = c;
-// Close the Ask Agent side panel (in this capture context only), so shots
-// show the page alone.
-const goto0 = c.goto.bind(c);
-c.goto = async (p) => {
-  await goto0(p);
-  const close = page.getByRole('button', { name: 'Close assistant panel' });
-  if (await close.isVisible().catch(() => false)) { await close.click(); await page.waitForTimeout(800); }
-};
-const text = async (l) => (await l.innerText()).replace(/\s+/g, ' ').slice(0, 1500);
-const card = () => page.getByTestId('registry-login-card');
+const text = async (l) => (await l.innerText()).replace(/\s+/g, ' ').slice(0, 1200);
+const card = () => page.getByTestId('registry-credentials-card');
+const header = () => page.getByRole('heading', { name: 'Private registry' }).first();
 
-async function openRegistrySettings() {
-  await c.goto('/');
-  await page.getByRole('button', { name: 'Settings' }).or(page.getByRole('link', { name: 'Settings' })).first().click();
-  await page.waitForURL(/\/settings\/general/);
-  await page.getByText('Private registry', { exact: true }).first().click();
-  await page.waitForURL(/\/settings\/registry/);
+async function openSettings() {
+  await c.goto('/settings/registry');
   await card().waitFor();
   await page.getByText('Loading…').waitFor({ state: 'hidden', timeout: 20000 }).catch(() => {});
   await page.waitForTimeout(800);
 }
-const header = () => page.getByRole('heading', { name: 'Private registry' }).first();
 
-if (STEP === 'fail') {
-  console.log('1. Settings → Private registry (no login yet)');
-  await openRegistrySettings();
-  console.log('   ', await text(card()));
-  await page.getByTestId('registry-login-empty').waitFor();
-  await c.shot('registry/1-empty', { around: [header(), card()], pad: 24 });
 
-  console.log('2. + Service → Docker image');
-  await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`);
-  await page.getByTestId('canvas-new-service').click();
-  await page.getByText('Run a public or private image').click();
-  await page.waitForTimeout(2500);
-  const d = page.locator('[role=dialog]').last();
-  console.log('   ', await text(d));
-  const input = d.getByPlaceholder(/^Search Docker Hub or paste a reference/);
-  await input.fill(IMAGE);
-  await page.waitForTimeout(2500);
-  console.log('    after paste:', await text(d));
-  await input.press('Enter');
-  await page.waitForTimeout(4000);
-  // The staged card (hub-hello). An unattached volume card in this project
-  // is drawn on the same spot, so the click goes to the node itself.
-  for (let i = 0; i < 10; i++) {
-    if (await page.getByRole('button', { name: /^Deploy/ }).count()) break;
-    await page.locator('[data-id=hub-hello]').dispatchEvent('click');
-    await page.waitForTimeout(3000);
+if (STEP === 'settings') {
+  await openSettings();
+  // Earlier runs' credentials go first, through the page itself.
+  for (;;) {
+    const del = page.locator('[data-testid^="registry-credential-delete-"]').first();
+    if (!(await del.count())) break;
+    await del.click();
+    await page.getByRole('button', { name: 'Delete', exact: true }).last().click();
+    await page.waitForTimeout(2000);
   }
-  const sheet = page.locator('[role=dialog]').last();
-  console.log('3. review:', await text(sheet));
-  console.log('    hints in review:', await sheet.getByTestId('private-registry-hint').count());
-  const hint = sheet.getByTestId('private-registry-hint').first();
-  await hint.waitFor();
-  console.log('    hint:', await hint.innerText(), '→', await hint.getAttribute('href'), await hint.getAttribute('target'));
-  await c.shot('registry/2-review-hint', { locator: '[role=dialog]' });
-  await sheet.getByRole('button', { name: 'Runtime' }).click();
-  await page.waitForTimeout(1200);
-  const port = sheet.getByLabel(/^Port/).first();
-  console.log('    runtime:', (await text(sheet)).split('Runtime')[1]?.slice(0, 300), 'port value', await port.inputValue().catch(() => '?'));
-  if ((await port.inputValue().catch(() => '')) !== '80') await port.fill('80');
-  if (process.env.NO_DEPLOY) { await c.done(); process.exit(0); }
-  console.log('4. Deploy');
-  await sheet.getByRole('button', { name: /^Deploy/ }).first().click();
-  await page.waitForTimeout(15000);
-  c.checkpoint();
-  console.log('5. wait for the pull to fail');
-  let body = '';
-  for (let i = 0; i < 30; i++) {
-    await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`);
-    body = await text(page.locator('[data-id^=hub-hello]').first()).catch(() => '');
-    console.log('    card:', body);
-    if (/fail|error|pull|crash/i.test(body)) break;
-    await page.waitForTimeout(8000);
-  }
-}
+  console.log('1. empty:', await text(card()));
+  await c.shot('registry-creds/1-empty', { around: [header(), card()], pad: 24 });
 
-async function openApp(tab) {
-  await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`);
-  const node = page.locator('[data-id^=hub-hello]').first();
-  await node.waitFor({ timeout: 60000 });
-  await node.dispatchEvent('click');
-  await page.waitForTimeout(2500);
-  if (tab) {
-    await page.locator('button,[role=tab],a').filter({ hasText: new RegExp(`^${tab}`) }).first().click();
-    await page.waitForTimeout(3000);
-  }
-}
-
-async function shotFailure(id) {
-  await openApp('Deployment');
-  const note = page.getByText('Couldn’t pull the image').first();
-  await note.waitFor({ timeout: 30000 });
-  const entry = page.getByText(/^Deploy failed/).first();
-  const box = note.locator('xpath=ancestor::div[contains(@class,"border")][1]');
-  await c.shot(id, { around: [entry, box, page.getByText('First Deploy').first(), page.getByRole('button', { name: 'Diagnose' }).first()], pad: 20 });
-}
-
-if (STEP === 'failshot') {
-  await shotFailure('registry/3-pull-failed');
-  const [tab] = await Promise.all([
-    page.context().waitForEvent('page'),
-    page.getByTestId('private-registry-hint').first().click(),
-  ]);
-  await tab.waitForLoadState('load');
-  console.log('    link opened a new tab at', new URL(tab.url()).pathname);
-  await tab.close();
-  await page.getByRole('button', { name: /Manual Deploy/ }).click();
-  await page.waitForTimeout(1200);
-  console.log('manual deploy menu:', await text(page.locator('[role=menu]').last()));
-  await page.keyboard.press('Escape');
-  await page.locator('button,[role=tab],a').filter({ hasText: /^Logs/ }).first().click();
-  await page.waitForTimeout(5000);
-  console.log('logs:', (await text(page.locator('[data-slot=sheet-content]').last())).slice(0, 600));
-  console.log('hints in logs:', await page.getByTestId('private-registry-hint').count());
-}
-
-if (STEP === 'login') {
-  const pw = fs.readFileSync(process.env.REGISTRY_PASSWORD_FILE, 'utf8').trim();
-  console.log('6. Add registry login → the form');
-  await openRegistrySettings();
-  await page.getByTestId('registry-login-add').click();
-  const form = page.getByTestId('registry-login-form');
-  await form.waitFor();
+  console.log('2. Add credential → the form, Save with nothing filled in');
+  await page.getByTestId('registry-credential-add').click();
+  await page.getByTestId('registry-credential-form').waitFor();
+  await page.getByTestId('rc-save').click();
+  await page.waitForTimeout(600);
   console.log('   ', await text(card()));
-  console.log('    password type', await page.getByTestId('registry-password').getAttribute('type'), 'placeholder', JSON.stringify(await page.getByTestId('registry-password').getAttribute('placeholder')));
-  await c.shot('registry/4-form', { around: [header(), card()], pad: 24 });
+  await c.shot('registry-creds/2-form-errors', { around: [header(), card()], pad: 24 });
 
-  console.log('7. Save login with nothing filled in');
-  await page.getByTestId('registry-login-save').click();
-  await page.waitForTimeout(800);
-  console.log('   ', await text(card()));
-  await c.shot('registry/5-form-errors', { locator: '[data-testid=registry-login-card]' });
+  console.log('3. GitHub Container Registry');
+  await page.getByTestId('rc-name').fill('GitHub packages');
+  await page.getByTestId('rc-username').fill('octo-bot');
+  await page.getByTestId('rc-password').fill('made-up-token-for-the-docs');
+  await c.shot('registry-creds/3-form-ghcr', { around: [header(), card()], pad: 24 });
+  await page.getByTestId('rc-save').click();
+  await page.getByTestId('registry-credentials-list').waitFor({ timeout: 20000 });
+  console.log('    toast:', await page.locator('[data-sonner-toast]').first().innerText().catch(() => '(none)'));
 
-  console.log('7b. A host that is not a host name, a user name with a colon');
-  await page.getByTestId('registry-host').fill('not a host');
-  await page.getByTestId('registry-username').fill('a:b');
+  console.log('4. Custom registry: the Registry menu, then mcr.microsoft.com');
+  await page.getByTestId('registry-credential-add').click();
+  await page.getByTestId('rc-name').fill('Microsoft images');
+  await page.getByTestId('rc-provider').click();
   await page.waitForTimeout(500);
-  console.log('   ', await text(card()));
-
-  console.log('8. Fill in and save');
-  await page.getByTestId('registry-host').fill(HOST);
-  await page.getByTestId('registry-username').fill(USER);
-  await page.getByTestId('registry-password').fill(pw);
-  await c.shot('registry/6-form-filled', { locator: '[data-testid=registry-login-card]' });
-  await page.getByTestId('registry-login-save').click();
-  await page.getByTestId('registry-login-summary').waitFor({ timeout: 20000 });
-  const toast = page.locator('[data-sonner-toast]').first();
-  await toast.waitFor({ timeout: 5000 }).catch(() => {});
-  console.log('    toast:', await toast.innerText().catch(() => '(none)'));
-  console.log('   ', await text(card()));
-  await c.shot('registry/7-saved', { around: [header(), card()], pad: 24 });
-  c.checkpoint();
-
-  console.log('9. Edit: the password box starts empty');
-  await page.getByTestId('registry-login-edit').click();
-  await form.waitFor();
-  console.log('    host', await page.getByTestId('registry-host').inputValue(), 'pw empty', (await page.getByTestId('registry-password').inputValue()) === '', 'placeholder', await page.getByTestId('registry-password').getAttribute('placeholder'));
-  await c.shot('registry/8-edit', { locator: '[data-testid=registry-login-card]' });
-
-  console.log('10. Change the host: the password is asked for again');
-  await page.getByTestId('registry-host').fill('registry.example.com:5000');
-  await page.waitForTimeout(400);
-  console.log('    placeholder now', JSON.stringify(await page.getByTestId('registry-password').getAttribute('placeholder')));
-  await page.getByTestId('registry-login-save').click();
-  await page.waitForTimeout(800);
-  console.log('   ', await text(card()));
-  await c.shot('registry/9-host-changed', { locator: '[data-testid=registry-login-card]' });
-  console.log('11. Cancel');
-  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-  await page.getByTestId('registry-login-summary').waitFor();
-  console.log('   ', await text(card()));
+  await c.shot('registry-creds/4-registry-menu', { around: [page.getByTestId('rc-provider'), page.locator('[role=listbox]').last()], pad: 16 });
+  await page.getByTestId('rc-provider-custom').click();
+  await page.getByTestId('rc-host').fill('mcr.microsoft.com');
+  await page.getByTestId('rc-username').fill('octo-bot');
+  await page.getByTestId('rc-password').fill('made-up-token-for-the-docs');
+  await page.getByTestId('rc-save').click();
+  await page.waitForTimeout(2500);
+  console.log('5. list:', await text(card()));
+  await c.shot('registry-creds/5-list', { around: [header(), card()], pad: 24 });
 }
 
-if (STEP === 'redeploy') {
-  console.log('12. Manual Deploy → Deploy latest reference');
-  await openApp('Deployment');
-  await page.getByRole('button', { name: /Manual Deploy/ }).click();
-  await page.waitForTimeout(1000);
-  await c.shot('registry/10-manual-deploy', { around: ['button:has-text("Manual Deploy")', page.locator('[role=menu]').last()], pad: 16 });
-  await page.getByRole('menuitem', { name: /Deploy latest reference/ }).click();
-  await page.waitForTimeout(2000);
-  const dlg = page.locator('[role=alertdialog], [data-slot=dialog-content]').last();
-  if (await dlg.count()) console.log('    dialog:', await text(dlg));
-  let body = '';
-  for (let i = 0; i < 30; i++) {
-    await page.waitForTimeout(10000);
-    await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`);
-    body = await text(page.locator('[data-id^=hub-hello]').first()).catch(() => '');
-    console.log('    card:', body);
-    if (/Running/.test(body)) break;
-  }
-  const node = page.locator('[data-id^=hub-hello]').first();
-  await c.shot('registry/11-running', { locator: '[data-id^=hub-hello]' });
-  await openApp('Deployment');
-  console.log('   ', (await text(page.locator('[data-slot=sheet-content]').last())).slice(0, 500));
-  await c.shot('registry/12-deployed', { around: [page.getByText(/^Deploy running/).first(), page.getByText('Redeploy', { exact: true }).first(), page.getByText(/^Deploy failed/).first()], pad: 24 });
-}
-
-if (STEP === 'remove') {
-  console.log('13. Remove → confirm');
-  await openRegistrySettings();
-  await page.getByTestId('registry-login-remove').click();
-  const dlg = page.locator('[role=alertdialog], [data-slot=dialog-content], [data-slot=alert-dialog-content]').last();
-  await dlg.waitFor();
-  console.log('   ', await text(dlg));
-  await c.shot('registry/13-remove-confirm', { locator: '[role=alertdialog], [data-slot=dialog-content], [data-slot=alert-dialog-content]' });
-  await dlg.getByRole('button', { name: 'Remove', exact: true }).click();
-  await page.getByTestId('registry-login-empty').waitFor({ timeout: 20000 });
-  const toast = page.locator('[data-sonner-toast]').first();
-  console.log('    toast:', await toast.innerText().catch(() => '(none)'));
-  console.log('   ', await text(card()));
-}
-
-if (STEP === 'after') {
-  // After Remove: the app that already pulled the image, then a redeploy.
-  await openApp('Deployment');
-  console.log('    before:', (await text(page.locator('[data-slot=sheet-content]').last())).slice(0, 300));
-  await page.getByRole('button', { name: /Manual Deploy/ }).click();
-  await page.waitForTimeout(1000);
-  await page.getByRole('menuitem', { name: process.env.ACTION ?? /Deploy latest reference/ }).click();
-  let body = '';
-  for (let i = 0; i < 24; i++) {
-    await page.waitForTimeout(10000);
-    await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`);
-    body = await text(page.locator('[data-id^=hub-hello]').first()).catch(() => '');
-    console.log('    card:', body);
-    if (i > 6 && /Failed/.test(body)) break;
-  }
-  await openApp('Deployment');
-  console.log('    after:', (await text(page.locator('[data-slot=sheet-content]').last())).slice(0, 700));
+if (STEP === 'create') {
   await c.goto(`/pipeline/${PROJECT}/apps?phase=${PHASE}`);
-  await c.shot('registry/14-after-remove', { locator: '[data-id^=hub-hello]' });
+  const close = page.getByRole('button', { name: 'Close assistant panel' });
+  if (await close.isVisible().catch(() => false)) await close.click();
+  await page.getByText('Docker image', { exact: true }).first().click();
+  await page.getByTestId('docker-source-page').waitFor();
+  await page.getByRole('tab', { name: 'Private registry' }).click();
+  const tab = page.getByTestId('private-registry-source');
+  await tab.waitFor();
+  const dlg = page.locator('[role=dialog]').last();
+  console.log('6. tab:', await text(tab));
+  const img = page.getByTestId('private-registry-image');
+  await img.fill('ghcr.io/nginxinc/nginx-unprivileged:stable-alpine');
+  await page.waitForTimeout(800);
+  console.log('    help:', await page.getByTestId('private-registry-help').innerText());
+  await c.shot('registry-creds/6-private-tab', { locator: '[role=dialog]' });
+
+  console.log('7. Verify and continue with the made-up token');
+  await page.getByTestId('private-registry-verify').click();
+  await page.getByTestId('private-registry-error').waitFor({ timeout: 30000 });
+  console.log('   ', await page.getByTestId('private-registry-error').innerText());
+  await c.shot('registry-creds/7-refused', { locator: '[role=dialog]' });
+
+  console.log('8. A tag that does not exist');
+  await img.fill('mcr.microsoft.com/dotnet/runtime:no-such-tag');
+  await page.waitForTimeout(800);
+  await page.getByTestId('private-registry-verify').click();
+  await page.getByTestId('private-registry-error').waitFor({ timeout: 30000 });
+  console.log('   ', await page.getByTestId('private-registry-error').innerText());
+  await c.shot('registry-creds/8-not-found', { locator: '[role=dialog]' });
+
+  console.log('9. + Add credentials opens the form in place');
+  await page.getByTestId('private-registry-add').click();
+  await page.getByTestId('registry-credential-form').waitFor();
+  console.log('   ', (await text(tab)).slice(0, 300));
+  await c.shot('registry-creds/9-add-in-place', { locator: '[role=dialog]' });
+  await page.getByTestId('private-registry-add-back').click();
+
+  console.log('10. A readable image → Configure');
+  await img.fill('mcr.microsoft.com/dotnet/runtime:8.0');
+  await page.waitForTimeout(800);
+  await page.getByTestId('private-registry-verify').click();
+  await page.getByText('Configure deployment').first().waitFor({ timeout: 30000 });
+  await page.waitForTimeout(2500);
+  console.log('   ', (await text(dlg)).slice(0, 300));
+  await c.shot('registry-creds/10-configure', { locator: '[role=dialog]' });
+  // Nothing is added: the dialog closes without Add to canvas.
+  await page.keyboard.press('Escape');
 }
 
-if (STEP === 'inspect') {
-  await openApp(process.env.TAB);
-  const sh = page.locator('[data-slot=sheet-content]').last();
-  console.log(await text(sh));
-  console.log('hints:', await page.getByTestId('private-registry-hint').count());
+if (STEP === 'delete') {
+  await openSettings();
+  const del = page.locator('[data-testid^="registry-credential-delete-"]').first();
+  await del.click();
+  const confirm = page.locator('[role=alertdialog], [data-slot=alert-dialog-content], [data-slot=dialog-content]').last();
+  await confirm.waitFor();
+  console.log('11. confirm:', await text(confirm));
+  await c.shot('registry-creds/11-delete-confirm', { locator: '[role=alertdialog], [data-slot=alert-dialog-content], [data-slot=dialog-content]' });
+  await confirm.getByRole('button', { name: 'Delete', exact: true }).click();
+  await page.waitForTimeout(2500);
+  console.log('    toast:', await page.locator('[data-sonner-toast]').first().innerText().catch(() => '(none)'));
+  for (;;) {
+    const more = page.locator('[data-testid^="registry-credential-delete-"]').first();
+    if (!(await more.count())) break;
+    await more.click();
+    await page.getByRole('button', { name: 'Delete', exact: true }).last().click();
+    await page.waitForTimeout(2000);
+  }
+  console.log('    after:', await text(card()));
 }
 
 await c.done();

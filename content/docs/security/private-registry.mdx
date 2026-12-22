@@ -1,27 +1,13 @@
 ---
 title: Private registry
-description: Save a registry login so your apps can pull private Docker images, then change or remove it.
+description: Save registry credentials for your workspace, then deploy private Docker images with them.
 ---
 
-Public images pull without a login. To deploy an image from a private repository, save a **registry login** for your organization. Every app in the organization pulls with it.
+Public images pull without a login. To deploy an image from a private repository, save a **registry credential**: a named login for one registry. You save it once for the workspace and pick it for each service that needs it.
 
-There is one login per organization. Saving a new one replaces the old one. Organization admins can change it.
+Credentials work with GitHub Container Registry (`ghcr.io`), GitLab Container Registry (`registry.gitlab.com`), Docker Hub (`docker.io`), Google Artifact Registry, Amazon ECR, or a custom registry by its host.
 
-## Without a login: the pull fails
-
-When you deploy a private image without a login, the deploy fails. On the app's **Deployment** tab, the failed deploy shows **Couldn't pull the image**, "Check the image name and that the registry is reachable.", the error (**ErrImagePull**, or **ImagePullBackOff** while it keeps retrying), and the link **Private image? Add a registry login**.
-
-<Screenshot id="registry/3-pull-failed" alt="Deploy failed: Couldn't pull the image, ImagePullBackOff, and Private image? Add a registry login" />
-
-The same link is in the Docker image picker, under the image you selected. Both links open **Settings → Private registry** in a new tab, so the deploy you're setting up stays open.
-
-<Screenshot id="registry/2-review-hint" alt="Container registry review: the selected private image with Private image? Add a registry login under it" />
-
-<Callout>
-For a private image, check **Port** under **Runtime** before you deploy. For the image in this guide, which listens on port 80, it started at `8080`. See [Deploy a Docker image](/build-deploy/deploy-docker-image).
-</Callout>
-
-## Add a registry login
+## Add a credential
 
 <Steps>
 
@@ -29,9 +15,9 @@ For a private image, check **Port** under **Runtime** before you deploy. For the
 
 ### Open Private registry
 
-Click **Settings** in the sidebar, then **Private registry**. With no login yet, **Registry login** says "No login yet. Public images pull without one."
+Click **Settings** in the sidebar, then **Private registry**. With no credentials yet, **Registry credentials** says "No credentials yet. Public images pull without one."
 
-<Screenshot id="registry/1-empty" alt="Private registry: Registry login with No login yet and Add registry login" />
+<Screenshot id="registry-creds/1-empty" alt="Private registry: Registry credentials with No credentials yet and Add credential" />
 
 </Step>
 
@@ -39,19 +25,20 @@ Click **Settings** in the sidebar, then **Private registry**. With no login yet,
 
 ### Fill in the form
 
-Click **Add registry login**.
+Click **Add credential**.
 
-- **Registry host**: only the host, such as `ghcr.io`, `registry.gitlab.com`, `docker.io` for Docker Hub, or your own `registry.example.com:5000`. For the image `registry.example.com:5000/docs/hello:1`, that's `registry.example.com:5000`.
+- **Credential name**: how the credential shows when you pick it, such as `Production images`.
+- **Registry**: GitHub Container Registry, GitLab Container Registry, Docker Hub, Google Artifact Registry, Amazon ECR, or **Custom registry**. For the last three, also enter the **Registry host**, such as `us-docker.pkg.dev`, `<account>.dkr.ecr.<region>.amazonaws.com` or `registry.example.com:5000`.
 - **Username**: your user name on that registry.
 - **Password or access token**: use a read-only token where the registry offers one. It is stored encrypted and never shown again.
 
-<Screenshot id="registry/4-form" alt="The Registry login form: Registry host, Username, Password or access token, Save login and Cancel" />
+<Screenshot id="registry-creds/4-registry-menu" alt="The Registry menu: GitHub Container Registry, GitLab Container Registry, Docker Hub, Google Artifact Registry, Amazon ECR and Custom registry" />
 
-All three are required. **Save login** with a field empty shows what's missing: "Enter the registry host, like ghcr.io.", "Enter the user name for this registry." and "Enter the password or access token." A host that isn't a host name shows "Use a host name, like ghcr.io or registry.example.com:5000.", and a user name with a colon shows "The user name cannot contain a colon."
+<Screenshot id="registry-creds/3-form-ghcr" alt="The form filled in for GitHub Container Registry: name, username and a hidden token" />
 
-<Screenshot id="registry/5-form-errors" alt="Save login with empty fields: an error under each one" />
+Every field is required. **Save credential** with a field empty shows what's missing under it.
 
-**Cancel** closes the form without saving.
+<Screenshot id="registry-creds/2-form-errors" alt="Save credential with empty fields: an error under each one" />
 
 </Step>
 
@@ -59,77 +46,66 @@ All three are required. **Save login** with a field empty shows what's missing: 
 
 ### Save
 
-Click **Save login**. "Registry login saved. Apps pull with it from their next deploy." appears. The card shows the **Registry host**, the **Username** and **Password: Set**. The password itself is never shown.
+Click **Save credential**. "Credential added" appears, and the list shows the credential's name, registry host, username and when it was added (later: when it was last used).
 
-<Screenshot id="registry/6-form-filled" alt="The form filled in: the registry host, the username docs, and a hidden password" />
-
-<Screenshot id="registry/7-saved" alt="The saved login: Registry host, Username and Password Set, with Edit and Remove" />
-
-</Step>
-
-<Step>
-
-### Deploy the app again
-
-Apps already deployed pull with the login from their next deploy. Open the app, click **Manual Deploy** and choose **Deploy latest reference**.
-
-<Screenshot id="registry/10-manual-deploy" alt="Manual Deploy: Deploy latest reference and Restart service" />
-
-The image pulls, and the deploy shows **running**. The card shows **Running** with the app's URL.
-
-<Screenshot id="registry/12-deployed" alt="Deployment history: the new deploy running, the first one failed" />
-
-<Screenshot id="registry/11-running" alt="The hello card: Running, with its URL" />
+<Screenshot id="registry-creds/5-list" alt="The list of credentials: GitHub packages on ghcr.io and Microsoft images on mcr.microsoft.com, with edit and delete" />
 
 </Step>
 
 </Steps>
 
-## Change the login
+## Deploy a private image
 
-Click **Edit**. The host and username are filled in. The password box is empty, with "Saved. Leave blank to keep it.": leave it empty to keep the saved password, or type a new one.
+<Steps>
 
-<Screenshot id="registry/8-edit" alt="Edit: the password box empty with the placeholder Saved. Leave blank to keep it." />
+<Step>
 
-If you change the **Registry host**, the saved password isn't kept. **Save login** asks for it again: "The host changed, so enter the password or token again."
+### Open the Private registry tab
 
-<Screenshot id="registry/9-host-changed" alt="The host changed to registry.example.com:5000: The host changed, so enter the password or token again." />
+In your project, click **+ Service** and choose **Docker image**. **Choose a Docker image** has two tabs: **Public images** (Docker Hub search or any public reference) and **Private registry**. Open **Private registry**.
 
-## Remove the login
+</Step>
 
-Click **Remove**. **Remove the registry login?** says that apps can no longer pull private images from that host, and that running apps keep running, but a restart or new deploy of a private image from it may fail to pull. Click **Remove** to confirm, or **Cancel**.
+<Step>
 
-<Screenshot id="registry/13-remove-confirm" alt="Remove the registry login? with Cancel and Remove" />
+### Enter the image and pick a credential
 
-"Registry login removed" appears, and the card is back to "No login yet."
+Type the full **Image reference** with its registry and tag, such as `ghcr.io/acme/payments-api:1.4.0`. Without a tag, `latest` is used.
 
-An app that already pulled the image keeps running and serving. When it's deployed again, the new copy can't pull the image, and after a minute or two the card shows **Failed**. The copy that was already running keeps serving the app's URL. Add the login again and deploy to fix it.
+Under **Registry credentials**, only the credentials for that image's registry are listed ("Only credentials for ghcr.io are shown."). The first one is picked.
 
-<Screenshot id="registry/14-after-remove" alt="The hello card after the login was removed and the app deployed again: Failed" />
+<Screenshot id="registry-creds/6-private-tab" alt="Private registry tab: the image reference, the GitHub packages credential for ghcr.io, and Verify and continue" />
 
-## From the CLI
+No credential for that registry yet? Click **+ Add credentials**. The same form opens in place; saving it brings you back with the new credential picked.
 
-The [CLI](/cli) has the same login under `stackblaze registry`. It uses your active organization.
+<Screenshot id="registry-creds/9-add-in-place" alt="Add registry credential inside the Private registry tab, with a back arrow" />
 
-```sh
-stackblaze registry status
-```
+</Step>
 
-```text
-registry.example.com:5000  user docs  password set
-```
+<Step>
 
-It shows the host, the user, and whether a password is set, never the password. With no login, it says "No registry login. Public images pull without one."
+### Verify and continue
 
-To save a login, pass the host and `-u` with the username. The password is never a flag: you're asked for it without echo, or you pipe it with `--password-stdin`.
+Click **Verify and continue**. StackBlaze asks the registry for the image with that credential before anything is created.
 
-```sh
-stackblaze registry login registry.example.com:5000 -u docs
-echo "$REGISTRY_TOKEN" | stackblaze registry login registry.example.com:5000 -u docs --password-stdin
-```
+If the registry refuses the credential, the reason shows under the select, for example "ghcr.io refused the credential (HTTP 403): denied. Check the username and the password or token." Check the username, the token and its read access to that repository.
 
-Without a terminal and without `--password-stdin`, `login` stops with "No terminal to ask for the password: pipe it with --password-stdin." and changes nothing.
+<Screenshot id="registry-creds/7-refused" alt="Verify and continue with a wrong token: ghcr.io refused the credential (HTTP 403)" />
 
-To remove it, run `stackblaze registry logout`. It asks you to confirm; `-y` skips the question. With no login saved, it says "No registry login to remove."
+If the repository or the tag doesn't exist, it says so: "… was not found on mcr.microsoft.com (HTTP 404). Check the repository name and the tag."
 
-`status`, `login` and `logout` take `--json` for a JSON result. Only organization admins can run `login` and `logout`.
+<Screenshot id="registry-creds/8-not-found" alt="A tag that doesn't exist: not found (HTTP 404)" />
+
+When the image can be read, **Configure deployment** opens with it. From there the steps are those of any [Docker image](/build-deploy/deploy-docker-image).
+
+<Screenshot id="registry-creds/10-configure" alt="Configure deployment with mcr.microsoft.com/dotnet/runtime:8.0" />
+
+</Step>
+
+</Steps>
+
+## Delete a credential
+
+On **Settings → Private registry**, the bin deletes a credential. **Delete GitHub packages?** says "Services cannot pick it any more. A credential that a service uses cannot be deleted." Click **Delete** to confirm, or **Cancel**. "Credential deleted" appears.
+
+<Screenshot id="registry-creds/11-delete-confirm" alt="Delete GitHub packages? with Cancel and Delete" />
